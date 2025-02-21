@@ -2,19 +2,55 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+public enum CookingState
+{
+    Raw,
+    Cooking,
+    Cooked
+}
+
 public class Container : MonoBehaviour
 {
-    private List<Ingredient> containedIngrediants;
+    public CookingState cookingState;
+    private List<Ingredient> containedIngredients;
     private float temperature;
 
-    public void AddIngrediant(Ingredient ingredient)
+    // we can check here if th e ingredient is in the right order as the cookbook
+    public void AddIngredient(Ingredient ingredient) 
     {
-        containedIngrediants.Add(ingredient);
+        if(containedIngredients == null)
+        {
+            containedIngredients = new List<Ingredient>();
+        }
+        if (containedIngredients.Contains(ingredient) || ingredient == null)
+        {
+            Debug.Log("Invalid Ingredient");
+            return;
+        }
+
+        Vector3 worldPos = ingredient.transform.position;
+
+        containedIngredients.Add(ingredient);
+        ingredient.transform.SetParent(transform);
+
+        var interactable = ingredient.GetComponent<InteractableHandler>();
+        if (interactable != null)
+        {
+            interactable.OnParentChanged();
+        }
+
+        ingredient.transform.position = worldPos;
+        ingredient.SetContainer(this);
+
+        Debug.Log("Ingredient added to container");
     }
 
-    public void RemoveIngrediant(Ingredient ingredient)
+    public void RemoveIngredient(Ingredient ingredient)
     {
-        containedIngrediants.Remove(ingredient);
+        Debug.Log("Ingredient removed from container");
+        containedIngredients.Remove(ingredient);
+        ingredient.transform.SetParent(null);
+        ingredient.SetContainer(null);
     }
 
     public void RecieveHeat(float heat) // Will make more complex

@@ -17,6 +17,9 @@ public class IngredientData : ScriptableObject
 public class Ingredient : InteractableHandler
 {
     [SerializeField] private IngredientData data;
+    private Container currentContainer;
+
+    private bool isBeingDropped = false;
 
     public override InteractableType Type
     {
@@ -27,7 +30,6 @@ public class Ingredient : InteractableHandler
     {
         base.Awake();
     }
-
     public override bool CanInteract(ToolType currentTool)
     {
         Debug.Log("Current tool: " + currentTool);
@@ -37,10 +39,43 @@ public class Ingredient : InteractableHandler
     public override void OnInteract()
     {
         Debug.Log("Ingredient picked up");
+        KillTween();
+  
+        if (currentContainer != null)
+        {
+            currentContainer.RemoveIngredient(this);
+        }
+        isBeingDropped = false;
     }
 
     public override void OnInteractionEnd()
     {
         Debug.Log("Ingredient dropped");
+        isBeingDropped = true;
+        PlayDropAnimation();
+    }
+
+    protected override void OnDropAnimationComplete()
+    {
+        if (transform.parent != null && currentContainer == null)
+        {
+            transform.SetParent(null);
+        }
+        isBeingDropped = false;
+    }
+
+    public void SetContainer(Container container)
+    {
+        currentContainer = container;
+    }
+
+    public Container GetContainer()
+    {
+        return currentContainer;
+    }
+
+    public bool IsBeingDropped()
+    {
+        return isBeingDropped;
     }
 }

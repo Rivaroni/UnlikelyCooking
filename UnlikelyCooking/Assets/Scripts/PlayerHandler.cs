@@ -14,6 +14,7 @@ public class PlayerHandler : MonoBehaviour
     private Vector2 screenBounds;
 
     [SerializeField] private LayerMask interactableLayer;
+    [SerializeField] private LayerMask containerLayer;
 
     private Ingredient heldIngredient;
     private ToolType currentTool = ToolType.Hand;
@@ -50,6 +51,23 @@ public class PlayerHandler : MonoBehaviour
     {
         if (heldIngredient != null)
         {
+            RaycastHit2D hitInfo = Physics2D.Raycast(position, Vector2.zero, 0.1f, containerLayer);
+            if(hitInfo.collider != null)
+            {
+                Container container = hitInfo.collider.GetComponent<Container>();
+                if (container != null)
+                {
+                    container.AddIngredient(heldIngredient);
+                    heldIngredient.OnInteractionEnd();
+                    heldIngredient = null;
+                    return;
+                }
+            }
+
+            if(heldIngredient.GetContainer() != null)
+            {
+                heldIngredient.transform.SetParent(null);
+            }
             heldIngredient.OnInteractionEnd();
             heldIngredient = null;
             return;
@@ -72,7 +90,8 @@ public class PlayerHandler : MonoBehaviour
 
     private void CheckForHover(Vector3 position)
     {
-        if (heldIngredient != null) return;
+        if (heldIngredient != null) 
+            return;
 
         RaycastHit2D hit = Physics2D.Raycast(position, Vector2.zero, 0.1f, interactableLayer);
         if (hit.collider != null)
@@ -80,6 +99,12 @@ public class PlayerHandler : MonoBehaviour
             InteractableHandler hitInteractable = hit.collider.GetComponent<InteractableHandler>();
             if (hitInteractable != null)
             {
+                Ingredient ingredient = hitInteractable as Ingredient;
+                if (ingredient != null && ingredient.IsBeingDropped())
+                {
+                    return;
+                }
+
                 if (currentHoveredObject != hitInteractable)
                 {
                     if (currentHoveredObject != null)
@@ -93,8 +118,12 @@ public class PlayerHandler : MonoBehaviour
         }
         else if (currentHoveredObject != null)
         {
-            currentHoveredObject.OnHoverExit();
-            currentHoveredObject = null;
+            Ingredient ingredient = currentHoveredObject as Ingredient;
+            if (ingredient == null || !ingredient.IsBeingDropped())
+            {
+                currentHoveredObject.OnHoverExit();
+                currentHoveredObject = null;
+            }
         }
     }
 
