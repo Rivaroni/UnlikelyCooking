@@ -6,7 +6,8 @@ public enum InteractableType
     Ingredient,
     Container,
     Cookbook,
-    Memory
+    Memory,
+    Tool
 }
 
 public interface IInteractable

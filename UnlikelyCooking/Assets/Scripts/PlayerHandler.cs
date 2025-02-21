@@ -17,6 +17,7 @@ public class PlayerHandler : MonoBehaviour
     [SerializeField] private LayerMask containerLayer;
 
     private Ingredient heldIngredient;
+    private Tool heldTool;
     private ToolType currentTool = ToolType.Hand;
 
     private InteractableHandler currentHoveredObject;
@@ -34,10 +35,16 @@ public class PlayerHandler : MonoBehaviour
     {
         Vector3 mouseWorldPos = MousePosition();
 
-        if (heldIngredient != null)
-        {
-            heldIngredient.transform.position = mouseWorldPos;
-        }
+
+            if (heldIngredient != null)
+            {
+                heldIngredient.transform.position = mouseWorldPos;
+            }
+            else if (heldTool != null)
+            {
+                heldTool.transform.position = mouseWorldPos;
+            }
+
 
         CheckForHover(mouseWorldPos);
 
@@ -49,6 +56,7 @@ public class PlayerHandler : MonoBehaviour
 
     private void HandleInteraction(Vector3 position)
     {
+        // Drop Interaction
         if (heldIngredient != null)
         {
             RaycastHit2D hitInfo = Physics2D.Raycast(position, Vector2.zero, 0.1f, containerLayer);
@@ -63,7 +71,6 @@ public class PlayerHandler : MonoBehaviour
                     return;
                 }
             }
-
             if(heldIngredient.GetContainer() != null)
             {
                 heldIngredient.transform.SetParent(null);
@@ -73,6 +80,17 @@ public class PlayerHandler : MonoBehaviour
             return;
         }
 
+        // Can check here if we hit an ingredient and then see if the ingredient cant be cut or whatever
+        if(heldTool != null)
+        {
+            heldTool.OnInteractionEnd();
+            heldTool = null;
+            currentTool = ToolType.Hand;
+            Debug.Log("Dropped tool current tool: " + currentTool);
+            return;
+        }
+
+        // Pickup Interaction
         RaycastHit2D hit = Physics2D.Raycast(position, Vector2.zero, 0.1f, interactableLayer);
         if (hit.collider != null)
         {
@@ -84,13 +102,20 @@ public class PlayerHandler : MonoBehaviour
                     heldIngredient = hit.collider.GetComponent<Ingredient>();
                     interactable.OnInteract();
                 }
+                if(interactable.Type == InteractableType.Tool)
+                {
+                    heldTool = hit.collider.GetComponent<Tool>();
+                    currentTool = heldTool.GetToolType();
+                    interactable.OnInteract();
+                    Debug.Log("Current tool: " + currentTool);
+                }
             }
         }
     }
 
     private void CheckForHover(Vector3 position)
     {
-        if (heldIngredient != null) 
+        if (heldIngredient != null || heldTool != null) 
             return;
 
         RaycastHit2D hit = Physics2D.Raycast(position, Vector2.zero, 0.1f, interactableLayer);

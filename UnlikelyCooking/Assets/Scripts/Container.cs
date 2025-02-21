@@ -15,7 +15,7 @@ public class Container : MonoBehaviour
     private List<Ingredient> containedIngredients;
     private float temperature;
 
-    // we can check here if th e ingredient is in the right order as the cookbook
+    // we can check here if the ingredient is in the right order as the cookbook
     public void AddIngredient(Ingredient ingredient) 
     {
         if(containedIngredients == null)

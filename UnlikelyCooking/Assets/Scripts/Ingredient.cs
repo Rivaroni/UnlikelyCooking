@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using DG.Tweening;
 
 [CreateAssetMenu(fileName = "IngredientData", menuName = "Cooking/Ingredient")]
 public class IngredientData : ScriptableObject
@@ -18,6 +19,8 @@ public class Ingredient : InteractableHandler
 {
     [SerializeField] private IngredientData data;
     private Container currentContainer;
+    private SpriteRenderer spriteRenderer;
+    private Vector3 originalPosition;
 
     private bool isBeingDropped = false;
 
@@ -29,6 +32,8 @@ public class Ingredient : InteractableHandler
     protected override void Awake()
     {
         base.Awake();
+        spriteRenderer = GetComponent<SpriteRenderer>();
+        originalPosition = transform.position;
     }
     public override bool CanInteract(ToolType currentTool)
     {
@@ -40,12 +45,14 @@ public class Ingredient : InteractableHandler
     {
         Debug.Log("Ingredient picked up");
         KillTween();
-  
+
         if (currentContainer != null)
         {
             currentContainer.RemoveIngredient(this);
         }
         isBeingDropped = false;
+        spriteRenderer.sortingOrder += 10;
+
     }
 
     public override void OnInteractionEnd()
@@ -53,6 +60,7 @@ public class Ingredient : InteractableHandler
         Debug.Log("Ingredient dropped");
         isBeingDropped = true;
         PlayDropAnimation();
+        spriteRenderer.sortingOrder -= 10;
     }
 
     protected override void OnDropAnimationComplete()
@@ -62,6 +70,11 @@ public class Ingredient : InteractableHandler
             transform.SetParent(null);
         }
         isBeingDropped = false;
+
+        if(currentContainer == null)
+        {
+            transform.DOMove(originalPosition, 1f).SetEase(Ease.OutQuad);
+        }
     }
 
     public void SetContainer(Container container)
