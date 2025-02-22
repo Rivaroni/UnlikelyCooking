@@ -58,7 +58,7 @@ public class Tool : InteractableHandler
     public override void OnInteractionEnd(ToolType heldTool)
     {
         Debug.Log("Tool dropped");
-        col.enabled = false;
+        col.enabled = true;
         PlayDropAnimation();
         spriteRenderer.sortingOrder -= 10;
     }

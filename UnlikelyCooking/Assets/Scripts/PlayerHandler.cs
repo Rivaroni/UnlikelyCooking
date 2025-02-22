@@ -81,10 +81,10 @@ public class PlayerHandler : MonoBehaviour
         }
 
         // Can check here if we hit an ingredient and then see if the ingredient cant be cut or whatever
-        IInteractable interactable = DetectInteractable(position);
-        if (heldTool != null && interactable != null)
+        if (heldTool != null)
         {
-            if(interactable != null)
+            IInteractable interactable = DetectInteractable(position);
+            if (interactable != null)
             {
                 if(interactable.CanInteract(currentTool))
                 {
