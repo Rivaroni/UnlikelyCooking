@@ -35,7 +35,6 @@ public class PlayerHandler : MonoBehaviour
     {
         Vector3 mouseWorldPos = MousePosition();
 
-
         if (heldIngredient != null)
         {
             heldIngredient.transform.position = mouseWorldPos;
@@ -95,10 +94,10 @@ public class PlayerHandler : MonoBehaviour
                 }
             }else
             {
+                Debug.Log("Dropped tool current tool: " + currentTool);
                 heldTool.OnInteractionEnd(currentTool);
                 heldTool = null;
                 currentTool = ToolType.Hand;
-                Debug.Log("Dropped tool current tool: " + currentTool);
             }
             return;
         }

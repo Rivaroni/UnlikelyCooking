@@ -17,4 +17,6 @@ MonoBehaviour:
   cookedSprite: {fileID: 0}
   cookTime: 5
   requiresFlipping: 0
-  validTools: 00000000
+  validTools: 0000000001000000
+  pickupSound: {fileID: 0}
+  dropSound: {fileID: 0}

@@ -348,8 +348,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   toolType: 2
-  canFlip: 0
-  canCut: 1
 --- !u!70 &580660668
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -1047,8 +1045,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   toolType: 1
-  canFlip: 0
-  canCut: 1
 --- !u!70 &1789642795
 CapsuleCollider2D:
   m_ObjectHideFlags: 0

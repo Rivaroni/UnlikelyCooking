@@ -20,7 +20,6 @@ public class Ingredient : InteractableHandler
     [SerializeField] private IngredientData data;
     private Container currentContainer;
     private SpriteRenderer spriteRenderer;
-    private Vector3 originalPosition;
 
     private bool isBeingDropped = false;
 
@@ -33,16 +32,16 @@ public class Ingredient : InteractableHandler
     {
         base.Awake();
         spriteRenderer = GetComponent<SpriteRenderer>();
-        originalPosition = transform.position;
     }
     public override bool CanInteract(ToolType currentTool)
     {
-        Debug.Log("Current tool: " + currentTool);
+        Debug.Log("Current tool: " + currentTool + " - can interact: " + data.validTools.Contains(currentTool));
         return data.validTools.Contains(currentTool);
     }
 
     public override void OnInteract(ToolType toolUsed)
     {
+        Debug.Log(data.ingredientName + " interacted with by " + toolUsed);
         if(toolUsed == ToolType.Hand)
         {
             Debug.Log("Ingredient picked up");
@@ -81,7 +80,7 @@ public class Ingredient : InteractableHandler
 
         if(currentContainer == null)
         {
-            transform.DOMove(originalPosition, 1f).SetEase(Ease.OutQuad);
+            PlayReturnAnimation();
         }
     }
 

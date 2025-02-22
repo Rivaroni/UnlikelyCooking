@@ -28,16 +28,19 @@ public abstract class InteractableHandler : MonoBehaviour, IInteractable
 
     private Vector3 originalScale;
     private Tween currentScaleTween;
+    private Tween currentPosTween;
     private Vector3 originalWorldScale;
     private Transform originalParent;
 
     protected Collider2D col;
+    protected Vector3 originalPosition;
 
     protected virtual void Awake()
     {
         originalScale = transform.localScale;
         originalWorldScale = transform.lossyScale;
         originalParent = transform.parent;
+        originalPosition = transform.position;
 
         col = GetComponent<Collider2D>();
     }
@@ -171,6 +174,11 @@ public abstract class InteractableHandler : MonoBehaviour, IInteractable
             currentScaleTween.Kill();
         }
 
+        if (currentPosTween != null)
+        {
+            currentPosTween.Kill();
+        }
+
         Vector3 targetScale;
         if (transform.parent != originalParent)
         {
@@ -183,6 +191,16 @@ public abstract class InteractableHandler : MonoBehaviour, IInteractable
 
         currentScaleTween = transform.DOScale(targetScale, scaleDuration)
             .SetEase(Ease.OutQuad);
+    }
+
+    protected void PlayReturnAnimation()
+    {
+        if(currentPosTween != null)
+        {
+            currentPosTween.Kill();
+        }
+
+        currentPosTween = transform.DOMove(originalPosition, 1f).SetEase(Ease.OutQuad);
     }
 
     private Vector3 AdjustScaleForNewParent(Vector3 targetWorldScale)
