@@ -36,14 +36,14 @@ public class PlayerHandler : MonoBehaviour
         Vector3 mouseWorldPos = MousePosition();
 
 
-            if (heldIngredient != null)
-            {
-                heldIngredient.transform.position = mouseWorldPos;
-            }
-            else if (heldTool != null)
-            {
-                heldTool.transform.position = mouseWorldPos;
-            }
+        if (heldIngredient != null)
+        {
+            heldIngredient.transform.position = mouseWorldPos;
+        }
+        else if (heldTool != null)
+        {
+            heldTool.transform.position = mouseWorldPos;
+        }
 
 
         CheckForHover(mouseWorldPos);
@@ -56,66 +56,92 @@ public class PlayerHandler : MonoBehaviour
 
     private void HandleInteraction(Vector3 position)
     {
-        // Drop Interaction
+        // Ingrediant Drop Interaction
         if (heldIngredient != null)
         {
             RaycastHit2D hitInfo = Physics2D.Raycast(position, Vector2.zero, 0.1f, containerLayer);
-            if(hitInfo.collider != null)
+            if (hitInfo.collider != null)
             {
                 Container container = hitInfo.collider.GetComponent<Container>();
                 if (container != null)
                 {
                     container.AddIngredient(heldIngredient);
-                    heldIngredient.OnInteractionEnd();
+                    heldIngredient.OnInteractionEnd(currentTool);
                     heldIngredient = null;
                     return;
                 }
             }
-            if(heldIngredient.GetContainer() != null)
+            if (heldIngredient.GetContainer() != null)
             {
                 heldIngredient.transform.SetParent(null);
             }
-            heldIngredient.OnInteractionEnd();
+            heldIngredient.OnInteractionEnd(currentTool);
             heldIngredient = null;
             return;
         }
 
         // Can check here if we hit an ingredient and then see if the ingredient cant be cut or whatever
-        if(heldTool != null)
+        IInteractable interactable = DetectInteractable(position);
+        if (heldTool != null && interactable != null)
         {
-            heldTool.OnInteractionEnd();
-            heldTool = null;
-            currentTool = ToolType.Hand;
-            Debug.Log("Dropped tool current tool: " + currentTool);
+            if(interactable != null)
+            {
+                if(interactable.CanInteract(currentTool))
+                {
+                    interactable.OnInteract(currentTool);
+                }else
+                {
+                    // Some type of player feedback
+                }
+            }else
+            {
+                heldTool.OnInteractionEnd(currentTool);
+                heldTool = null;
+                currentTool = ToolType.Hand;
+                Debug.Log("Dropped tool current tool: " + currentTool);
+            }
             return;
         }
 
-        // Pickup Interaction
-        RaycastHit2D hit = Physics2D.Raycast(position, Vector2.zero, 0.1f, interactableLayer);
-        if (hit.collider != null)
+        HandInteractCheck(position);
+    }
+
+    private void HandInteractCheck(Vector3 position)
+    {
+        IInteractable interactable = DetectInteractable(position);
+        if (interactable != null && interactable.CanInteract(currentTool))
         {
-            IInteractable interactable = hit.collider.GetComponent<IInteractable>();
-            if (interactable != null && interactable.CanInteract(currentTool))
+            if (interactable.Type == InteractableType.Ingredient)
             {
-                if (interactable.Type == InteractableType.Ingredient)
-                {
-                    heldIngredient = hit.collider.GetComponent<Ingredient>();
-                    interactable.OnInteract();
-                }
-                if(interactable.Type == InteractableType.Tool)
-                {
-                    heldTool = hit.collider.GetComponent<Tool>();
-                    currentTool = heldTool.GetToolType();
-                    interactable.OnInteract();
-                    Debug.Log("Current tool: " + currentTool);
-                }
+                heldIngredient = interactable.GetObject().GetComponent<Ingredient>();
+                interactable.OnInteract(currentTool);
+            }
+
+            if (interactable.Type == InteractableType.Tool)
+            {
+                heldTool = interactable.GetObject().GetComponent<Tool>();
+                currentTool = heldTool.GetToolType();
+                interactable.OnInteract(currentTool);
+                Debug.Log("Current tool: " + currentTool);
             }
         }
     }
 
+    private IInteractable DetectInteractable(Vector3 position)
+    {
+        RaycastHit2D hit = Physics2D.Raycast(position, Vector2.zero, 0.1f, interactableLayer);
+        if (hit.collider != null)
+        {
+            IInteractable interactable = hit.collider.GetComponent<IInteractable>();
+            return interactable;
+        }
+
+        return null;
+    }
+
     private void CheckForHover(Vector3 position)
     {
-        if (heldIngredient != null || heldTool != null) 
+        if (heldIngredient != null || heldTool != null)
             return;
 
         RaycastHit2D hit = Physics2D.Raycast(position, Vector2.zero, 0.1f, interactableLayer);

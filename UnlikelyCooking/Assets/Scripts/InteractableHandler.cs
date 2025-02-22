@@ -14,13 +14,14 @@ public interface IInteractable
 {
     InteractableType Type { get; }
     bool CanInteract(ToolType currentTool);
-    void OnInteract();
-    void OnInteractionEnd();
+    void OnInteract(ToolType toolUsed);
+    void OnInteractionEnd(ToolType toolUsed);
+    GameObject GetObject();
 }
 
 public abstract class InteractableHandler : MonoBehaviour, IInteractable
 {
-    private float hoverScale = 1.1f;
+    private float pickupScale = 1.1f;
     private float scaleDuration = 0.15f;
     private float dropScaleFactor = 0.95f;
     private float dropDuration = 0.35f;
@@ -30,22 +31,34 @@ public abstract class InteractableHandler : MonoBehaviour, IInteractable
     private Vector3 originalWorldScale;
     private Transform originalParent;
 
+    protected Collider2D col;
+
     protected virtual void Awake()
     {
         originalScale = transform.localScale;
         originalWorldScale = transform.lossyScale;
         originalParent = transform.parent;
+
+        col = GetComponent<Collider2D>();
     }
 
     public abstract InteractableType Type { get; }
+    public virtual GameObject GetObject() { return gameObject; }
     public abstract bool CanInteract(ToolType currentTool);
-    public abstract void OnInteract();
-    public abstract void OnInteractionEnd();
+    public abstract void OnInteract(ToolType toolUsed);
+
+    public abstract void OnInteractionEnd(ToolType toolUsed);
 
     protected virtual void OnDropAnimationComplete(){}
 
     public void OnHoverEnter()
     {
+        /* I think scaling should be done when picked up 
+         * I'm thinking we change it to one of the following:
+         * outline
+         * highlight
+         * wiggle/shake rotation
+         * scale but smaller than picked up scale
         Ingredient ingredient = this as Ingredient;
         if(ingredient != null)
         {
@@ -71,10 +84,12 @@ public abstract class InteractableHandler : MonoBehaviour, IInteractable
 
         currentScaleTween = transform.DOScale(targetScale, scaleDuration)
             .SetEase(Ease.OutQuad);
+        */
     }
 
     public void OnHoverExit()
     {
+        /* Changing the scaling to be based off picking up and dropping
         Ingredient ingredient = this as Ingredient;
         if (ingredient != null)
         {
@@ -100,7 +115,8 @@ public abstract class InteractableHandler : MonoBehaviour, IInteractable
         }
 
         currentScaleTween = transform.DOScale(returnScale, scaleDuration)
-            .SetEase(Ease.OutQuad);
+            .SetEase(Ease.OutQuad)*/
+
     }
 
     private void OnDestroy()
@@ -120,7 +136,7 @@ public abstract class InteractableHandler : MonoBehaviour, IInteractable
     }
 
      protected void PlayDropAnimation()
-    {
+     {
         if (currentScaleTween != null)
         {
             currentScaleTween.Kill();
@@ -146,6 +162,27 @@ public abstract class InteractableHandler : MonoBehaviour, IInteractable
         dropSequence.OnComplete(OnDropAnimationComplete);
 
         currentScaleTween = dropSequence;
+     }
+
+    protected void PlayPickupAnimation()
+    {
+        if (currentScaleTween != null)
+        {
+            currentScaleTween.Kill();
+        }
+
+        Vector3 targetScale;
+        if (transform.parent != originalParent)
+        {
+            targetScale = Vector3.Scale(transform.localScale, Vector3.one * pickupScale);
+        }
+        else
+        {
+            targetScale = originalScale * pickupScale;
+        }
+
+        currentScaleTween = transform.DOScale(targetScale, scaleDuration)
+            .SetEase(Ease.OutQuad);
     }
 
     private Vector3 AdjustScaleForNewParent(Vector3 targetWorldScale)

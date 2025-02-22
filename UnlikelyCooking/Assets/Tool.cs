@@ -47,15 +47,18 @@ public class Tool : InteractableHandler
         return toolType;
     }
 
-    public override void OnInteract()
+    public override void OnInteract(ToolType heldTool)
     {
         Debug.Log("Tool picked up");
+        col.enabled = false;
+        PlayPickupAnimation();
         spriteRenderer.sortingOrder += 10;
     }
 
-    public override void OnInteractionEnd()
+    public override void OnInteractionEnd(ToolType heldTool)
     {
         Debug.Log("Tool dropped");
+        col.enabled = false;
         PlayDropAnimation();
         spriteRenderer.sortingOrder -= 10;
     }

@@ -41,26 +41,34 @@ public class Ingredient : InteractableHandler
         return data.validTools.Contains(currentTool);
     }
 
-    public override void OnInteract()
+    public override void OnInteract(ToolType toolUsed)
     {
-        Debug.Log("Ingredient picked up");
-        KillTween();
-
-        if (currentContainer != null)
+        if(toolUsed == ToolType.Hand)
         {
-            currentContainer.RemoveIngredient(this);
-        }
-        isBeingDropped = false;
-        spriteRenderer.sortingOrder += 10;
+            Debug.Log("Ingredient picked up");
+            col.enabled = false;
+            KillTween();
 
+            if (currentContainer != null)
+            {
+                currentContainer.RemoveIngredient(this);
+            }
+            PlayPickupAnimation();
+            isBeingDropped = false;
+            spriteRenderer.sortingOrder += 10;
+        }
     }
 
-    public override void OnInteractionEnd()
+    public override void OnInteractionEnd(ToolType toolUsed)
     {
-        Debug.Log("Ingredient dropped");
-        isBeingDropped = true;
-        PlayDropAnimation();
-        spriteRenderer.sortingOrder -= 10;
+        if (toolUsed == ToolType.Hand)
+        {
+            Debug.Log("Ingredient dropped");
+            col.enabled = true;
+            isBeingDropped = true;
+            PlayDropAnimation();
+            spriteRenderer.sortingOrder -= 10;
+        }
     }
 
     protected override void OnDropAnimationComplete()
