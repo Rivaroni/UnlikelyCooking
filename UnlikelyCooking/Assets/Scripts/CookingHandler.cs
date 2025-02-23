@@ -123,7 +123,7 @@ public class CookingHandler : MonoBehaviour
             burnTimer = 0f;
         }
 
-        UpdateSprite();
+        //UpdateSprite();
     }
 
     public void ResetCooking()
