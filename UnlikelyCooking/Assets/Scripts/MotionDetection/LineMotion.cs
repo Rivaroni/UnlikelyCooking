@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "LineDetection", menuName = "Cooking/Motion")]
+[CreateAssetMenu(fileName = "NewLineMotion", menuName = "Cooking/Motion/LineMotion")]
 public class LineMotion : MotionShape
 {
     public Vector2 lineType;

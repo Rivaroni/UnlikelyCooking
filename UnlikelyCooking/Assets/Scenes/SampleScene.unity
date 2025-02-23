@@ -133,6 +133,7 @@ GameObject:
   - component: {fileID: 150090593}
   - component: {fileID: 150090594}
   - component: {fileID: 150090595}
+  - component: {fileID: 150090596}
   m_Layer: 0
   m_Name: PlayerHandler
   m_TagString: Player
@@ -188,7 +189,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7722f042901bb74478bc787adff4c62f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  motionShape: {fileID: 0}
+  motionShape: {fileID: 11400000, guid: 588af519da7dd354fafb18cad99abd07, type: 2}
+  testingMode: 0
+--- !u!114 &150090596
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 150090590}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a068b97dd40db404283e7ec7d6f3f091, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  doCircle: 0
+  radius: 0.5
+  doLine: 0
+  lineLength: 0
+  doSquare: 0
+  squareSize: {x: 0.7, y: 0.7}
 --- !u!1 &303366072
 GameObject:
   m_ObjectHideFlags: 0

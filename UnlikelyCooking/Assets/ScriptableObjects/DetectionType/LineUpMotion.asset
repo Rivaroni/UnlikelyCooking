@@ -15,5 +15,6 @@ MonoBehaviour:
   minPointDistance: 0.1
   pointRemovalTime: 0.3
   minShapeSize: {x: 0, y: 0.5}
+  maxPoints: 20
   lineType: {x: 0, y: 1}
   requiredSimilarity: 0.7

@@ -5,9 +5,9 @@ using UnityEngine;
 public class MotionRecognition : MonoBehaviour
 {
     public MotionShape motionShape;
+    public bool testingMode;
 
     private int minPoints = 2;
-    private int maxPoints = 20;
 
     private List<Vector2> points = new List<Vector2>();
     private List<Vector2> centeredPoints = new List<Vector2>();
@@ -39,13 +39,31 @@ public class MotionRecognition : MonoBehaviour
 
     public void Update()
     {
-        if(isDrawing)
+        if(testingMode)
+        {
+            if(Input.GetMouseButtonDown(0))
+            {
+                Vector2 mouseWorldPoint = cam.ScreenToWorldPoint(Input.mousePosition);
+                isDrawing = true;
+                AddPoint(mouseWorldPoint);
+            }
+
+            if (Input.GetMouseButtonUp(0))
+            {
+                motionDetected = false;
+                isDrawing = false;
+                ClearPoints();
+            }
+        }
+
+        if (isDrawing)
         {
             Vector2 mouseWorldPoint = cam.ScreenToWorldPoint(Input.mousePosition);
-            if (Vector2.Distance(points[points.Count - 1], mouseWorldPoint) > motionShape.minPointDistance)
+            while (Vector2.Distance(points[points.Count - 1], mouseWorldPoint) > motionShape.minPointDistance)
             {
-                AddPoint(mouseWorldPoint);
-                if (points.Count > maxPoints)
+                Vector2 newPoint = points[points.Count - 1] + (mouseWorldPoint - points[points.Count - 1]).normalized * motionShape.minPointDistance;
+                AddPoint(newPoint);
+                if (points.Count > motionShape.maxPoints)
                     RemovePoint();
 
                 CenterList();
@@ -67,6 +85,9 @@ public class MotionRecognition : MonoBehaviour
     private void DetectMotion()
     {
         motionDetected = motionShape.DetectMotion(centeredPoints);
+
+        if (testingMode && motionDetected && isMinSize)
+            Debug.Log("motion shape detected");
     }
 
     public bool IsMotionDetected()
@@ -88,6 +109,7 @@ public class MotionRecognition : MonoBehaviour
     {
         points.RemoveAt(0);
         pointsTimers.RemoveAt(0);
+        centeredPoints.RemoveAt(0);
     }
 
     private void ClearPoints()
@@ -116,12 +138,22 @@ public class MotionRecognition : MonoBehaviour
 
     private void OnDrawGizmos()
     {
-        if(centeredPoints != null && centeredPoints.Count > 0)
+        Gizmos.color = Color.green;
+        if (centeredPoints != null && centeredPoints.Count > 0)
         {
             for (int i = 0; i < centeredPoints.Count; i++)
             {
-                Gizmos.DrawWireSphere(centeredPoints[i], 0.25f);
+                Gizmos.DrawWireSphere(centeredPoints[i], 0.05f);
             }
         }
+
+        //Gizmos.color = Color.red;
+        //if (points != null && points.Count > 0)
+        //{
+        //    for (int i = 0; i < points.Count; i++)
+        //    {
+        //        Gizmos.DrawWireSphere(points[i], 0.05f);
+        //    }
+        //}
     }
 }
