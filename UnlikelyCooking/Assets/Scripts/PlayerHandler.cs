@@ -1,12 +1,5 @@
 using UnityEngine;
 
-public enum ToolType
-{
-    Hand,
-    Knife,
-    Scissors
-}
-
 public class PlayerHandler : MonoBehaviour
 {
     [SerializeField] private Camera mainCamera;

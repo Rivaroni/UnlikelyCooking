@@ -14,6 +14,15 @@ public class ToolData : ScriptableObject
     public AudioClip dropSound;
 }*/
 
+public enum ToolType
+{
+    Hand,
+    Knife,
+    Scissors,
+    Tongs
+}
+
+
 public class Tool : InteractableHandler
 {
     //[SerializeField] private ToolData data;
@@ -50,16 +59,16 @@ public class Tool : InteractableHandler
     {
         Debug.Log("Tool picked up");
         col.enabled = false;
-        PlayPickupAnimation();
         spriteRenderer.sortingOrder += 10;
+        PlayPickupAnimation();
     }
 
     public override void OnInteractionEnd(ToolType heldTool)
     {
         Debug.Log("Tool dropped");
         col.enabled = true;
-        PlayDropAnimation();
         spriteRenderer.sortingOrder -= 10;
+        PlayDropAnimation();
     }
 
     protected override void OnDropAnimationComplete()

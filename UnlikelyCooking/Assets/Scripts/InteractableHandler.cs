@@ -52,7 +52,9 @@ public abstract class InteractableHandler : MonoBehaviour, IInteractable
 
     public abstract void OnInteractionEnd(ToolType toolUsed);
 
-    protected virtual void OnDropAnimationComplete(){}
+    protected virtual void OnDropAnimationComplete() { }
+
+    protected virtual void OnReturnAnimationComplete() { }
 
     public void OnHoverEnter()
     {
@@ -138,8 +140,8 @@ public abstract class InteractableHandler : MonoBehaviour, IInteractable
         }
     }
 
-     protected void PlayDropAnimation()
-     {
+    protected void PlayDropAnimation()
+    {
         if (currentScaleTween != null)
         {
             currentScaleTween.Kill();
@@ -165,7 +167,7 @@ public abstract class InteractableHandler : MonoBehaviour, IInteractable
         dropSequence.OnComplete(OnDropAnimationComplete);
 
         currentScaleTween = dropSequence;
-     }
+    }
 
     protected void PlayPickupAnimation()
     {
@@ -195,12 +197,18 @@ public abstract class InteractableHandler : MonoBehaviour, IInteractable
 
     protected void PlayReturnAnimation()
     {
-        if(currentPosTween != null)
+        if (currentPosTween != null)
         {
             currentPosTween.Kill();
         }
 
-        currentPosTween = transform.DOMove(originalPosition, 1f).SetEase(Ease.OutQuad);
+        Sequence returnSequence = DOTween.Sequence();
+
+        returnSequence.Append(transform.DOMove(originalPosition, 1f).SetEase(Ease.OutQuad));
+
+        returnSequence.OnComplete(OnReturnAnimationComplete);
+
+        currentPosTween = returnSequence;
     }
 
     private Vector3 AdjustScaleForNewParent(Vector3 targetWorldScale)

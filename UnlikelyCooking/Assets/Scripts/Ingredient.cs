@@ -7,7 +7,9 @@ public class IngredientData : ScriptableObject
 {
     public string ingredientName;
     public Sprite rawSprite;
-    public Sprite cookedSprite;
+    public Sprite cookedSprite; // and this
+    public Sprite flippedRawSprite; // probably should think of a better way to do this
+    public Sprite flippedCookedSprite; // and this
     public float cookTime = 5f;
     public bool requiresFlipping = false;
     public List<ToolType> validTools;
@@ -22,6 +24,8 @@ public class Ingredient : InteractableHandler
     private SpriteRenderer spriteRenderer;
 
     private bool isBeingDropped = false;
+    private bool canInteract; // So you can't spam interact on a flipping object
+    private bool isReturning; // So you can't flip or interact with a moving object
 
     public override InteractableType Type
     {
@@ -32,9 +36,27 @@ public class Ingredient : InteractableHandler
     {
         base.Awake();
         spriteRenderer = GetComponent<SpriteRenderer>();
+        canInteract = true;
     }
+
     public override bool CanInteract(ToolType currentTool)
     {
+        if (!canInteract)
+        {
+            Debug.Log("Current ingrediant not currently interactable");
+            return false;
+        }
+
+        switch (currentTool)
+        {
+            case ToolType.Hand:
+                break;
+            default:
+                if (isReturning)
+                    return false;
+                break;
+        }
+
         Debug.Log("Current tool: " + currentTool + " - can interact: " + data.validTools.Contains(currentTool));
         return data.validTools.Contains(currentTool);
     }
@@ -42,31 +64,81 @@ public class Ingredient : InteractableHandler
     public override void OnInteract(ToolType toolUsed)
     {
         Debug.Log(data.ingredientName + " interacted with by " + toolUsed);
-        if(toolUsed == ToolType.Hand)
+        switch (toolUsed) // Could switch to a dictionary with function values if this gets unreadable
         {
-            Debug.Log("Ingredient picked up");
-            col.enabled = false;
-            KillTween();
-
-            if (currentContainer != null)
-            {
-                currentContainer.RemoveIngredient(this);
-            }
-            PlayPickupAnimation();
-            isBeingDropped = false;
-            spriteRenderer.sortingOrder += 10;
+            case ToolType.Hand:
+                OnHandInteraction();
+                break;
+            case ToolType.Knife:
+                OnKnifeInteraction();
+                break;
+            case ToolType.Scissors:
+                OnScissorsInteraction();
+                break;
+            case ToolType.Tongs:
+                OnTongsInteraction();
+                break;
+            default:
+                break;
         }
     }
 
-    public override void OnInteractionEnd(ToolType toolUsed)
+    private void OnHandInteraction()
     {
-        if (toolUsed == ToolType.Hand)
+        Debug.Log("Ingredient picked up");
+        col.enabled = false;
+        KillTween();
+
+        if (currentContainer != null)
         {
-            Debug.Log("Ingredient dropped");
-            col.enabled = true;
-            isBeingDropped = true;
-            PlayDropAnimation();
-            spriteRenderer.sortingOrder -= 10;
+            currentContainer.RemoveIngredient(this);
+        }
+
+        PlayPickupAnimation();
+        isBeingDropped = false;
+        isReturning = false;
+        spriteRenderer.sortingOrder += 10;
+    }
+
+    private void OnKnifeInteraction()
+    {
+
+    }
+
+    private void OnScissorsInteraction()
+    {
+
+    }
+
+    private void OnTongsInteraction()
+    {
+        KillTween();
+        OnFlipStart();
+        canInteract = false;
+        spriteRenderer.sortingOrder += 10;
+
+        Debug.Log("Ingredient flipped");       
+    }
+
+    public override void OnInteractionEnd(ToolType toolUsed) // can also expand this like the on interact function
+    {
+        switch (toolUsed)
+        {
+            case ToolType.Hand:
+                Debug.Log("Ingredient dropped");
+                col.enabled = true;
+                isBeingDropped = true;
+                PlayDropAnimation();
+                spriteRenderer.sortingOrder -= 10;
+                break;
+            case ToolType.Knife:
+                break;
+            case ToolType.Scissors:
+                break;
+            case ToolType.Tongs:
+                break;
+            default:
+                break;
         }
     }
 
@@ -80,8 +152,14 @@ public class Ingredient : InteractableHandler
 
         if(currentContainer == null)
         {
+            isReturning = true;
             PlayReturnAnimation();
         }
+    }
+
+    protected override void OnReturnAnimationComplete()
+    {
+        isReturning = false;
     }
 
     public void SetContainer(Container container)
@@ -97,5 +175,29 @@ public class Ingredient : InteractableHandler
     public bool IsBeingDropped()
     {
         return isBeingDropped;
+    }
+
+    protected void OnFlipStart() // probably should make the values a variable or get it from the interactable handler
+    {
+        KillTween();
+
+        Sequence flipSequence = DOTween.Sequence();
+
+        flipSequence.Append(transform.DOScaleX(1.1f, 0.15f)
+            .SetEase(Ease.OutQuad));
+
+        flipSequence.Append(transform.DOScaleX(1f, 0.15f).SetDelay(0.1f)
+            .SetEase(Ease.OutQuad));
+
+        flipSequence.Insert(0, transform.DOScaleY(transform.localScale.y < 0 ? 1.1f : -1.1f, 0.15f).SetDelay(0.05f));
+        flipSequence.Insert(0.2f, transform.DOScaleY(transform.localScale.y < 0 ? 1f : -1f, 0.15f));
+
+        flipSequence.OnComplete(OnFlipEnd);
+    }
+
+    protected void OnFlipEnd()
+    {
+        canInteract = true;
+        spriteRenderer.sortingOrder -= 10;
     }
 }
