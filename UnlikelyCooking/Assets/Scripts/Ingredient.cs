@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using DG.Tweening;
+using Unity.VisualScripting;
 
 [CreateAssetMenu(fileName = "IngredientData", menuName = "Cooking/Ingredient")]
 public class IngredientData : ScriptableObject
@@ -11,6 +12,8 @@ public class IngredientData : ScriptableObject
     public Sprite flippedRawSprite; // probably should think of a better way to do this
     public Sprite flippedCookedSprite; // and this
     public float cookTime = 5f;
+    public float burnThreshold = 10f;
+    public float minCookTemperature = 100f;
     public bool requiresFlipping = false;
     public List<ToolType> validTools;
     public AudioClip pickupSound;
@@ -23,8 +26,7 @@ public class Ingredient : InteractableHandler
     private Container currentContainer;
     private SpriteRenderer spriteRenderer;
 
-    private bool isFlipped;
-    private bool isCooked;
+    private CookingHandler cookingHandler;
 
     private bool isBeingDropped = false;
     private bool canInteract; // So you can't spam interact on a flipping object
@@ -39,6 +41,11 @@ public class Ingredient : InteractableHandler
     {
         base.Awake();
         spriteRenderer = GetComponent<SpriteRenderer>();
+        cookingHandler = GetComponent<CookingHandler>();
+        if (cookingHandler == null)
+        {
+            Debug.LogError("CookingHandler component not found on the object.");
+        }
         canInteract = true;
     }
 
@@ -184,9 +191,9 @@ public class Ingredient : InteractableHandler
     {
         KillTween();
 
-        isFlipped = !isFlipped;
+        cookingHandler.HandleFlip();
 
-        Sequence flipSequence = DOTween.Sequence();
+        DG.Tweening.Sequence flipSequence = DOTween.Sequence();
 
         flipSequence.Append(transform.DOScaleX(1.1f, 0.15f)
             .SetEase(Ease.OutQuad));
@@ -197,7 +204,7 @@ public class Ingredient : InteractableHandler
         //flipSequence.Insert(0, transform.DOScaleY(transform.localScale.y < 0 ? 1.1f : -1.1f, 0.15f).SetDelay(0.05f));
         //flipSequence.Insert(0.2f, transform.DOScaleY(transform.localScale.y < 0 ? 1f : -1f, 0.15f));
 
-        flipSequence.Insert(0.1f, transform.DOScaleY(0, 0.1f).OnComplete(SetCorrectSprite));
+        flipSequence.Insert(0.1f, transform.DOScaleY(0, 0.1f).OnComplete(cookingHandler.UpdateSprite));
         flipSequence.Insert(0.2f, transform.DOScaleY(1f, 0.1f));
 
         flipSequence.OnComplete(OnFlipEnd);
@@ -209,26 +216,8 @@ public class Ingredient : InteractableHandler
         //spriteRenderer.sortingOrder -= 10;
     }
 
-    private void SetCorrectSprite()
+    public IngredientData GetIngredientData()
     {
-        if(isCooked)
-        {
-            if(isFlipped)
-            {
-                spriteRenderer.sprite = data.flippedCookedSprite;
-            }else
-            {
-                spriteRenderer.sprite = data.cookedSprite;
-            }
-        }else
-        {
-            if(isFlipped)
-            {
-                spriteRenderer.sprite = data.flippedRawSprite;
-            }else
-            {
-                spriteRenderer.sprite = data.rawSprite;
-            }
-        }
+        return data;
     }
 }

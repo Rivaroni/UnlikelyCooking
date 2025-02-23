@@ -13,7 +13,7 @@ public class Container : MonoBehaviour
 {
     public CookingState cookingState;
     private List<Ingredient> containedIngredients;
-    private float temperature;
+    [SerializeField] private float temperature;
 
     // we can check here if the ingredient is in the right order as the cookbook
     public void AddIngredient(Ingredient ingredient) 
@@ -53,8 +53,13 @@ public class Container : MonoBehaviour
         ingredient.SetContainer(null);
     }
 
-    public void RecieveHeat(float heat) // Will make more complex
+    public void SetTemperature(float temp) // Will make more complex
     {
-        temperature = heat;
+        temperature = temp;
+    }
+
+    public float GetTemperature()
+    {
+        return temperature;
     }
 }
