@@ -29,6 +29,7 @@ public class Tool : InteractableHandler
 
     private SpriteRenderer spriteRenderer;
 
+    [SerializeField] private MotionShape toolMotion;
     [SerializeField] private ToolType toolType;
     //Don't think we need this since we can just use the tooltype in the interact of the food
     //[SerializeField] private bool canFlip;
@@ -53,6 +54,11 @@ public class Tool : InteractableHandler
     public ToolType GetToolType()
     {
         return toolType;
+    }
+
+    public MotionShape GetMotionShape()
+    {
+        return toolMotion;
     }
 
     public override void OnInteract(ToolType heldTool)

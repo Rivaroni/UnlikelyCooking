@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class MotionRecognition : MonoBehaviour
 {
-    public MotionDetection detectionType;
+    public MotionShape motionShape;
 
     private int minPoints = 2;
     private int maxPoints = 20;
@@ -13,32 +13,36 @@ public class MotionRecognition : MonoBehaviour
     private List<Vector2> centeredPoints = new List<Vector2>();
     private List<float> pointsTimers = new List<float>();
     private bool isDrawing;
+    private bool isMinSize;
 
     private Camera cam;
+    private bool motionDetected;
 
     private void Start()
     {
         cam = Camera.main;
     }
 
-    public void Update()
+    public void BeginDetection()
     {
         Vector2 mouseWorldPoint = cam.ScreenToWorldPoint(Input.mousePosition);
-        if(Input.GetMouseButtonDown(0))
-        {
-            isDrawing = true;
-            AddPoint(mouseWorldPoint);
-        }
+        isDrawing = true;
+        AddPoint(mouseWorldPoint);
+    }
 
-        if(Input.GetMouseButtonUp(0))
-        {
-            isDrawing = false;
-            ClearPoints();
-        }
+    public void EndDetection()
+    {
+        motionDetected = false;
+        isDrawing = false;
+        ClearPoints();
+    }
 
-        if(Input.GetMouseButton(0))
+    public void Update()
+    {
+        if(isDrawing)
         {
-            if(Vector2.Distance(points[points.Count - 1], mouseWorldPoint) > detectionType.minPointDistance)
+            Vector2 mouseWorldPoint = cam.ScreenToWorldPoint(Input.mousePosition);
+            if (Vector2.Distance(points[points.Count - 1], mouseWorldPoint) > motionShape.minPointDistance)
             {
                 AddPoint(mouseWorldPoint);
                 if (points.Count > maxPoints)
@@ -62,14 +66,22 @@ public class MotionRecognition : MonoBehaviour
 
     private void DetectMotion()
     {
-        bool detectedMotion = detectionType.DetectMotion(centeredPoints);
-        Debug.Log(detectedMotion);
+        motionDetected = motionShape.DetectMotion(centeredPoints);
+    }
+
+    public bool IsMotionDetected()
+    {
+        if (!isMinSize)
+            return false;
+
+        Debug.Log(motionDetected);
+        return motionDetected;
     }
 
     private void AddPoint(Vector2 position)
     {
         points.Add(position);
-        pointsTimers.Add(detectionType.pointRemovalTime);
+        pointsTimers.Add(motionShape.pointRemovalTime);
     }
 
     private void RemovePoint()
@@ -92,6 +104,8 @@ public class MotionRecognition : MonoBehaviour
         {
             bounds.Encapsulate(points[i]);
         }
+
+        isMinSize = bounds.size.x > motionShape.minShapeSize.x && bounds.size.y > motionShape.minShapeSize.y;
 
         centeredPoints = new List<Vector2>(points);
         for (int i = 0; i < points.Count; i++)

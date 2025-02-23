@@ -2,9 +2,12 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "MotionDetection", menuName = "Cooking/Motion")]
-public class LineDetection : MotionDetection
+[CreateAssetMenu(fileName = "LineDetection", menuName = "Cooking/Motion")]
+public class LineMotion : MotionShape
 {
+    public Vector2 lineType;
+    public float requiredSimilarity; // 1 being exact and -1 being opposite
+
     public override bool DetectMotion(List<Vector2> centeredPoints)
     {
         Vector2 averageVector = Vector2.zero;
@@ -14,6 +17,9 @@ public class LineDetection : MotionDetection
         }
 
         averageVector.Normalize();
+
+        if(Vector2.Dot(averageVector, lineType) < requiredSimilarity)
+            return false;
 
         for (int i = 1; i < centeredPoints.Count; i++)
         {

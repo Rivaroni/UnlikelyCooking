@@ -46,7 +46,7 @@ public class Ingredient : InteractableHandler
     {
         if (!canInteract)
         {
-            Debug.Log("Current ingrediant not currently interactable");
+            //Debug.Log("Current ingrediant not currently interactable");
             return false;
         }
 

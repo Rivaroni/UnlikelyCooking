@@ -10,7 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bd6a9e4c47011cc4085086c854fa743c, type: 3}
-  m_Name: LineMotion
+  m_Name: LineUpMotion
   m_EditorClassIdentifier: 
   minPointDistance: 0.1
   pointRemovalTime: 0.3
+  minShapeSize: {x: 0, y: 0.5}
+  lineType: {x: 0, y: 1}
+  requiredSimilarity: 0.7

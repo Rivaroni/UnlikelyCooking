@@ -2,11 +2,11 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "MotionDetection", menuName = "Cooking/Motion")]
-public abstract class MotionDetection : ScriptableObject
+public abstract class MotionShape : ScriptableObject
 {
     public float minPointDistance;
     public float pointRemovalTime;
+    public Vector2 minShapeSize;
 
     public abstract bool DetectMotion(List<Vector2> centeredPoints);
 }
