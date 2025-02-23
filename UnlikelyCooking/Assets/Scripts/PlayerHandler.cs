@@ -15,6 +15,7 @@ public class PlayerHandler : MonoBehaviour
     private ToolType currentTool = ToolType.Hand;
 
     private InteractableHandler currentHoveredObject;
+    private float dropTimer;
 
     private void Start()
     {
@@ -51,15 +52,21 @@ public class PlayerHandler : MonoBehaviour
         }else
         {
             if (Input.GetMouseButtonDown(0))
+            {
+                dropTimer = 0.1f;
                 motionDetector.BeginDetection();
+            }
+
             if (Input.GetMouseButtonUp(0))
                 motionDetector.EndDetection();
 
-            if (Input.GetMouseButtonDown(0)) // probably more intuitive to change it so left click still drops the tool when placed on an empty area, so keeping motion with left click
+            if (Input.GetMouseButtonUp(0) && dropTimer > 0) // probably more intuitive to change it so left click still drops the tool when placed on an empty area, so keeping motion with left click
             {
                 HandleInteraction(mouseWorldPos);
             }
         }
+
+        dropTimer -= Time.deltaTime;
     }
 
     private void HandleToolMotionInteraction(Vector3 position)
@@ -72,6 +79,7 @@ public class PlayerHandler : MonoBehaviour
                 if (interactable.CanInteract(currentTool) && motionDetector.IsMotionDetected())
                 {
                     interactable.OnInteract(currentTool);
+                    dropTimer = 0; // So the player can do really quick and far flicks with the motion and not drop the tool
                 }
                 else
                 {
