@@ -118,7 +118,7 @@ public class Ingredient : InteractableHandler
         KillTween();
         OnFlipStart();
         canInteract = false;
-        spriteRenderer.sortingOrder += 10; // might not need this
+        //spriteRenderer.sortingOrder += 10; // might not need this
 
         Debug.Log("Ingredient flipped");       
     }
@@ -206,7 +206,7 @@ public class Ingredient : InteractableHandler
     protected void OnFlipEnd()
     {
         canInteract = true;
-        spriteRenderer.sortingOrder -= 10;
+        //spriteRenderer.sortingOrder -= 10;
     }
 
     private void SetCorrectSprite()
