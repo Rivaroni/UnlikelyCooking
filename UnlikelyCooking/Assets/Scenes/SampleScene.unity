@@ -1441,8 +1441,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7722f042901bb74478bc787adff4c62f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  minPointDistance: 0.1
-  pointRemovalTime: 0.5
+  detectionType: {fileID: 11400000, guid: d18b052b09f3c4243a47c17237fa6dbd, type: 2}
 --- !u!4 &1882296878
 Transform:
   m_ObjectHideFlags: 0
