@@ -23,6 +23,9 @@ public class Ingredient : InteractableHandler
     private Container currentContainer;
     private SpriteRenderer spriteRenderer;
 
+    private bool isFlipped;
+    private bool isCooked;
+
     private bool isBeingDropped = false;
     private bool canInteract; // So you can't spam interact on a flipping object
     private bool isReturning; // So you can't flip or interact with a moving object
@@ -115,7 +118,7 @@ public class Ingredient : InteractableHandler
         KillTween();
         OnFlipStart();
         canInteract = false;
-        spriteRenderer.sortingOrder += 10;
+        spriteRenderer.sortingOrder += 10; // might not need this
 
         Debug.Log("Ingredient flipped");       
     }
@@ -181,6 +184,8 @@ public class Ingredient : InteractableHandler
     {
         KillTween();
 
+        isFlipped = !isFlipped;
+
         Sequence flipSequence = DOTween.Sequence();
 
         flipSequence.Append(transform.DOScaleX(1.1f, 0.15f)
@@ -189,8 +194,11 @@ public class Ingredient : InteractableHandler
         flipSequence.Append(transform.DOScaleX(1f, 0.15f).SetDelay(0.1f)
             .SetEase(Ease.OutQuad));
 
-        flipSequence.Insert(0, transform.DOScaleY(transform.localScale.y < 0 ? 1.1f : -1.1f, 0.15f).SetDelay(0.05f));
-        flipSequence.Insert(0.2f, transform.DOScaleY(transform.localScale.y < 0 ? 1f : -1f, 0.15f));
+        //flipSequence.Insert(0, transform.DOScaleY(transform.localScale.y < 0 ? 1.1f : -1.1f, 0.15f).SetDelay(0.05f));
+        //flipSequence.Insert(0.2f, transform.DOScaleY(transform.localScale.y < 0 ? 1f : -1f, 0.15f));
+
+        flipSequence.Insert(0.1f, transform.DOScaleY(0, 0.1f).OnComplete(SetCorrectSprite));
+        flipSequence.Insert(0.2f, transform.DOScaleY(1f, 0.1f));
 
         flipSequence.OnComplete(OnFlipEnd);
     }
@@ -199,5 +207,28 @@ public class Ingredient : InteractableHandler
     {
         canInteract = true;
         spriteRenderer.sortingOrder -= 10;
+    }
+
+    private void SetCorrectSprite()
+    {
+        if(isCooked)
+        {
+            if(isFlipped)
+            {
+                spriteRenderer.sprite = data.flippedCookedSprite;
+            }else
+            {
+                spriteRenderer.sprite = data.cookedSprite;
+            }
+        }else
+        {
+            if(isFlipped)
+            {
+                spriteRenderer.sprite = data.flippedRawSprite;
+            }else
+            {
+                spriteRenderer.sprite = data.rawSprite;
+            }
+        }
     }
 }
