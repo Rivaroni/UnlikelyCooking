@@ -10,6 +10,7 @@ public class PlayerHandler : MonoBehaviour
     [SerializeField] private LayerMask interactableLayer;
     [SerializeField] private LayerMask containerLayer;
 
+    private InteractableHandler heldInteractable;
     private Ingredient heldIngredient;
     private Tool heldTool;
     private ToolType currentTool = ToolType.Hand;
@@ -41,14 +42,28 @@ public class PlayerHandler : MonoBehaviour
 
         CheckForHover(mouseWorldPos);
 
-        HandleToolMotionInteraction(mouseWorldPos); // part of the below fast implementation
-
         if (currentTool == ToolType.Hand) // fast implementation for proof of concept
         {
+            if(heldInteractable != null)
+            {
+                if(Input.GetMouseButtonUp(0))
+                {
+                    heldInteractable.OnInteractionEnd(currentTool);
+                    heldInteractable = null;
+                }
+                return;
+            }
+
             if (Input.GetMouseButtonDown(0))
             {
                 HandleInteraction(mouseWorldPos);
             }
+
+            //if(Input.GetMouseButton(0) && heldIngredient == null && heldTool == null)
+            //{
+            //    HandleApplianceInteractions(mouseWorldPos);
+            //}
+
         }else
         {
             if (Input.GetMouseButtonDown(0))
@@ -59,6 +74,8 @@ public class PlayerHandler : MonoBehaviour
 
             if (Input.GetMouseButtonUp(0))
                 motionDetector.EndDetection();
+
+            HandleToolMotionInteraction(mouseWorldPos); // part of the fast implementation
 
             if (Input.GetMouseButtonUp(0) && dropTimer > 0) // probably more intuitive to change it so left click still drops the tool when placed on an empty area, so keeping motion with left click
             {
@@ -71,23 +88,18 @@ public class PlayerHandler : MonoBehaviour
 
     private void HandleToolMotionInteraction(Vector3 position)
     {
-        if (heldTool != null)
+        IInteractable interactable = DetectInteractable(position);
+        if (interactable != null)
         {
-            IInteractable interactable = DetectInteractable(position);
-            if (interactable != null)
+            if (interactable.CanInteract(currentTool) && motionDetector.IsMotionDetected())
             {
-                if (interactable.CanInteract(currentTool) && motionDetector.IsMotionDetected())
-                {
-                    interactable.OnInteract(currentTool);
-                    dropTimer = 0; // So the player can do really quick and far flicks with the motion and not drop the tool
-                }
-                else
-                {
-                    // Some type of player feedback
-                }
+                interactable.OnInteract(currentTool);
+                dropTimer = 0; // So the player can do really quick and far flicks with the motion and not drop the tool
             }
-
-            return;
+            else
+            {
+                // Some type of player feedback maybe not
+            }
         }
     }
 
@@ -114,6 +126,7 @@ public class PlayerHandler : MonoBehaviour
             }
             heldIngredient.OnInteractionEnd(currentTool);
             heldIngredient = null;
+
             return;
         }
 
@@ -129,24 +142,7 @@ public class PlayerHandler : MonoBehaviour
                 motionDetector.EndDetection();
                 currentTool = ToolType.Hand;
             }
-            //IInteractable interactable = DetectInteractable(position);
-            //if (interactable != null)
-            //{
-            //    if(interactable.CanInteract(currentTool))
-            //    {
-            //        interactable.OnInteract(currentTool);
-            //    }else
-            //    {
-            //        // Some type of player feedback
-            //    }
-            //}else
-            //{
-            //    Debug.Log("Dropped tool current tool: " + currentTool);
-            //    heldTool.OnInteractionEnd(currentTool);
-            //    heldTool = null;
-            //    motionDetector.EndDetection();
-            //    currentTool = ToolType.Hand;
-            //}
+
             return;
         }
 
@@ -174,6 +170,13 @@ public class PlayerHandler : MonoBehaviour
 
                 interactable.OnInteract(currentTool);
                 Debug.Log("Current tool: " + currentTool);
+            }
+
+            if(interactable.Type == InteractableType.ApplianceGadget)
+            {
+                heldInteractable = interactable.GetObject().GetComponent<InteractableHandler>();
+                if(interactable.CanInteract(currentTool))
+                    interactable.OnInteract(currentTool);
             }
         }
     }

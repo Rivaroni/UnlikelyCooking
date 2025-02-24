@@ -7,7 +7,8 @@ public enum InteractableType
     Container,
     Cookbook,
     Memory,
-    Tool
+    Tool,
+    ApplianceGadget
 }
 
 public interface IInteractable
