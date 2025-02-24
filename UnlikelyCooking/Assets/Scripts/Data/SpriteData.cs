@@ -5,22 +5,21 @@ using UnityEngine;
 [System.Serializable]
 public class SpriteData
 {
-    public Sprite rawSprite;
+    public Sprite defaultSprite, defaultSpriteOutline;
 
     public bool canCook;
-    public Sprite cookedSprite;
-    public Sprite burnedSprite;
+    public Sprite cookedSprite, cookedSpriteOutline;
+    public Sprite burnedSprite, burnedSpriteOutline;
 
     public bool canFlip;
-    public Sprite flippedRawSprite;
-    public Sprite flippedCookedSprite;
-    public Sprite flippedBurnedSprite;
+    public Sprite flippedRawSprite, flippedRawSpriteOutline;
+    public Sprite flippedCookedSprite, flippedCookedSpriteOutline;
+    public Sprite flippedBurnedSprite, flippedBurnedSpriteOutline;
 
     public bool canOpen;
-    public Sprite cutSprite;
+    public Sprite cutSprite, cutSpriteOutline;
+    public Sprite emptySprite;
 
     public bool isTool;
-
-
-
+    public Sprite usingToolSprite;
 }

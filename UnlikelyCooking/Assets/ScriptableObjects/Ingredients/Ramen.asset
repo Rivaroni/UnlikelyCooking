@@ -17,9 +17,9 @@ MonoBehaviour:
   cookedSprite: {fileID: 21300000, guid: 065a3566166c24b55af34a7e9c46cb4b, type: 3}
   flippedRawSprite: {fileID: 21300000, guid: 065a3566166c24b55af34a7e9c46cb4b, type: 3}
   flippedCookedSprite: {fileID: 21300000, guid: 065a3566166c24b55af34a7e9c46cb4b, type: 3}
-  cookTime: 5
-  burnThreshold: 10
-  minCookTemperature: 100
+  cookTime: 10
+  burnThreshold: 20
+  minCookTemperature: 60
   requiresFlipping: 0
   validTools: 0000000001000000
   pickupSound: {fileID: 0}
