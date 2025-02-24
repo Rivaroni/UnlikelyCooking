@@ -5,6 +5,7 @@ using UnityEngine;
 
 public class HeatHandler : InteractableHandler
 {
+    public FireSpriteHandler fire;
     public Sprite normalSprite;
     public Sprite hoverAndInteractSprite;
 
@@ -63,7 +64,10 @@ public class HeatHandler : InteractableHandler
 
     private void SetTemp(float angleStrength)
     {
-        temperature = tempCurve.Evaluate(angleStrength) * tempMultiplier;
+        temperature = tempCurve.Evaluate(angleStrength);
+        fire.UpdateFire(temperature);
+
+        temperature *= tempMultiplier;
         container.SetTemperature(temperature);
     }
 

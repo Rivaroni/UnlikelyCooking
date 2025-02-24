@@ -49,6 +49,17 @@ public class IngrediantPacket : Ingredient
         currentContainer = container;
         canInteract = false;
         spriteRenderer.sprite = data.flippedRawSprite;
+        PlayDropAnimation();
+    }
+
+    protected override void OnDropAnimationComplete()
+    {
+        if (transform.parent != null && currentContainer == null)
+        {
+            transform.SetParent(null);
+        }
+        isBeingDropped = false;
+
         PlayReturnAnimation();
     }
 
