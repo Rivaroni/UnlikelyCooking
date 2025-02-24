@@ -70,10 +70,14 @@ public class PlayerHandler : MonoBehaviour
             {
                 dropTimer = 0.25f;
                 motionDetector.BeginDetection();
+                heldTool.OnUseStart();
             }
 
             if (Input.GetMouseButtonUp(0))
+            {
+                heldTool.OnUseEnd();
                 motionDetector.EndDetection();
+            }
 
             HandleToolMotionInteraction(mouseWorldPos); // part of the fast implementation
 
@@ -201,7 +205,8 @@ public class PlayerHandler : MonoBehaviour
 
     private void CheckForHover(Vector3 position)
     {
-        if (heldIngredient != null || heldTool != null)
+        //if (heldIngredient != null || heldTool != null)
+        if (heldIngredient != null)
             return;
 
         RaycastHit2D hit = Physics2D.Raycast(position, Vector2.zero, 0.1f, interactableLayer);
@@ -212,6 +217,11 @@ public class PlayerHandler : MonoBehaviour
             {
                 Ingredient ingredient = hitInteractable as Ingredient;
                 if (ingredient != null && ingredient.IsBeingDropped())
+                {
+                    return;
+                }
+
+                if(!hitInteractable.CanInteract(currentTool))
                 {
                     return;
                 }

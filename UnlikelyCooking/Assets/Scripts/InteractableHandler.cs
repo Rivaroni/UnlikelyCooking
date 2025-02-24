@@ -58,7 +58,7 @@ public abstract class InteractableHandler : MonoBehaviour, IInteractable
 
     protected virtual void OnReturnAnimationComplete() { }
 
-    public void OnHoverEnter()
+    public virtual void OnHoverEnter()
     {
         /* I think scaling should be done when picked up 
          * I'm thinking we change it to one of the following:
@@ -94,7 +94,7 @@ public abstract class InteractableHandler : MonoBehaviour, IInteractable
         */
     }
 
-    public void OnHoverExit()
+    public virtual void OnHoverExit()
     {
         /* Changing the scaling to be based off picking up and dropping
         Ingredient ingredient = this as Ingredient;

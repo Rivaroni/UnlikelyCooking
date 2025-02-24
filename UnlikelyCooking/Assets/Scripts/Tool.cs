@@ -27,10 +27,13 @@ public class Tool : InteractableHandler
 {
     //[SerializeField] private ToolData data;
 
-    private SpriteRenderer spriteRenderer;
-
+    //Should replace some of this stuff with a general scriptable object for sprites
+    [SerializeField] private Sprite normalSprite;
+    [SerializeField] private Sprite hoveredSprite;
+    [SerializeField] private Sprite usingSprite;
     [SerializeField] private MotionShape toolMotion;
     [SerializeField] private ToolType toolType;
+    private SpriteRenderer spriteRenderer;
     //Don't think we need this since we can just use the tooltype in the interact of the food
     //[SerializeField] private bool canFlip;
     //[SerializeField] private bool canCut;
@@ -39,6 +42,16 @@ public class Tool : InteractableHandler
     {
         spriteRenderer = GetComponent<SpriteRenderer>();
 
+    }
+
+    public void OnUseStart()
+    {
+        spriteRenderer.sprite = usingSprite;
+    }
+
+    public void OnUseEnd()
+    {
+        spriteRenderer.sprite = normalSprite;
     }
 
     public override InteractableType Type
@@ -61,9 +74,20 @@ public class Tool : InteractableHandler
         return toolMotion;
     }
 
+    public override void OnHoverEnter()
+    {
+        spriteRenderer.sprite = hoveredSprite;
+    }
+
+    public override void OnHoverExit()
+    {
+        spriteRenderer.sprite = normalSprite;
+    }
+
     public override void OnInteract(ToolType heldTool)
     {
         Debug.Log("Tool picked up");
+        spriteRenderer.sprite = normalSprite;
         col.enabled = false;
         spriteRenderer.sortingOrder += 10;
         PlayPickupAnimation();
@@ -74,6 +98,7 @@ public class Tool : InteractableHandler
         Debug.Log("Tool dropped");
         col.enabled = true;
         spriteRenderer.sortingOrder -= 10;
+        spriteRenderer.sprite = hoveredSprite;
         PlayDropAnimation();
     }
 

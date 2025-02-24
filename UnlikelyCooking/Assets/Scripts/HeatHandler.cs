@@ -26,6 +26,7 @@ public class HeatHandler : InteractableHandler
     {
         cam = Camera.main;
         angle = 40;
+        transform.rotation = Quaternion.Euler(new Vector3(0, 0, angle));
     }
 
     private void Update()

@@ -5,7 +5,13 @@ using DG.Tweening;
 
 public class Packet : InteractableHandler
 {
+    //Should replace some of this stuff with a general scriptable object for sprites, probably should use a dictionary, maybe we use the free serialized dictionaries
+    [SerializeField] private Sprite normalSprite;
+    [SerializeField] private Sprite hoveredSprite;
+    [SerializeField] private Sprite cutSpriteOutline;
+
     public Sprite cutSprite;
+    public Sprite emptySprite;
     public Vector3 moveOnOpen;
     public bool isCut;
     public GameObject heldIngredient;
@@ -18,7 +24,12 @@ public class Packet : InteractableHandler
 
     public override bool CanInteract(ToolType currentTool)
     {
-        return currentTool == ToolType.Hand || currentTool == ToolType.Scissors;
+        if (isCut)
+            return currentTool == ToolType.Hand;
+        else
+            return currentTool == ToolType.Scissors;
+            // return currentTool == ToolType.Scissors || currentTool == ToolType.Hand; Do want to let the player pick it up even if for no use case
+            // should probably change being pickupable to an interface maybe then, not that important
     }
 
     public override void OnInteract(ToolType toolUsed)
@@ -29,6 +40,9 @@ public class Packet : InteractableHandler
                 if(isCut)
                 {
                     OnPullOut();
+                }else
+                {
+                    //if we implement the picking up
                 }
                 break;
             case ToolType.Scissors:
@@ -40,6 +54,16 @@ public class Packet : InteractableHandler
             default:
                 break;
         }
+    }
+
+    public override void OnHoverEnter()
+    {
+        sprite.sprite = isCut ? cutSpriteOutline : hoveredSprite;
+    }
+
+    public override void OnHoverExit()
+    {
+        sprite.sprite = isCut ? cutSprite : normalSprite;
     }
 
     private void OnCut()
@@ -64,6 +88,7 @@ public class Packet : InteractableHandler
         transform.DOScale(1f, 0.2f).SetDelay(0.2f);
 
         col.enabled = false;
+        sprite.sprite = emptySprite;
     }
 
     public override void OnInteractionEnd(ToolType toolUsed)
