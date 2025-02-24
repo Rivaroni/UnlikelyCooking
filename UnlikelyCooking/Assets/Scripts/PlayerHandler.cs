@@ -68,7 +68,7 @@ public class PlayerHandler : MonoBehaviour
         {
             if (Input.GetMouseButtonDown(0))
             {
-                dropTimer = 0.1f;
+                dropTimer = 0.25f;
                 motionDetector.BeginDetection();
             }
 
@@ -176,6 +176,12 @@ public class PlayerHandler : MonoBehaviour
             {
                 heldInteractable = interactable.GetObject().GetComponent<InteractableHandler>();
                 if(interactable.CanInteract(currentTool))
+                    interactable.OnInteract(currentTool);
+            }
+
+            if(interactable.Type == InteractableType.Packet)
+            {
+                if (interactable.CanInteract(currentTool))
                     interactable.OnInteract(currentTool);
             }
         }

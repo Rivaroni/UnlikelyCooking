@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 586b6792ed1c9c84ea1098ba2024b59c, type: 3}
+  m_Name: AnyLineMotion
+  m_EditorClassIdentifier: 
+  minPointDistance: 0.1
+  pointRemovalTime: 0.3
+  minShapeSize: {x: 0, y: 0}
+  maxPoints: 100
+  requiredSimilarity: 0.4
+  minLineDistance: 2

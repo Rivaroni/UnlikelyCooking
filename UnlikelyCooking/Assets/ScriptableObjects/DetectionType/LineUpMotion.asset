@@ -17,4 +17,4 @@ MonoBehaviour:
   minShapeSize: {x: 0, y: 0.5}
   maxPoints: 20
   lineType: {x: 0, y: 1}
-  requiredSimilarity: 0.7
+  requiredSimilarity: 0.6

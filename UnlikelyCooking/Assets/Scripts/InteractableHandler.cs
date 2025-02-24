@@ -8,7 +8,8 @@ public enum InteractableType
     Cookbook,
     Memory,
     Tool,
-    ApplianceGadget
+    ApplianceGadget,
+    Packet
 }
 
 public interface IInteractable

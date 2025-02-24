@@ -5,10 +5,13 @@ using UnityEngine;
 
 public class HeatHandler : InteractableHandler
 {
+    public AnimationCurve tempCurve;
+    public float tempMultiplier;
     public Container container;
 
     private float temperature = 999f;
     private float startAngle = -90;
+    private float angle;
     private bool isInteractedWith;
 
     private Camera cam;
@@ -22,6 +25,7 @@ public class HeatHandler : InteractableHandler
     void Start()
     {
         cam = Camera.main;
+        angle = 40;
     }
 
     private void Update()
@@ -38,15 +42,22 @@ public class HeatHandler : InteractableHandler
             if(mousePos.y < 0)
                 mousePos.y = 0;
 
-            float angle = Mathf.Atan2(mousePos.y, mousePos.x) * Mathf.Rad2Deg + startAngle;
+            angle = Mathf.Atan2(mousePos.y, mousePos.x) * Mathf.Rad2Deg + startAngle;
 
             if (angle < -40)
                 angle = -40;
             else if (angle > 40)
                 angle = 40;
-
-            transform.rotation = Quaternion.Lerp(transform.rotation, Quaternion.Euler(new Vector3(0, 0, angle)), Time.deltaTime * 15);
         }
+
+        transform.rotation = Quaternion.Lerp(transform.rotation, Quaternion.Euler(new Vector3(0, 0, angle)), Time.deltaTime * 15);
+        SetTemp(Mathf.InverseLerp(40, -40, angle));
+    }
+
+    private void SetTemp(float angleStrength)
+    {
+        temperature = tempCurve.Evaluate(angleStrength) * tempMultiplier;
+        container.SetTemperature(temperature);
     }
 
     public override bool CanInteract(ToolType currentTool)
@@ -62,7 +73,6 @@ public class HeatHandler : InteractableHandler
     public override void OnInteractionEnd(ToolType toolUsed)
     {
         isInteractedWith = false;
-        container.SetTemperature(temperature);
     }
 
     public override GameObject GetObject()
