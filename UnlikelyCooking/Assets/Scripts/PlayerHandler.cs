@@ -206,7 +206,7 @@ public class PlayerHandler : MonoBehaviour
     private void CheckForHover(Vector3 position)
     {
         //if (heldIngredient != null || heldTool != null)
-        if (heldIngredient != null)
+        if (heldIngredient != null || heldInteractable != null)
             return;
 
         RaycastHit2D hit = Physics2D.Raycast(position, Vector2.zero, 0.1f, interactableLayer);

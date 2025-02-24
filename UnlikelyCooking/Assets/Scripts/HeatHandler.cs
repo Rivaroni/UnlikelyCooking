@@ -5,6 +5,9 @@ using UnityEngine;
 
 public class HeatHandler : InteractableHandler
 {
+    public Sprite normalSprite;
+    public Sprite hoverAndInteractSprite;
+
     public AnimationCurve tempCurve;
     public float tempMultiplier;
     public Container container;
@@ -13,6 +16,8 @@ public class HeatHandler : InteractableHandler
     private float startAngle = -90;
     private float angle;
     private bool isInteractedWith;
+    private SpriteRenderer sprite;
+    private bool isHovered;
 
     private Camera cam;
 
@@ -24,6 +29,7 @@ public class HeatHandler : InteractableHandler
     // Just for testing purposes we can make it a radial knob so u can turn the heat to a certain temperature if we want to be complex
     void Start()
     {
+        sprite = GetComponent<SpriteRenderer>();
         cam = Camera.main;
         angle = 40;
         transform.rotation = Quaternion.Euler(new Vector3(0, 0, angle));
@@ -69,11 +75,27 @@ public class HeatHandler : InteractableHandler
     public override void OnInteract(ToolType toolUsed)
     {
         isInteractedWith = true;
+        sprite.sprite = hoverAndInteractSprite;
     }
 
     public override void OnInteractionEnd(ToolType toolUsed)
     {
         isInteractedWith = false;
+        if (!isHovered)
+            sprite.sprite = normalSprite;
+    }
+
+    public override void OnHoverEnter()
+    {
+        isHovered = true;
+        sprite.sprite = hoverAndInteractSprite;
+    }
+
+    public override void OnHoverExit()
+    {
+        isHovered = false;
+        if (!isInteractedWith)
+            sprite.sprite = normalSprite;
     }
 
     public override GameObject GetObject()

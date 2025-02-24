@@ -13,9 +13,10 @@ public class Packet : InteractableHandler
     public Sprite cutSprite;
     public Sprite emptySprite;
     public Vector3 moveOnOpen;
-    public bool isCut;
     public GameObject heldIngredient;
     public SpriteRenderer sprite;
+    private bool isCut;
+    private bool isPulled;
 
     public override InteractableType Type
     {
@@ -58,11 +59,17 @@ public class Packet : InteractableHandler
 
     public override void OnHoverEnter()
     {
+        if (isPulled)
+            return;
+
         sprite.sprite = isCut ? cutSpriteOutline : hoveredSprite;
     }
 
     public override void OnHoverExit()
     {
+        if (isPulled)
+            return;
+
         sprite.sprite = isCut ? cutSprite : normalSprite;
     }
 
@@ -88,6 +95,7 @@ public class Packet : InteractableHandler
         transform.DOScale(1f, 0.2f).SetDelay(0.2f);
 
         col.enabled = false;
+        isPulled = true;
         sprite.sprite = emptySprite;
     }
 

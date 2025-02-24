@@ -150,7 +150,7 @@ public abstract class InteractableHandler : MonoBehaviour, IInteractable
         }
 
         Vector3 currentScale = originalScale;
-        if (transform.parent != originalParent)
+        if (transform.parent != originalParent && transform.parent != null)
         {
             currentScale = AdjustScaleForNewParent(originalWorldScale);
         }
