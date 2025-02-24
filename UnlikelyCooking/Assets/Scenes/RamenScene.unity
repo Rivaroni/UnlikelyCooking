@@ -188,7 +188,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bb92fb35337addf4d87589af4f25e07b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  cutSprite: {fileID: -322441358, guid: 8ef54dcddadd1a341a78f7d9da139e5b, type: 3}
+  normalSprite: {fileID: 827965609, guid: 9069497ffb9b54846a6e9c7392c1b402, type: 3}
+  hoveredSprite: {fileID: 927194536, guid: b8bf39d380a463b459bba40f9e603104, type: 3}
+  cutSpriteOutline: {fileID: 678649353, guid: b8bf39d380a463b459bba40f9e603104, type: 3}
+  cutSprite: {fileID: -664080957, guid: 9747fe48f483691499edec011b7846b7, type: 3}
+  emptySprite: {fileID: -322441358, guid: 8ef54dcddadd1a341a78f7d9da139e5b, type: 3}
   moveOnOpen: {x: 0, y: 0.5, z: 0}
   isCut: 0
   heldIngredient: {fileID: 1736497136}
