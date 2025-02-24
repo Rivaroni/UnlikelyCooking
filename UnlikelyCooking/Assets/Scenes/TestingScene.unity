@@ -190,7 +190,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   motionShape: {fileID: 11400000, guid: 588af519da7dd354fafb18cad99abd07, type: 2}
-  testingMode: 0
+  testingMode: 1
 --- !u!114 &150090596
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1188,7 +1188,7 @@ Transform:
   m_GameObject: {fileID: 1736497136}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 6.62, y: 1.94, z: 0}
+  m_LocalPosition: {x: 4.3, y: 1.61, z: 0}
   m_LocalScale: {x: 0.7409749, y: 0.7409749, z: 0.7409749}
   m_ConstrainProportionsScale: 0
   m_Children: []

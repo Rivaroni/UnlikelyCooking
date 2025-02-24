@@ -10,7 +10,8 @@ public class HeatHandler : InteractableHandler
     private float temperature = 999f;
     private float startAngle = -90;
     private bool isInteractedWith;
-    private float lastAngle;
+
+    private Camera cam;
 
     public override InteractableType Type
     {
@@ -20,7 +21,7 @@ public class HeatHandler : InteractableHandler
     // Just for testing purposes we can make it a radial knob so u can turn the heat to a certain temperature if we want to be complex
     void Start()
     {
-
+        cam = Camera.main;
     }
 
     private void Update()
@@ -30,15 +31,21 @@ public class HeatHandler : InteractableHandler
             Vector3 mousePos = Input.mousePosition;
             mousePos.z = 5.23f;
 
-            Vector3 objectPos = Camera.main.WorldToScreenPoint(transform.position);
+            Vector3 objectPos = cam.WorldToScreenPoint(transform.position);
             mousePos.x = mousePos.x - objectPos.x;
             mousePos.y = mousePos.y - objectPos.y;
 
+            if(mousePos.y < 0)
+                mousePos.y = 0;
+
             float angle = Mathf.Atan2(mousePos.y, mousePos.x) * Mathf.Rad2Deg + startAngle;
-            angle = Mathf.Clamp(angle, -90, 90);
-            if (angle > -90 && angle < 90)
-                lastAngle = angle;
-            transform.rotation = Quaternion.Lerp(transform.rotation, Quaternion.Euler(new Vector3(0, 0, lastAngle)), Time.deltaTime * 15);
+
+            if (angle < -40)
+                angle = -40;
+            else if (angle > 40)
+                angle = 40;
+
+            transform.rotation = Quaternion.Lerp(transform.rotation, Quaternion.Euler(new Vector3(0, 0, angle)), Time.deltaTime * 15);
         }
     }
 
