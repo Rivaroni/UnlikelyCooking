@@ -22,7 +22,6 @@ public enum ToolType
     Tongs
 }
 
-
 public class Tool : InteractableHandler
 {
     //[SerializeField] private ToolData data;

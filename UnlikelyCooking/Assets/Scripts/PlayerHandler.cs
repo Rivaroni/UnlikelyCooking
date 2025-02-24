@@ -118,7 +118,9 @@ public class PlayerHandler : MonoBehaviour
                 Container container = hitInfo.collider.GetComponent<Container>();
                 if (container != null)
                 {
-                    container.AddIngredient(heldIngredient);
+                    if(heldIngredient.CanSetContainer())
+                        container.AddIngredient(heldIngredient);
+
                     heldIngredient.OnInteractionEnd(currentTool);
                     heldIngredient = null;
                     return;

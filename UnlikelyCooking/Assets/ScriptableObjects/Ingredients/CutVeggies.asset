@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: CutVeggies
   m_EditorClassIdentifier: Assembly-CSharp::IngredientData
   ingredientName: CutVeggies
-  rawSprite: {fileID: 0}
-  cookedSprite: {fileID: 0}
-  flippedRawSprite: {fileID: 0}
+  rawSprite: {fileID: 239694887, guid: 28d6957a06515f346b63703448cacb2a, type: 3}
+  cookedSprite: {fileID: 239694887, guid: 28d6957a06515f346b63703448cacb2a, type: 3}
+  flippedRawSprite: {fileID: -2083270450, guid: 39da6e799112f634eb667c2c0be4f581, type: 3}
   flippedCookedSprite: {fileID: 0}
   cookTime: 5
   burnThreshold: 10

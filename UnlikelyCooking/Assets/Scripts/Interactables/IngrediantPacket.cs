@@ -1,0 +1,62 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using DG.Tweening;
+
+public class IngrediantPacket : Ingredient
+{
+    private bool isOpen;
+
+    public override bool CanInteract(ToolType currentTool)
+    {
+        if (isOpen && currentTool == ToolType.Scissors)
+            return false;
+        else if (!isOpen && currentTool == ToolType.Scissors)
+            return true;
+
+        return base.CanInteract(currentTool);
+    }
+
+    public override void OnInteract(ToolType toolUsed)
+    {
+        Debug.Log(data.ingredientName + " interacted with by " + toolUsed);
+        switch (toolUsed) // Could switch to a dictionary with function values if this gets unreadable
+        {
+            case ToolType.Hand:
+                OnHandInteraction();
+                break;
+            case ToolType.Knife:
+                OnKnifeInteraction();
+                break;
+            case ToolType.Scissors:
+                OnScissorsInteraction();
+                break;
+            case ToolType.Tongs:
+                OnTongsInteraction();
+                break;
+            default:
+                break;
+        }
+    }
+
+    public override bool CanSetContainer()
+    {
+        return isOpen;
+    }
+
+    public override void SetContainer(Container container)
+    {
+        currentContainer = container;
+        canInteract = false;
+        spriteRenderer.sprite = data.flippedRawSprite;
+        PlayReturnAnimation();
+    }
+
+    public override void OnScissorsInteraction()
+    {
+        isOpen = true;
+        transform.DOScale(1.05f, 0.2f);
+        transform.DOScale(1f, 0.2f).SetDelay(0.2f);
+        spriteRenderer.sprite = data.cookedSprite;
+    }
+}

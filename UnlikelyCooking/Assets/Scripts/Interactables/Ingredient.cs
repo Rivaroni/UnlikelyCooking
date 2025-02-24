@@ -3,34 +3,17 @@ using UnityEngine;
 using DG.Tweening;
 using Unity.VisualScripting;
 
-[CreateAssetMenu(fileName = "IngredientData", menuName = "Cooking/Ingredient")]
-public class IngredientData : ScriptableObject
-{
-    public string ingredientName;
-    public Sprite rawSprite;
-    public Sprite cookedSprite; // and this
-    public Sprite flippedRawSprite; // probably should think of a better way to do this
-    public Sprite flippedCookedSprite; // and this
-    public float cookTime = 5f;
-    public float burnThreshold = 10f;
-    public float minCookTemperature = 100f;
-    public bool requiresFlipping = false;
-    public List<ToolType> validTools;
-    public AudioClip pickupSound;
-    public AudioClip dropSound;
-}
-
 public class Ingredient : InteractableHandler
 {
-    [SerializeField] private IngredientData data;
-    private Container currentContainer;
-    private SpriteRenderer spriteRenderer;
+    [SerializeField] protected IngredientData data;
+    protected Container currentContainer;
+    protected SpriteRenderer spriteRenderer;
 
-    private CookingHandler cookingHandler;
+    protected CookingHandler cookingHandler;
 
-    private bool isBeingDropped = false;
-    private bool canInteract; // So you can't spam interact on a flipping object
-    private bool isReturning; // So you can't flip or interact with a moving object
+    protected bool isBeingDropped = false;
+    protected bool canInteract; // So you can't spam interact on a flipping object
+    protected bool isReturning; // So you can't flip or interact with a moving object
 
     public override InteractableType Type
     {
@@ -93,7 +76,7 @@ public class Ingredient : InteractableHandler
         }
     }
 
-    private void OnHandInteraction()
+    public virtual void OnHandInteraction()
     {
         Debug.Log("Ingredient picked up");
         col.enabled = false;
@@ -110,17 +93,17 @@ public class Ingredient : InteractableHandler
         spriteRenderer.sortingOrder += 10;
     }
 
-    private void OnKnifeInteraction()
+    public virtual void OnKnifeInteraction()
     {
 
     }
 
-    private void OnScissorsInteraction()
+    public virtual void OnScissorsInteraction()
     {
 
     }
 
-    private void OnTongsInteraction()
+    public virtual void OnTongsInteraction()
     {
         KillTween();
         OnFlipStart();
@@ -172,7 +155,12 @@ public class Ingredient : InteractableHandler
         isReturning = false;
     }
 
-    public void SetContainer(Container container)
+    public virtual bool CanSetContainer()
+    {
+        return true;
+    }
+
+    public virtual void SetContainer(Container container)
     {
         currentContainer = container;
     }

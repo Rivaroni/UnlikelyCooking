@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: AnyLineMotion
   m_EditorClassIdentifier: 
   minPointDistance: 0.1
-  pointRemovalTime: 0.5
+  pointRemovalTime: 0.3
   minShapeSize: {x: 0, y: 0}
   maxPoints: 100
   requiredSimilarity: 0.4
