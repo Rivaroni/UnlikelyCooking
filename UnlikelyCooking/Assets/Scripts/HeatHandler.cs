@@ -10,6 +10,7 @@ public class HeatHandler : InteractableHandler
     private float temperature = 999f;
     private float startAngle = -90;
     private bool isInteractedWith;
+    private float lastAngle;
 
     public override InteractableType Type
     {
@@ -34,19 +35,11 @@ public class HeatHandler : InteractableHandler
             mousePos.y = mousePos.y - objectPos.y;
 
             float angle = Mathf.Atan2(mousePos.y, mousePos.x) * Mathf.Rad2Deg + startAngle;
-            transform.rotation = Quaternion.Lerp(transform.rotation, Quaternion.Euler(new Vector3(0, 0, angle)), Time.deltaTime * 15);
+            angle = Mathf.Clamp(angle, -90, 90);
+            if (angle > -90 && angle < 90)
+                lastAngle = angle;
+            transform.rotation = Quaternion.Lerp(transform.rotation, Quaternion.Euler(new Vector3(0, 0, lastAngle)), Time.deltaTime * 15);
         }
-    }
-
-    // Sets the temperature to temp value when clicking the knob
-    void OnMouseDown()
-    {
-        if(container != null)
-        {
-            container.SetTemperature(temperature);
-            Debug.Log("Temperature set to: " + temperature);
-        }
-
     }
 
     public override bool CanInteract(ToolType currentTool)
@@ -62,6 +55,7 @@ public class HeatHandler : InteractableHandler
     public override void OnInteractionEnd(ToolType toolUsed)
     {
         isInteractedWith = false;
+        container.SetTemperature(temperature);
     }
 
     public override GameObject GetObject()
