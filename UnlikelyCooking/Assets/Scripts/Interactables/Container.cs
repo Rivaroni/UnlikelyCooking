@@ -15,17 +15,35 @@ public class Container : MonoBehaviour
     private List<Ingredient> containedIngredients;
     [SerializeField] private float temperature;
 
-    // we can check here if the ingredient is in the right order as the cookbook
-    public void AddIngredient(Ingredient ingredient) 
+    private InteractionValidator interactionValidator;
+
+    private void Awake()
     {
+        interactionValidator = FindObjectOfType<InteractionValidator>();
+    }
+
+    // we can check here if the ingredient is in the right order as the cookbook
+     public bool AddIngredient(Ingredient ingredient) 
+    { 
         if(containedIngredients == null)
         {
             containedIngredients = new List<Ingredient>();
         }
+        
         if (containedIngredients.Contains(ingredient) || ingredient == null)
         {
-            Debug.Log("Invalid Ingredient");
-            return;
+            return false;
+        }
+        
+        if (interactionValidator != null)
+        {
+            bool isValid = interactionValidator.ValidateInteraction(
+                ingredient.gameObject, RecipeInteractionType.PlaceInContainer);
+            
+            if (!isValid)
+            {
+                return false;
+            }
         }
 
         Vector3 worldPos = ingredient.transform.position;
@@ -42,8 +60,10 @@ public class Container : MonoBehaviour
         ingredient.transform.position = worldPos;
         ingredient.SetContainer(this);
 
-        Debug.Log("Ingredient added to container");
+        Debug.Log($"[Container] Successfully added {ingredient.name} to container");
+        return true;
     }
+
 
     public void RemoveIngredient(Ingredient ingredient)
     {

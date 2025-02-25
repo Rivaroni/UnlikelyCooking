@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d45225f6988e4129bc21209adc9b160, type: 3}
+  m_Name: Ramen
+  m_EditorClassIdentifier: 
+  recipeID: ramen
+  recipeTitleText: Instant Ramen Instructions
+  description: 'Level 1 player must make instant ramen
+
+'
+  steps:
+  - instruction: 'Cut open the ramen packet
+
+'
+    validInteractions:
+    - targetObjectType: 1
+      interactionType: 1
+      isCompleted: 1
+    isCompleted: 1
+    isHidden: 0
+  - instruction: 'Turn on heat
+
+'
+    validInteractions:
+    - targetObjectType: 6
+      interactionType: 0
+      isCompleted: 1
+    isCompleted: 1
+    isHidden: 0
+  - instruction: Add ramen into the pan
+    validInteractions:
+    - targetObjectType: 4
+      interactionType: 4
+      isCompleted: 1
+    isCompleted: 1
+    isHidden: 0
+  - instruction: Once ramen is cooking add the veggie packet and seasoning
+    validInteractions:
+    - targetObjectType: 2
+      interactionType: 4
+      isCompleted: 1
+    - targetObjectType: 3
+      interactionType: 4
+      isCompleted: 1
+    isCompleted: 1
+    isHidden: 0
+  completionEventID: lvl1complete

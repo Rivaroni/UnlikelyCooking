@@ -1,0 +1,57 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+[System.Serializable]
+public class RecipeStep
+{
+    [TextArea(2, 5)]
+    public string instruction;
+    public List<StepInteraction> validInteractions = new List<StepInteraction>();
+    
+    [HideInInspector]
+    public bool isCompleted = false;
+    public bool isHidden = false;
+}
+
+[System.Serializable]
+public class StepInteraction
+{
+    [SerializeField] private InteractiveObjectType targetObjectType;
+    [SerializeField] private RecipeInteractionType interactionType;
+    
+    [HideInInspector]
+    public bool isCompleted = false;
+
+    public GameObject TargetObject => 
+        InteractiveObjectHandler.Instance?.GetObjectByType(targetObjectType);
+    
+    public InteractiveObjectType TargetObjectType => targetObjectType;
+    public RecipeInteractionType InteractionType => interactionType;
+}
+
+public enum InteractiveObjectType
+{
+    None,
+    RamenPacket,
+    VeggiePacket,
+    SeasoningPacket,
+    Noodles,
+    Pot,
+    StoveKnob,
+    // Add all potential objects here
+}
+
+public enum RecipeInteractionType
+{
+    Hand,
+    Scissors,
+    Knife,
+    Tongs,
+    PlaceInContainer,
+    RemoveFromContainer,
+    SetTemperature,
+    Wait,
+    Stir,
+    Season,
+    Serve
+}

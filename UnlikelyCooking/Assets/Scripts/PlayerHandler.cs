@@ -116,14 +116,23 @@ public class PlayerHandler : MonoBehaviour
             if (hitInfo.collider != null)
             {
                 Container container = hitInfo.collider.GetComponent<Container>();
-                if (container != null)
-                {
-                    if(heldIngredient.CanSetContainer())
-                        container.AddIngredient(heldIngredient);
-
-                    heldIngredient.OnInteractionEnd(currentTool);
-                    heldIngredient = null;
-                    return;
+                    if (container != null)
+                    {
+                        // Check if we are allowed to put this ingredient in the container for the current quest
+                        bool checkSuccess = container.AddIngredient(heldIngredient);
+                        
+                        if (checkSuccess)
+                        {
+                            heldIngredient.OnInteractionEnd(currentTool);
+                            heldIngredient = null;
+                            return;
+                        }
+                        else
+                        {
+                            heldIngredient.OnInteractionEnd(currentTool);
+                            heldIngredient = null;
+                            return;
+                        }
                 }
             }
             if (heldIngredient.GetContainer() != null)

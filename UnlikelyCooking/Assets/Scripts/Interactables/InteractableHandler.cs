@@ -37,6 +37,8 @@ public abstract class InteractableHandler : MonoBehaviour, IInteractable
     protected Collider2D col;
     protected Vector3 originalPosition;
 
+    protected InteractionValidator interactionValidator;
+
     protected virtual void Awake()
     {
         originalScale = transform.localScale;
@@ -45,6 +47,11 @@ public abstract class InteractableHandler : MonoBehaviour, IInteractable
         originalPosition = transform.position;
 
         col = GetComponent<Collider2D>();
+    }
+
+    protected virtual void Start()
+    {
+        interactionValidator = FindObjectOfType<InteractionValidator>();
     }
 
     public abstract InteractableType Type { get; }
@@ -197,7 +204,7 @@ public abstract class InteractableHandler : MonoBehaviour, IInteractable
             .SetEase(Ease.OutQuad);
     }
 
-    protected void PlayReturnAnimation()
+    public void PlayReturnAnimation()
     {
         if (currentPosTween != null)
         {
