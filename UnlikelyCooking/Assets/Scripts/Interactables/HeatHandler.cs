@@ -5,7 +5,10 @@ using UnityEngine;
 
 public class HeatHandler : InteractableHandler
 {
+    public float angleStepping;
     public FireSpriteHandler fire;
+    public ParticleSystem boilingPS;
+    public float defaultROT;
     public Sprite normalSprite;
     public Sprite hoverAndInteractSprite;
 
@@ -13,6 +16,7 @@ public class HeatHandler : InteractableHandler
     public float tempMultiplier;
     public Container container;
 
+    private float boilingTime;
     private float temperature = 999f;
     private float startAngle = -90;
     private float angle;
@@ -58,7 +62,9 @@ public class HeatHandler : InteractableHandler
                 angle = 40;
         }
 
-        transform.rotation = Quaternion.Lerp(transform.rotation, Quaternion.Euler(new Vector3(0, 0, angle)), Time.deltaTime * 15);
+        //transform.rotation = Quaternion.Lerp(transform.rotation, Quaternion.Euler(new Vector3(0, 0, angle)), Time.deltaTime * 15);
+        angle = GetClosestNumber(angle, angleStepping);
+        transform.rotation = Quaternion.Euler(new Vector3(0, 0, angle));
         SetTemp(Mathf.InverseLerp(40, -40, angle));
     }
 
@@ -66,6 +72,28 @@ public class HeatHandler : InteractableHandler
     {
         temperature = tempCurve.Evaluate(angleStrength);
         fire.UpdateFire(temperature);
+
+        if(temperature > 0.1f)
+        {
+            boilingTime += Time.deltaTime;
+        }else
+        {
+            boilingTime -= Time.deltaTime;
+        }
+
+        boilingTime = Mathf.Clamp(boilingTime, 0f, 6);
+
+        if(boilingTime > 3)
+        {
+
+        }
+        else
+        {
+
+        }
+
+        var emission = boilingPS.emission;
+        emission.rateOverTime = Mathf.Lerp(0, defaultROT, Mathf.InverseLerp(0, 6, boilingTime));
 
         temperature *= tempMultiplier;
         container.SetTemperature(temperature);
@@ -105,5 +133,20 @@ public class HeatHandler : InteractableHandler
     public override GameObject GetObject()
     {
         return this.gameObject;
+    }
+
+    static float GetClosestNumber(float value, float step)
+    {
+        // Get the absolute values of our arguments
+        var absValue = Mathf.Abs(value);
+        step = Mathf.Abs(step);
+
+        // Determing the numbers on either side of value
+        var low = absValue - absValue % step;
+        var high = low + step;
+
+        // Return the closest one, multiplied by -1 if value < 0
+        var result = absValue - low < high - absValue ? low : high;
+        return result * Mathf.Sign(value);
     }
 }
