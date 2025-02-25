@@ -48,7 +48,7 @@ public class IngrediantPacket : Ingredient
     {
         currentContainer = container;
         canInteract = false;
-        spriteRenderer.sprite = data.flippedRawSprite;
+        spriteRenderer.sprite = data.sprites.emptySprite;
         PlayDropAnimation();
     }
 
@@ -68,6 +68,6 @@ public class IngrediantPacket : Ingredient
         isOpen = true;
         transform.DOScale(1.05f, 0.2f);
         transform.DOScale(1f, 0.2f).SetDelay(0.2f);
-        spriteRenderer.sprite = data.cookedSprite;
+        spriteRenderer.sprite = data.sprites.cutSprite;
     }
 }

@@ -140,29 +140,40 @@ public class CookingHandler : MonoBehaviour
 
     public void UpdateSprite()
     {
+        UpdateSprite();
+    }
+
+    public void UpdateSprite(bool doHover = false)
+    {
         if(isBurned)
         {
-            spriteRenderer.color = Color.gray;
-            return;
-        }
-
-        if(isCooked)
+            if (isFlipped)
+            {
+                spriteRenderer.sprite = doHover ? data.sprites.flippedBurnedSpriteOutline : data.sprites.flippedBurnedSprite;
+            }
+            else
+            {
+                spriteRenderer.sprite = doHover ? data.sprites.burnedSprite : data.sprites.burnedSpriteOutline;
+            }
+        }else if(isCooked)
         {
             if(isFlipped)
             {
-                spriteRenderer.sprite = data.flippedCookedSprite;
+
+                spriteRenderer.sprite = doHover ? data.sprites.flippedCookedSpriteOutline : data.sprites.flippedCookedSprite;
             }else
             {
-                spriteRenderer.sprite = data.cookedSprite;
+                spriteRenderer.sprite = doHover ? data.sprites.cookedSpriteOutline : data.sprites.cookedSprite;
             }
         }else
         {
             if(isFlipped)
             {
-                spriteRenderer.sprite = data.flippedRawSprite;
-            }else
+                spriteRenderer.sprite = doHover ? data.sprites.flippedRawSpriteOutline : data.sprites.flippedRawSprite;
+            }
+            else
             {
-                spriteRenderer.sprite = data.rawSprite;
+                spriteRenderer.sprite = doHover ? data.sprites.defaultSpriteOutline : data.sprites.defaultSprite;
             }
         }
 

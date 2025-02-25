@@ -32,6 +32,16 @@ public class Ingredient : InteractableHandler
         canInteract = true;
     }
 
+    public override void OnHoverEnter()
+    {
+        cookingHandler.UpdateSprite(true);
+    }
+
+    public override void OnHoverExit()
+    {
+        cookingHandler.UpdateSprite(false);
+    }
+
     public override bool CanInteract(ToolType currentTool)
     {
         if (!canInteract)
