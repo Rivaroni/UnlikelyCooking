@@ -33,14 +33,12 @@ public class Tool : InteractableHandler
     [SerializeField] private Sprite usingSprite;
     [SerializeField] private MotionShape toolMotion;
     [SerializeField] private ToolType toolType;
-    private SpriteRenderer spriteRenderer;
     //Don't think we need this since we can just use the tooltype in the interact of the food
     //[SerializeField] private bool canFlip;
     //[SerializeField] private bool canCut;
 
     private void Start()
     {
-        spriteRenderer = GetComponent<SpriteRenderer>();
 
     }
 

@@ -7,7 +7,6 @@ public class Ingredient : InteractableHandler
 {
     [SerializeField] protected IngredientData data;
     protected Container currentContainer;
-    protected SpriteRenderer spriteRenderer;
 
     protected CookingHandler cookingHandler;
 
@@ -23,7 +22,6 @@ public class Ingredient : InteractableHandler
     protected override void Awake()
     {
         base.Awake();
-        spriteRenderer = GetComponent<SpriteRenderer>();
         cookingHandler = GetComponent<CookingHandler>();
         if (cookingHandler == null)
         {
@@ -34,12 +32,12 @@ public class Ingredient : InteractableHandler
 
     public override void OnHoverEnter()
     {
-        cookingHandler.UpdateSprite(true);
+        UpdateSprite(true);
     }
 
     public override void OnHoverExit()
     {
-        cookingHandler.UpdateSprite(false);
+        UpdateSprite(false);
     }
 
     public override bool CanInteract(ToolType currentTool)
@@ -202,7 +200,7 @@ public class Ingredient : InteractableHandler
         //flipSequence.Insert(0, transform.DOScaleY(transform.localScale.y < 0 ? 1.1f : -1.1f, 0.15f).SetDelay(0.05f));
         //flipSequence.Insert(0.2f, transform.DOScaleY(transform.localScale.y < 0 ? 1f : -1f, 0.15f));
 
-        flipSequence.Insert(0.1f, transform.DOScaleY(0, 0.1f).OnComplete(cookingHandler.UpdateSprite));
+        flipSequence.Insert(0.1f, transform.DOScaleY(0, 0.1f).OnComplete(UpdateSprite));
         flipSequence.Insert(0.2f, transform.DOScaleY(1f, 0.1f));
 
         flipSequence.OnComplete(OnFlipEnd);
@@ -217,5 +215,44 @@ public class Ingredient : InteractableHandler
     public IngredientData GetIngredientData()
     {
         return data;
+    }
+
+    public override void UpdateSprite(bool doHover = false)
+    {
+        if (cookingHandler.isBurned)
+        {
+            if (cookingHandler.isFlipped)
+            {
+                spriteRenderer.sprite = doHover ? data.sprites.flippedBurnedSpriteOutline : data.sprites.flippedBurnedSprite;
+            }
+            else
+            {
+                spriteRenderer.sprite = doHover ? data.sprites.burnedSprite : data.sprites.burnedSpriteOutline;
+            }
+        }
+        else if (cookingHandler.isCooked)
+        {
+            if (cookingHandler.isFlipped)
+            {
+
+                spriteRenderer.sprite = doHover ? data.sprites.flippedCookedSpriteOutline : data.sprites.flippedCookedSprite;
+            }
+            else
+            {
+                spriteRenderer.sprite = doHover ? data.sprites.cookedSpriteOutline : data.sprites.cookedSprite;
+            }
+        }
+        else
+        {
+            if (cookingHandler.isFlipped)
+            {
+                spriteRenderer.sprite = doHover ? data.sprites.flippedRawSpriteOutline : data.sprites.flippedRawSprite;
+            }
+            else
+            {
+                spriteRenderer.sprite = doHover ? data.sprites.defaultSpriteOutline : data.sprites.defaultSprite;
+            }
+        }
+
     }
 }

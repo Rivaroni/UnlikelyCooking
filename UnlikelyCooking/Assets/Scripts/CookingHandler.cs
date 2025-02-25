@@ -8,11 +8,12 @@ public class CookingHandler : MonoBehaviour
     private IngredientData data;
     private SpriteRenderer spriteRenderer;
 
+
     public bool isFlipped;
     public bool isCooked;
-    private bool isTopSideCooked;
-    private bool isBottomSideCooked;
-    private bool isBurned;
+    public bool isTopSideCooked;
+    public bool isBottomSideCooked;
+    public bool isBurned;
     private float currentCookTime;
     private float burnTimer;
 
@@ -62,13 +63,13 @@ public class CookingHandler : MonoBehaviour
                     {
                         isTopSideCooked = true;
                         Debug.Log($"{data.ingredientName} top side cooked!");
-                        UpdateSprite();
+                        ingredient.UpdateSprite();
                     }
                     else
                     {
                         isBottomSideCooked = true;
                         Debug.Log($"{data.ingredientName} bottom side cooked!");
-                        UpdateSprite();
+                        ingredient.UpdateSprite();
                     }
                 }
                 else
@@ -102,14 +103,14 @@ public class CookingHandler : MonoBehaviour
     {
         isCooked = true;
         Debug.Log($"{data.ingredientName} is fully cooked!");
-        UpdateSprite();
+        ingredient.UpdateSprite();
     }
 
     private void OnBurned()
     {
         isBurned = true;
         Debug.Log($"{data.ingredientName} is burned!");
-        UpdateSprite();
+        ingredient.UpdateSprite();
     }
 
     public void HandleFlip()
@@ -135,47 +136,6 @@ public class CookingHandler : MonoBehaviour
         isTopSideCooked = false;
         isBottomSideCooked = false;
         isFlipped = false;
-        UpdateSprite();
-    }
-
-    public void UpdateSprite()
-    {
-        UpdateSprite();
-    }
-
-    public void UpdateSprite(bool doHover = false)
-    {
-        if(isBurned)
-        {
-            if (isFlipped)
-            {
-                spriteRenderer.sprite = doHover ? data.sprites.flippedBurnedSpriteOutline : data.sprites.flippedBurnedSprite;
-            }
-            else
-            {
-                spriteRenderer.sprite = doHover ? data.sprites.burnedSprite : data.sprites.burnedSpriteOutline;
-            }
-        }else if(isCooked)
-        {
-            if(isFlipped)
-            {
-
-                spriteRenderer.sprite = doHover ? data.sprites.flippedCookedSpriteOutline : data.sprites.flippedCookedSprite;
-            }else
-            {
-                spriteRenderer.sprite = doHover ? data.sprites.cookedSpriteOutline : data.sprites.cookedSprite;
-            }
-        }else
-        {
-            if(isFlipped)
-            {
-                spriteRenderer.sprite = doHover ? data.sprites.flippedRawSpriteOutline : data.sprites.flippedRawSprite;
-            }
-            else
-            {
-                spriteRenderer.sprite = doHover ? data.sprites.defaultSpriteOutline : data.sprites.defaultSprite;
-            }
-        }
-
+        ingredient.UpdateSprite();
     }
 }

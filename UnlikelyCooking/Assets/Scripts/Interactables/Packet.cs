@@ -5,16 +5,9 @@ using DG.Tweening;
 
 public class Packet : InteractableHandler
 {
-    //Should replace some of this stuff with a general scriptable object for sprites, probably should use a dictionary, maybe we use the free serialized dictionaries
-    [SerializeField] private Sprite normalSprite;
-    [SerializeField] private Sprite hoveredSprite;
-    [SerializeField] private Sprite cutSpriteOutline;
-
-    public Sprite cutSprite;
-    public Sprite emptySprite;
-    public Vector3 moveOnOpen;
-    public GameObject heldIngredient;
-    public SpriteRenderer sprite;
+    public SpriteData spriteData;
+    public Vector3[] moveOnOpen;
+    public GameObject[] heldIngredients;
     private bool isCut;
     private bool isPulled;
 
@@ -62,7 +55,7 @@ public class Packet : InteractableHandler
         if (isPulled)
             return;
 
-        sprite.sprite = isCut ? cutSpriteOutline : hoveredSprite;
+        spriteRenderer.sprite = isCut ? spriteData.cutSpriteOutline : spriteData.defaultSpriteOutline;
     }
 
     public override void OnHoverExit()
@@ -70,33 +63,38 @@ public class Packet : InteractableHandler
         if (isPulled)
             return;
 
-        sprite.sprite = isCut ? cutSprite : normalSprite;
+        spriteRenderer.sprite = isCut ? spriteData.cutSprite : spriteData.defaultSprite;
     }
 
     private void OnCut()
     {
         isCut = true;
-        sprite.sprite = cutSprite;
+        spriteRenderer.sprite = spriteData.cutSprite;
         transform.DOScale(1.05f, 0.2f);
         transform.DOScale(1f, 0.2f).SetDelay(0.2f);
     }
 
     private void OnPullOut()
     {
-        sprite.sortingOrder -= 1;
-        heldIngredient.SetActive(true);
-        heldIngredient.transform.parent = null;
-        heldIngredient.transform.DOMove(heldIngredient.transform.position + moveOnOpen, 0.25f);
-
-        heldIngredient.transform.DOScale(1.051f, 0.15f);
-        heldIngredient.transform.DOScale(1f, 0.15f).SetDelay(0.15f);
+        spriteRenderer.sortingOrder -= 1;
+        for (int i = 0; i < heldIngredients.Length; i++)
+        {
+            InteractableHandler interactable = heldIngredients[i].GetComponent<InteractableHandler>();
+            heldIngredients[i].GetComponent<SpriteRenderer>().sortingOrder = i;
+            heldIngredients[i].SetActive(true);
+            heldIngredients[i].transform.parent = null;
+            heldIngredients[i].transform.DOMove(heldIngredients[i].transform.position + moveOnOpen[i], 0.25f).OnComplete(interactable.SetOriginalPosition);
+                
+            heldIngredients[i].transform.DOScale(1.051f, 0.15f);
+            heldIngredients[i].transform.DOScale(1f, 0.15f).SetDelay(0.15f);
+        }
 
         transform.DOScale(1.051f, 0.2f);
         transform.DOScale(1f, 0.2f).SetDelay(0.2f);
 
         col.enabled = false;
         isPulled = true;
-        sprite.sprite = emptySprite;
+        spriteRenderer.sprite = spriteData.emptySprite;
     }
 
     public override void OnInteractionEnd(ToolType toolUsed)

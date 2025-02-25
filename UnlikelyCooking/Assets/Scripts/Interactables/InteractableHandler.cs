@@ -34,6 +34,7 @@ public abstract class InteractableHandler : MonoBehaviour, IInteractable
     private Vector3 originalWorldScale;
     private Transform originalParent;
 
+    protected SpriteRenderer spriteRenderer;
     protected Collider2D col;
     protected Vector3 originalPosition;
 
@@ -44,6 +45,7 @@ public abstract class InteractableHandler : MonoBehaviour, IInteractable
         originalParent = transform.parent;
         originalPosition = transform.position;
 
+        spriteRenderer = GetComponent<SpriteRenderer>();
         col = GetComponent<Collider2D>();
     }
 
@@ -229,5 +231,20 @@ public abstract class InteractableHandler : MonoBehaviour, IInteractable
         {
             transform.localScale = AdjustScaleForNewParent(originalWorldScale);
         }
+    }
+
+    public void SetOriginalPosition()
+    {
+        originalPosition = transform.position;
+    }
+
+    public void UpdateSprite()
+    {
+        UpdateSprite();
+    }
+
+    public virtual void UpdateSprite(bool doHover = false)
+    {
+
     }
 }

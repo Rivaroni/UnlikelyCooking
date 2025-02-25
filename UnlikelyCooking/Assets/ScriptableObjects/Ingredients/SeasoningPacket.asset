@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 99cbbc9418fc2b9449723c8dd3a891a5, type: 3}
+  m_Name: SeasoningPacket
+  m_EditorClassIdentifier: 
+  ingredientName: SeasoningPacket
+  sprites:
+    interactableType: 6
+    defaultSprite: {fileID: 976422268, guid: 43581b58e6ff08046b34176f9248ba07, type: 3}
+    defaultSpriteOutline: {fileID: -1857429792, guid: b8bf39d380a463b459bba40f9e603104, type: 3}
+    canCook: 0
+    cookedSprite: {fileID: 0}
+    cookedSpriteOutline: {fileID: 0}
+    burnedSprite: {fileID: 0}
+    burnedSpriteOutline: {fileID: 0}
+    canFlip: 0
+    flippedRawSprite: {fileID: 0}
+    flippedRawSpriteOutline: {fileID: 0}
+    flippedCookedSprite: {fileID: 0}
+    flippedCookedSpriteOutline: {fileID: 0}
+    flippedBurnedSprite: {fileID: 0}
+    flippedBurnedSpriteOutline: {fileID: 0}
+    canOpen: 1
+    cutSprite: {fileID: 1890546251, guid: 5407fc21ac4c9e343b18ba14254458ec, type: 3}
+    cutSpriteOutline: {fileID: 1890546251, guid: 5407fc21ac4c9e343b18ba14254458ec, type: 3}
+    emptySprite: {fileID: 1890546251, guid: 5407fc21ac4c9e343b18ba14254458ec, type: 3}
+    isTool: 0
+    usingToolSprite: {fileID: 0}
+    isContainer: 0
+    stages: []
+  cookTime: 5
+  burnThreshold: 10
+  minCookTemperature: 100
+  requiresFlipping: 0
+  validTools: 00000000
+  pickupSound: {fileID: 0}
+  dropSound: {fileID: 0}

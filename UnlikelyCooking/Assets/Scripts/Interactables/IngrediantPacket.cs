@@ -6,6 +6,7 @@ using DG.Tweening;
 public class IngrediantPacket : Ingredient
 {
     private bool isOpen;
+    private bool isEmpty;
 
     public override bool CanInteract(ToolType currentTool)
     {
@@ -49,6 +50,7 @@ public class IngrediantPacket : Ingredient
         currentContainer = container;
         canInteract = false;
         spriteRenderer.sprite = data.sprites.emptySprite;
+        isEmpty = true;
         PlayDropAnimation();
     }
 
@@ -69,5 +71,19 @@ public class IngrediantPacket : Ingredient
         transform.DOScale(1.05f, 0.2f);
         transform.DOScale(1f, 0.2f).SetDelay(0.2f);
         spriteRenderer.sprite = data.sprites.cutSprite;
+    }
+
+    public override void UpdateSprite(bool doHover = false)
+    {
+        if (isEmpty)
+            return;
+
+        if(isOpen)
+        {
+            spriteRenderer.sprite = doHover ? data.sprites.cutSpriteOutline : data.sprites.cutSprite;
+        }else
+        {
+            spriteRenderer.sprite = doHover ? data.sprites.defaultSpriteOutline : data.sprites.defaultSprite;
+        }
     }
 }
