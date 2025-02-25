@@ -13,11 +13,37 @@ MonoBehaviour:
   m_Name: Beef
   m_EditorClassIdentifier: Assembly-CSharp::IngredientData
   ingredientName: Beef
+  sprites:
+    interactableType: 0
+    defaultSprite: {fileID: 21300000, guid: b382ef1cc29d4a44daff9fcb057b0214, type: 3}
+    defaultSpriteOutline: {fileID: 0}
+    canCook: 0
+    cookedSprite: {fileID: 0}
+    cookedSpriteOutline: {fileID: 0}
+    burnedSprite: {fileID: 0}
+    burnedSpriteOutline: {fileID: 0}
+    canFlip: 0
+    flippedRawSprite: {fileID: 0}
+    flippedRawSpriteOutline: {fileID: 0}
+    flippedCookedSprite: {fileID: 0}
+    flippedCookedSpriteOutline: {fileID: 0}
+    flippedBurnedSprite: {fileID: 0}
+    flippedBurnedSpriteOutline: {fileID: 0}
+    canOpen: 0
+    cutSprite: {fileID: 0}
+    cutSpriteOutline: {fileID: 0}
+    emptySprite: {fileID: 0}
+    isTool: 0
+    usingToolSprite: {fileID: 0}
+    isContainer: 0
+    stages: []
   rawSprite: {fileID: 21300000, guid: b382ef1cc29d4a44daff9fcb057b0214, type: 3}
   cookedSprite: {fileID: 21300000, guid: 2bea3700d12e4b645a05033ece2828d2, type: 3}
   flippedRawSprite: {fileID: 21300000, guid: 034ac9aa0932c23439a372edf7dbb252, type: 3}
   flippedCookedSprite: {fileID: 21300000, guid: 734444bae649d1b4b89d3cff621a5fb4, type: 3}
   cookTime: 5
+  burnThreshold: 10
+  minCookTemperature: 100
   requiresFlipping: 1
   validTools: 000000000100000003000000
   pickupSound: {fileID: 0}

@@ -5,6 +5,8 @@ using UnityEngine;
 [System.Serializable]
 public class SpriteData
 {
+    public InteractableType interactableType;
+
     public Sprite defaultSprite, defaultSpriteOutline;
 
     public bool canCook;
@@ -22,4 +24,7 @@ public class SpriteData
 
     public bool isTool;
     public Sprite usingToolSprite;
+
+    public bool isContainer;
+    public Sprite[] stages;
 }

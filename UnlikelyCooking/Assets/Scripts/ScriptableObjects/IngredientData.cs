@@ -6,6 +6,7 @@ using UnityEngine;
 public class IngredientData : ScriptableObject
 {
     public string ingredientName;
+    public SpriteData sprites;
     public Sprite rawSprite;
     public Sprite cookedSprite; // and this
     public Sprite flippedRawSprite; // probably should think of a better way to do this

@@ -27,6 +27,7 @@ public class Tool : InteractableHandler
     //[SerializeField] private ToolData data;
 
     //Should replace some of this stuff with a general scriptable object for sprites
+    [SerializeField] private SpriteData sprites;
     [SerializeField] private Sprite normalSprite;
     [SerializeField] private Sprite hoveredSprite;
     [SerializeField] private Sprite usingSprite;
