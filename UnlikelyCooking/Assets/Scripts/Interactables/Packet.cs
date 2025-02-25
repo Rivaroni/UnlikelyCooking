@@ -79,6 +79,7 @@ public class Packet : InteractableHandler
         sprite.sprite = cutSprite;
         transform.DOScale(1.05f, 0.2f);
         transform.DOScale(1f, 0.2f).SetDelay(0.2f);
+        QuestHandler.instance.IncrementQuest();
     }
 
     private void OnPullOut()

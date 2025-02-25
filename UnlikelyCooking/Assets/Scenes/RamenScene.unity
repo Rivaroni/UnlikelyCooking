@@ -525,6 +525,30 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9b603af9d923147fb9ae2bd307a20595, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  sprites:
+    interactableType: 0
+    defaultSprite: {fileID: 0}
+    defaultSpriteOutline: {fileID: 0}
+    canCook: 0
+    cookedSprite: {fileID: 0}
+    cookedSpriteOutline: {fileID: 0}
+    burnedSprite: {fileID: 0}
+    burnedSpriteOutline: {fileID: 0}
+    canFlip: 0
+    flippedRawSprite: {fileID: 0}
+    flippedRawSpriteOutline: {fileID: 0}
+    flippedCookedSprite: {fileID: 0}
+    flippedCookedSpriteOutline: {fileID: 0}
+    flippedBurnedSprite: {fileID: 0}
+    flippedBurnedSpriteOutline: {fileID: 0}
+    canOpen: 0
+    cutSprite: {fileID: 0}
+    cutSpriteOutline: {fileID: 0}
+    emptySprite: {fileID: 0}
+    isTool: 0
+    usingToolSprite: {fileID: 0}
+    isContainer: 0
+    stages: []
   normalSprite: {fileID: 1308310038, guid: 9a5e89ff4ab131f4c860cdd3b444d7dd, type: 3}
   hoveredSprite: {fileID: -1518910351, guid: b8bf39d380a463b459bba40f9e603104, type: 3}
   usingSprite: {fileID: 21300000, guid: 4f4573fad52089249beec702a3fe8ce2, type: 3}

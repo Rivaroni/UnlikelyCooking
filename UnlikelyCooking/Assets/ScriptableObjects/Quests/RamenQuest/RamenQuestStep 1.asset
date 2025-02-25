@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b61ba2a9b429e422aa7908c0e91077e0, type: 3}
+  m_Name: RamenQuestStep 1
+  m_EditorClassIdentifier: 
+  questName: Step 2
+  questDescription: 'Step 2: Turn on heat and boil water
+
+'
+  isActive: 0
+  isComplete: 0
+  questStepIndex: 1
