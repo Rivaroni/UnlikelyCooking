@@ -80,8 +80,10 @@ public class Packet : InteractableHandler
         for (int i = 0; i < heldIngredients.Length; i++)
         {
             InteractableHandler interactable = heldIngredients[i].GetComponent<InteractableHandler>();
-            heldIngredients[i].GetComponent<SpriteRenderer>().sortingOrder = i;
             heldIngredients[i].SetActive(true);
+            interactable.EnableInteractions(false);
+
+            heldIngredients[i].GetComponent<SpriteRenderer>().sortingOrder = i;
             heldIngredients[i].transform.parent = null;
             heldIngredients[i].transform.DOMove(heldIngredients[i].transform.position + moveOnOpen[i], 0.25f).OnComplete(interactable.SetOriginalPosition);
                 

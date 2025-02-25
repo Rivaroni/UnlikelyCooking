@@ -236,6 +236,7 @@ public abstract class InteractableHandler : MonoBehaviour, IInteractable
     public void SetOriginalPosition()
     {
         originalPosition = transform.position;
+        EnableInteractions(true);
     }
 
     public void UpdateSprite()
@@ -244,6 +245,11 @@ public abstract class InteractableHandler : MonoBehaviour, IInteractable
     }
 
     public virtual void UpdateSprite(bool doHover = false)
+    {
+
+    }
+
+    public virtual void EnableInteractions(bool enable)
     {
 
     }

@@ -183,6 +183,11 @@ public class Ingredient : InteractableHandler
         return isBeingDropped;
     }
 
+    public override void EnableInteractions(bool enable)
+    {
+        canInteract = enable;
+    }
+
     protected void OnFlipStart() // probably should make the values a variable or get it from the interactable handler
     {
         KillTween();

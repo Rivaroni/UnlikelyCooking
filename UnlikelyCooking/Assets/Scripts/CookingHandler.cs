@@ -8,7 +8,6 @@ public class CookingHandler : MonoBehaviour
     private IngredientData data;
     private SpriteRenderer spriteRenderer;
 
-
     public bool isFlipped;
     public bool isCooked;
     public bool isTopSideCooked;
