@@ -20,7 +20,7 @@ public class IngrediantPacket : Ingredient
 
     public override void OnInteract(ToolType toolUsed)
     {
-        Debug.Log(data.ingredientName + " interacted with by " + toolUsed);
+//        Debug.Log(data.ingredientName + " interacted with by " + toolUsed);
         switch (toolUsed) // Could switch to a dictionary with function values if this gets unreadable
         {
             case ToolType.Hand:

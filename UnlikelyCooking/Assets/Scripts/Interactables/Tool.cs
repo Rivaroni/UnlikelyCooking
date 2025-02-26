@@ -34,9 +34,10 @@ public class Tool : InteractableHandler
     //[SerializeField] private bool canFlip;
     //[SerializeField] private bool canCut;
 
-    private void Start()
+    protected override void Start()
     {
-
+        base.Start();
+        spriteRenderer = GetComponent<SpriteRenderer>();
     }
 
     public void OnUseStart()

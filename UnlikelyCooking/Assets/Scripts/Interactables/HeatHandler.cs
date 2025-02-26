@@ -32,8 +32,9 @@ public class HeatHandler : InteractableHandler
     }
 
     // Just for testing purposes we can make it a radial knob so u can turn the heat to a certain temperature if we want to be complex
-    void Start()
+    protected override void Start()
     {
+        base.Start();
         sprite = GetComponent<SpriteRenderer>();
         cam = Camera.main;
         angle = 40;
@@ -106,6 +107,11 @@ public class HeatHandler : InteractableHandler
 
     public override void OnInteract(ToolType toolUsed)
     {
+        if (interactionValidator != null)
+        {
+            interactionValidator.ValidateInteraction(gameObject, RecipeInteractionType.Hand); // pry can make this more modular and send the ToolType instead 
+        }
+
         isInteractedWith = true;
         sprite.sprite = hoverAndInteractSprite;
     }

@@ -17,11 +17,11 @@ MonoBehaviour:
     interactableType: 0
     defaultSprite: {fileID: -487933945, guid: b708a989f5f95204fbf398645528ab29, type: 3}
     defaultSpriteOutline: {fileID: 1342624176, guid: b8bf39d380a463b459bba40f9e603104, type: 3}
-    canCook: 0
-    cookedSprite: {fileID: 0}
-    cookedSpriteOutline: {fileID: 0}
-    burnedSprite: {fileID: 0}
-    burnedSpriteOutline: {fileID: 0}
+    canCook: 1
+    cookedSprite: {fileID: 21300000, guid: 065a3566166c24b55af34a7e9c46cb4b, type: 3}
+    cookedSpriteOutline: {fileID: 21300000, guid: 065a3566166c24b55af34a7e9c46cb4b, type: 3}
+    burnedSprite: {fileID: 21300000, guid: 065a3566166c24b55af34a7e9c46cb4b, type: 3}
+    burnedSpriteOutline: {fileID: 21300000, guid: 065a3566166c24b55af34a7e9c46cb4b, type: 3}
     canFlip: 0
     flippedRawSprite: {fileID: 0}
     flippedRawSpriteOutline: {fileID: 0}
@@ -37,10 +37,6 @@ MonoBehaviour:
     usingToolSprite: {fileID: 0}
     isContainer: 0
     stages: []
-  rawSprite: {fileID: 21300000, guid: 065a3566166c24b55af34a7e9c46cb4b, type: 3}
-  cookedSprite: {fileID: 21300000, guid: 065a3566166c24b55af34a7e9c46cb4b, type: 3}
-  flippedRawSprite: {fileID: 21300000, guid: 065a3566166c24b55af34a7e9c46cb4b, type: 3}
-  flippedCookedSprite: {fileID: 21300000, guid: 065a3566166c24b55af34a7e9c46cb4b, type: 3}
   cookTime: 10
   burnThreshold: 20
   minCookTemperature: 60

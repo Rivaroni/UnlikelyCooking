@@ -58,13 +58,13 @@ public class Ingredient : InteractableHandler
                 break;
         }
 
-        Debug.Log("Current tool: " + currentTool + " - can interact: " + data.validTools.Contains(currentTool));
+//        Debug.Log("Current tool: " + currentTool + " - can interact: " + data.validTools.Contains(currentTool));
         return data.validTools.Contains(currentTool);
     }
 
     public override void OnInteract(ToolType toolUsed)
     {
-        Debug.Log(data.ingredientName + " interacted with by " + toolUsed);
+       // Debug.Log(data.ingredientName + " interacted with by " + toolUsed);
         switch (toolUsed) // Could switch to a dictionary with function values if this gets unreadable
         {
             case ToolType.Hand:
@@ -86,7 +86,7 @@ public class Ingredient : InteractableHandler
 
     public virtual void OnHandInteraction()
     {
-        Debug.Log("Ingredient picked up");
+//        Debug.Log("Ingredient picked up");
         col.enabled = false;
         KillTween();
 
@@ -126,7 +126,7 @@ public class Ingredient : InteractableHandler
         switch (toolUsed)
         {
             case ToolType.Hand:
-                Debug.Log("Ingredient dropped");
+            //    Debug.Log("Ingredient dropped");
                 col.enabled = true;
                 isBeingDropped = true;
                 PlayDropAnimation();
@@ -165,7 +165,7 @@ public class Ingredient : InteractableHandler
 
     public virtual bool CanSetContainer()
     {
-        return true;
+       return true;
     }
 
     public virtual void SetContainer(Container container)

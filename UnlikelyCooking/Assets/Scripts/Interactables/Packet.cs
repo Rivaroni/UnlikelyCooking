@@ -68,6 +68,12 @@ public class Packet : InteractableHandler
 
     private void OnCut()
     {
+        // Add this to check to most functions to see if this action will progress the current quest
+        if (interactionValidator != null)
+        {
+            interactionValidator.ValidateInteraction(gameObject, RecipeInteractionType.Scissors);
+        }
+
         isCut = true;
         spriteRenderer.sprite = spriteData.cutSprite;
         transform.DOScale(1.05f, 0.2f);
