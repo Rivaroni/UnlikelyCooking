@@ -35,7 +35,7 @@ public class RecipeHandler : MonoBehaviour
 
     void Start()
     {
-        StartRecipe(questID); 
+        StartRecipe(questID); // TODO: have the gamemanager call this with the quest ID
     }
     
     public void StartRecipe(string recipeID)

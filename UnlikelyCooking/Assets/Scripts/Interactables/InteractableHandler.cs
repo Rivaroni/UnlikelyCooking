@@ -248,7 +248,7 @@ public abstract class InteractableHandler : MonoBehaviour, IInteractable
 
     public void UpdateSprite()
     {
-        UpdateSprite();
+        UpdateSprite(false);
     }
 
     public virtual void UpdateSprite(bool doHover = false)

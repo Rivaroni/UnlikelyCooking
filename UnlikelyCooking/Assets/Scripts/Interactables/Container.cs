@@ -9,6 +9,15 @@ public enum CookingState
     Cooked
 }
 
+[System.Serializable]
+public class CookingSpriteStages
+{
+    public InteractiveObjectType ingredientType;
+    public Sprite containerSprite;
+    public bool hideIngredient = true;
+}
+
+
 public class Container : MonoBehaviour
 {
     public CookingState cookingState;
@@ -16,11 +25,14 @@ public class Container : MonoBehaviour
     [SerializeField] private float temperature;
     [SerializeField] private SpriteData sprites;
 
+    private SpriteRenderer spriteRenderer;
+
     private InteractionValidator interactionValidator;
 
     private void Awake()
     {
         interactionValidator = FindObjectOfType<InteractionValidator>();
+        spriteRenderer = GetComponent<SpriteRenderer>();
     }
 
     // we can check here if the ingredient is in the right order as the cookbook
@@ -62,6 +74,9 @@ public class Container : MonoBehaviour
         ingredient.SetContainer(this);
 
         Debug.Log($"[Container] Successfully added {ingredient.name} to container");
+
+        ChangeSprite(ingredient);
+
         return true;
     }
 
@@ -72,6 +87,11 @@ public class Container : MonoBehaviour
         containedIngredients.Remove(ingredient);
         ingredient.transform.SetParent(null);
         ingredient.SetContainer(null);
+
+        if (containedIngredients.Count == 0 && spriteRenderer != null && sprites != null)
+        {
+            spriteRenderer.sprite = sprites.defaultSprite;
+        }
     }
 
     public void SetTemperature(float temp) // Will make more complex
@@ -82,5 +102,40 @@ public class Container : MonoBehaviour
     public float GetTemperature()
     {
         return temperature;
+    }
+
+     private void ChangeSprite(Ingredient ingredient)
+    {
+        if (ingredient == null || spriteRenderer == null) return;
+        
+        InteractiveObjectHandler objectHandler = InteractiveObjectHandler.Instance;
+        if (objectHandler == null)
+        {
+            return;
+        }
+        
+        InteractiveObjectType ingredientType = objectHandler.GetObjectType(ingredient.gameObject);
+        
+        foreach (var mapping in sprites.stages)
+        {
+            if (mapping.ingredientType == ingredientType)
+            {
+                if (mapping.containerSprite != null)
+                {
+                    spriteRenderer.sprite = mapping.containerSprite;
+                }
+                
+                if (mapping.hideIngredient)
+                {
+                    SpriteRenderer ingredientRenderer = ingredient.GetComponent<SpriteRenderer>();
+                    if (ingredientRenderer != null)
+                    {
+                        ingredientRenderer.enabled = false;
+                    }
+                }
+                
+                return;
+            }
+        }
     }
 }
