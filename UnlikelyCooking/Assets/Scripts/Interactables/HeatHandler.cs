@@ -81,7 +81,7 @@ public class HeatHandler : InteractableHandler
             boilingTime -= Time.deltaTime;
         }
 
-        boilingTime = Mathf.Clamp(boilingTime, 0f, 6);
+        boilingTime = Mathf.Clamp(boilingTime, -1f, 6);
 
         if(boilingTime > 3)
         {

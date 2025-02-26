@@ -554,9 +554,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   sprites:
-    interactableType: 0
-    defaultSprite: {fileID: 0}
-    defaultSpriteOutline: {fileID: 0}
+    interactableType: 4
+    defaultSprite: {fileID: 1308310038, guid: 9a5e89ff4ab131f4c860cdd3b444d7dd, type: 3}
+    defaultSpriteOutline: {fileID: -1518910351, guid: b8bf39d380a463b459bba40f9e603104, type: 3}
     canCook: 0
     cookedSprite: {fileID: 0}
     cookedSpriteOutline: {fileID: 0}
@@ -574,12 +574,9 @@ MonoBehaviour:
     cutSpriteOutline: {fileID: 0}
     emptySprite: {fileID: 0}
     isTool: 0
-    usingToolSprite: {fileID: 0}
+    usingToolSprite: {fileID: 789490743, guid: 4f4573fad52089249beec702a3fe8ce2, type: 3}
     isContainer: 0
     stages: []
-  normalSprite: {fileID: 1308310038, guid: 9a5e89ff4ab131f4c860cdd3b444d7dd, type: 3}
-  hoveredSprite: {fileID: -1518910351, guid: b8bf39d380a463b459bba40f9e603104, type: 3}
-  usingSprite: {fileID: 21300000, guid: 4f4573fad52089249beec702a3fe8ce2, type: 3}
   toolMotion: {fileID: 11400000, guid: ccf755ff31210334cb41d966c6fe10bf, type: 2}
   toolType: 2
 --- !u!212 &580660669
