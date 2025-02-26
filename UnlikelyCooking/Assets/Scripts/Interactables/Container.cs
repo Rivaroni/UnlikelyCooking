@@ -14,6 +14,7 @@ public class Container : MonoBehaviour
     public CookingState cookingState;
     private List<Ingredient> containedIngredients;
     [SerializeField] private float temperature;
+    [SerializeField] private SpriteData sprites;
 
     private InteractionValidator interactionValidator;
 

@@ -8,6 +8,7 @@ public class CookingHandler : MonoBehaviour
     private IngredientData data;
     private SpriteRenderer spriteRenderer;
 
+    public bool canCook;
     public bool isFlipped;
     public bool isCooked;
     public bool isTopSideCooked;
@@ -46,6 +47,9 @@ public class CookingHandler : MonoBehaviour
 
     private void CookIngredient(float containerTemperature)
     {
+        if (!canCook)
+            return;
+
         if (
             (!data.requiresFlipping && !isCooked) || 
             (data.requiresFlipping && ((isFlipped && !isTopSideCooked) || (!isFlipped && !isBottomSideCooked))))

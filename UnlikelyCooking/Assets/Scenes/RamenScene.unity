@@ -790,6 +790,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f915f6f4d53f487c9caeb2b5db1a4ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  canCook: 0
   isFlipped: 0
   isCooked: 0
   isTopSideCooked: 0
@@ -6449,6 +6450,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f915f6f4d53f487c9caeb2b5db1a4ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  canCook: 0
   isFlipped: 0
   isCooked: 0
   isTopSideCooked: 0
@@ -6547,6 +6549,30 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   cookingState: 0
   temperature: 0
+  sprites:
+    interactableType: 1
+    defaultSprite: {fileID: 0}
+    defaultSpriteOutline: {fileID: 0}
+    canCook: 0
+    cookedSprite: {fileID: 0}
+    cookedSpriteOutline: {fileID: 0}
+    burnedSprite: {fileID: 0}
+    burnedSpriteOutline: {fileID: 0}
+    canFlip: 0
+    flippedRawSprite: {fileID: 0}
+    flippedRawSpriteOutline: {fileID: 0}
+    flippedCookedSprite: {fileID: 0}
+    flippedCookedSpriteOutline: {fileID: 0}
+    flippedBurnedSprite: {fileID: 0}
+    flippedBurnedSpriteOutline: {fileID: 0}
+    canOpen: 0
+    cutSprite: {fileID: 0}
+    cutSpriteOutline: {fileID: 0}
+    emptySprite: {fileID: 0}
+    isTool: 0
+    usingToolSprite: {fileID: 0}
+    isContainer: 0
+    stages: []
 --- !u!58 &1782967842
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -6781,6 +6807,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f915f6f4d53f487c9caeb2b5db1a4ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  canCook: 0
   isFlipped: 0
   isCooked: 0
   isTopSideCooked: 0
