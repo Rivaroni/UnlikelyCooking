@@ -47,6 +47,11 @@ public class Container : MonoBehaviour
         {
             return false;
         }
+
+        if (!ingredient.CanSetContainer())
+        {
+            return false;
+        }
         
         if (interactionValidator != null)
         {
@@ -74,7 +79,7 @@ public class Container : MonoBehaviour
         ingredient.SetContainer(this);
         ingredient.EnableInteractions(false);
 
-        Debug.Log($"[Container] Successfully added {ingredient.name} to container");
+        Debug.Log($"Successfully added {ingredient.name} to container");
 
         ChangeSprite(ingredient);
 
@@ -91,6 +96,14 @@ public class Container : MonoBehaviour
         ingredient.SetContainer(null);
 
         if (containedIngredients.Count == 0 && spriteRenderer != null && sprites != null)
+        {
+            spriteRenderer.sprite = sprites.defaultSprite;
+        }
+    }
+
+    public void SetDefaultSprite()
+    {
+        if (spriteRenderer != null && sprites != null)
         {
             spriteRenderer.sprite = sprites.defaultSprite;
         }

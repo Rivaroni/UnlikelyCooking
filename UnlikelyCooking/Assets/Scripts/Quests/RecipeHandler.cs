@@ -5,24 +5,24 @@ using System;
 public class RecipeHandler : MonoBehaviour
 {
     public static RecipeHandler Instance { get; private set; }
-    
+
     [SerializeField] private List<Recipe> availableRecipes = new List<Recipe>();
     [SerializeField] private Recipe activeRecipe;
-    
+
     private int currentStepIndex = 0;
 
     [SerializeField] private string questID;
-    
+
     public event Action<Recipe> OnRecipeStarted;
     public event Action<RecipeStep> OnStepStarted;
     public event Action<RecipeStep, StepInteraction> OnInteractionCompleted;
     public event Action<RecipeStep> OnStepCompleted;
     public event Action<Recipe> OnRecipeCompleted;
-    
+
     public event Action<string> OnWaitMessageDisplay;
-    
+
     private WaitInteractionHandler waitHandler;
-    
+
     private void Awake()
     {
         if (Instance == null)
@@ -39,10 +39,10 @@ public class RecipeHandler : MonoBehaviour
     void Start()
     {
         waitHandler = WaitInteractionHandler.Instance;
-        
+
         StartRecipe(questID);
     }
-    
+
     public void StartRecipe(string recipeID)
     {
         Recipe recipe = availableRecipes.Find(r => r.recipeID == recipeID);
@@ -50,15 +50,15 @@ public class RecipeHandler : MonoBehaviour
         {
             return;
         }
-        
+
         recipe.Reset();
         InitializeRecipe(recipe);
-        
+
         activeRecipe = recipe;
         currentStepIndex = 0;
-        
+
         OnRecipeStarted?.Invoke(activeRecipe);
-        
+
         if (activeRecipe.steps.Count > 0)
         {
             OnStepStarted?.Invoke(activeRecipe.steps[0]);
@@ -66,7 +66,7 @@ public class RecipeHandler : MonoBehaviour
             CheckAndInitiateWaitingStep(activeRecipe.steps[0]);
         }
     }
-    
+
     private void LogValidInteractions(RecipeStep step)
     {
         Debug.Log($"Valid interactions for step '{step.instruction}':");
@@ -75,18 +75,18 @@ public class RecipeHandler : MonoBehaviour
             Debug.Log($"Target Type: '{interaction.TargetObjectType}', Interaction Type: '{interaction.InteractionType}'");
         }
     }
-    
+
     public bool TryCompleteInteraction(GameObject targetObject, RecipeInteractionType interactionType)
-    {   
+    {
         if (activeRecipe == null || currentStepIndex >= activeRecipe.steps.Count)
         {
             return false;
         }
-        
+
         RecipeStep currentStep = activeRecipe.steps[currentStepIndex];
         Debug.Log($"Current step: {currentStep.instruction}");
         InteractiveObjectType targetType = GetObjectType(targetObject);
-        
+
         if (targetType == InteractiveObjectType.None)
         {
             return false;
@@ -97,17 +97,34 @@ public class RecipeHandler : MonoBehaviour
             CompleteCurrentStep();
             return true;
         }
-        
-        StepInteraction matchingInteraction = currentStep.validInteractions.Find(i => 
-            i.TargetObjectType == targetType && 
-            i.InteractionType == interactionType && 
+
+        StepInteraction matchingInteraction = currentStep.validInteractions.Find(i =>
+            i.TargetObjectType == targetType &&
+            i.InteractionType == interactionType &&
             !i.isCompleted);
-        
+
         if (matchingInteraction != null)
-        {    
+        {
+            if (currentStep.enforceOrder)
+            {
+                int interactionIndex = currentStep.validInteractions.IndexOf(matchingInteraction);
+
+                if (interactionIndex > 0)
+                {
+                    for (int i = 0; i < interactionIndex; i++)
+                    {
+                        if (!currentStep.validInteractions[i].isCompleted)
+                        {
+                            Debug.Log($"Interaction order enforced! Need to complete previous interactions first.");
+                            return false;
+                        }
+                    }
+                }
+            }
+
             matchingInteraction.isCompleted = true;
             OnInteractionCompleted?.Invoke(currentStep, matchingInteraction);
-            
+
             bool allInteractionsCompleted = true;
             foreach (var interaction in currentStep.validInteractions)
             {
@@ -117,7 +134,7 @@ public class RecipeHandler : MonoBehaviour
                     break;
                 }
             }
-            
+
             if (allInteractionsCompleted)
             {
                 CompleteCurrentStep();
@@ -126,7 +143,7 @@ public class RecipeHandler : MonoBehaviour
             {
                 Debug.Log("Not yet complete. Some interactions still pending.");
             }
-            
+
             return true;
         }
         else
@@ -134,27 +151,27 @@ public class RecipeHandler : MonoBehaviour
             return false;
         }
     }
-    
+
     private void CompleteCurrentStep()
     {
         if (activeRecipe == null || currentStepIndex >= activeRecipe.steps.Count)
             return;
-            
+
         RecipeStep currentStep = activeRecipe.steps[currentStepIndex];
         Debug.Log($"All interactions for step '{currentStep.instruction}' completed!");
-        
+
         currentStep.isCompleted = true;
         OnStepCompleted?.Invoke(currentStep);
-        
+
         currentStepIndex++;
-        
+
         if (currentStepIndex < activeRecipe.steps.Count)
         {
             RevealCurrentStep();
 
             RecipeStep nextStep = activeRecipe.steps[currentStepIndex];
             OnStepStarted?.Invoke(nextStep);
-            
+
             LogValidInteractions(nextStep);
 
             CheckAndInitiateWaitingStep(nextStep);
@@ -162,50 +179,50 @@ public class RecipeHandler : MonoBehaviour
         else
         {
             OnRecipeCompleted?.Invoke(activeRecipe);
-            
+
             if (!string.IsNullOrEmpty(activeRecipe.completionEventID))
             {
                 Debug.Log("Quest Completed");
             }
         }
     }
-    
+
     private void CheckAndInitiateWaitingStep(RecipeStep step)
     {
         if (step.isWaitingStep && waitHandler != null && step.waitStepData != null)
         {
             GameObject targetObject = null;
-            
+
             if (step.validInteractions.Count > 0)
             {
                 targetObject = step.validInteractions[0].TargetObject;
             }
-            
+
             if (targetObject == null)
             {
                 return;
             }
-            
+
             if (!string.IsNullOrEmpty(step.waitStepData.waitingMessage))
             {
                 OnWaitMessageDisplay?.Invoke(step.waitStepData.waitingMessage);
             }
-            
+
             if (step.waitStepData.waitingSound != null)
             {
                 AudioSource.PlayClipAtPoint(step.waitStepData.waitingSound, targetObject.transform.position);
             }
-            
+
             waitHandler.StartWaiting(
-                targetObject, 
+                targetObject,
                 step.waitStepData.waitTime,
                 step.waitStepData.stateChangesOnComplete
             );
-            
+
             Debug.Log($"Started waiting step '{step.instruction}' for {step.waitStepData.waitTime} seconds");
         }
     }
-    
+
     public RecipeStep GetCurrentStep()
     {
         if (activeRecipe != null && currentStepIndex < activeRecipe.steps.Count)
@@ -221,26 +238,26 @@ public class RecipeHandler : MonoBehaviour
         {
             return false;
         }
-        
+
         RecipeStep currentStep = activeRecipe.steps[currentStepIndex];
-        
+
         InteractiveObjectType targetType = GetObjectType(targetObject);
-        
+
         if (targetType == InteractiveObjectType.None)
             return false;
-        
-        StepInteraction matchingInteraction = currentStep.validInteractions.Find(i => 
-            i.TargetObjectType == targetType && 
+
+        StepInteraction matchingInteraction = currentStep.validInteractions.Find(i =>
+            i.TargetObjectType == targetType &&
             i.InteractionType == interactionType);
-        
+
         return matchingInteraction != null;
     }
-    
+
     public Recipe GetActiveRecipe()
     {
         return activeRecipe;
     }
-    
+
     public int GetCurrentStepIndex()
     {
         return currentStepIndex;

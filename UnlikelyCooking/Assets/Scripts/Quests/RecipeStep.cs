@@ -7,6 +7,7 @@ public class RecipeStep
     [TextArea(2, 5)]
     public string instruction;
     public List<StepInteraction> validInteractions = new List<StepInteraction>();
+    public bool enforceOrder = false;
     
     public bool isWaitingStep = false;
     public WaitRecipeStep waitStepData;

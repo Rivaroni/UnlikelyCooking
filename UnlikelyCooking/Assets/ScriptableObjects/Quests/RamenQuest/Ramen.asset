@@ -25,6 +25,7 @@ MonoBehaviour:
     - targetObjectType: 1
       interactionType: 1
       isCompleted: 1
+    enforceOrder: 0
     isWaitingStep: 0
     waitStepData:
       waitTime: 5
@@ -40,6 +41,7 @@ MonoBehaviour:
     - targetObjectType: 6
       interactionType: 0
       isCompleted: 1
+    enforceOrder: 0
     isWaitingStep: 0
     waitStepData:
       waitTime: 1
@@ -53,6 +55,7 @@ MonoBehaviour:
     - targetObjectType: 4
       interactionType: 4
       isCompleted: 1
+    enforceOrder: 0
     isWaitingStep: 0
     waitStepData:
       waitTime: 5
@@ -67,7 +70,8 @@ MonoBehaviour:
     validInteractions:
     - targetObjectType: 4
       interactionType: 7
-      isCompleted: 1
+      isCompleted: 0
+    enforceOrder: 0
     isWaitingStep: 1
     waitStepData:
       waitTime: 3
@@ -81,7 +85,7 @@ MonoBehaviour:
       waitingSound: {fileID: 0}
     isCompleted: 1
     isHidden: 0
-  - instruction: Once ramen is cooking add the veggie packet and seasoning
+  - instruction: Cut open and add the veggie packet and seasoning
     validInteractions:
     - targetObjectType: 2
       interactionType: 4
@@ -89,10 +93,30 @@ MonoBehaviour:
     - targetObjectType: 3
       interactionType: 4
       isCompleted: 1
+    enforceOrder: 1
     isWaitingStep: 0
     waitStepData:
       waitTime: 5
       stateChangesOnComplete: []
+      waitingMessage: 
+      waitingSound: {fileID: 0}
+    isCompleted: 1
+    isHidden: 0
+  - instruction: Wait for ramen to finish cooking
+    validInteractions:
+    - targetObjectType: 4
+      interactionType: 7
+      isCompleted: 0
+    enforceOrder: 0
+    isWaitingStep: 1
+    waitStepData:
+      waitTime: 6
+      stateChangesOnComplete:
+      - targetType: 5
+        spriteToChangeTo: {fileID: -1193683383, guid: 234f14cd5096a9b41a76e54808121e55, type: 3}
+        soundEffect: {fileID: 0}
+        enableObject: 0
+        disableObject: 0
       waitingMessage: 
       waitingSound: {fileID: 0}
     isCompleted: 1
