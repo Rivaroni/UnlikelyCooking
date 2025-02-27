@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -52,6 +53,19 @@ public class InteractiveObjectHandler : MonoBehaviour
         return null;
     }
 
+    public InteractiveObjectType GetObjectByName(string name)
+    {
+        foreach (var mapping in objectMappings)
+        {
+            if (mapping.gameObject.name.Equals(name, StringComparison.OrdinalIgnoreCase))
+            {
+                return mapping.objectType;
+            }
+        }
+        
+        return InteractiveObjectType.None;
+    }
+
     public InteractiveObjectType GetObjectType(GameObject obj)
     {
         if (objectToTypeLookup.TryGetValue(obj, out InteractiveObjectType type))
@@ -60,5 +74,14 @@ public class InteractiveObjectHandler : MonoBehaviour
         }
         
         return InteractiveObjectType.None;
+    }
+
+    public void SetObjectToEnableInteraction(InteractiveObjectType type, bool enable)
+    {
+        Ingredient ingredient = GetObjectByType(type)?.GetComponent<Ingredient>();
+        if (ingredient != null)
+        {
+            ingredient.EnableInteractions(enable);
+        }
     }
 }

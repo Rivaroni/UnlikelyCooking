@@ -222,6 +222,14 @@ public class Ingredient : InteractableHandler
         return data;
     }
 
+    public void EnableIngredientSprite()
+    {
+        if (spriteRenderer != null)
+        {
+            spriteRenderer.enabled = true;
+        }
+    }
+
     public override void UpdateSprite(bool doHover = false)
     {
         if (cookingHandler.isBurned)

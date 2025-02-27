@@ -133,6 +133,10 @@ public class RecipeHandler : MonoBehaviour
                     {
                         // we would call like a cutscene or something here depending on the event ID
                         Debug.Log("Quest Completed");
+
+                        // Code below reenables ithe main ingredient if we want to take it out of the pot but we can just have scene end when cooking steps are completed
+                        /*InteractiveObjectType mainIngredient = InteractiveObjectHandler.Instance.GetObjectByName(activeRecipe.completionEventID);
+                        InteractiveObjectHandler.Instance.SetObjectToEnableInteraction(mainIngredient, true);*/
                     }
                 }
             }

@@ -25,7 +25,6 @@ MonoBehaviour:
     - targetObjectType: 1
       interactionType: 1
       isCompleted: 1
-    spriteChanges: []
     isCompleted: 1
     isHidden: 0
   - instruction: 'Turn on heat
@@ -35,7 +34,6 @@ MonoBehaviour:
     - targetObjectType: 6
       interactionType: 0
       isCompleted: 1
-    spriteChanges: []
     isCompleted: 1
     isHidden: 0
   - instruction: Add ramen into the pan
@@ -43,21 +41,16 @@ MonoBehaviour:
     - targetObjectType: 4
       interactionType: 4
       isCompleted: 1
-    spriteChanges:
-    - containerType: 5
-      newSprite: {fileID: -1295246701, guid: faf93ec3bba327e46b5f07b155135e5c, type: 3}
-      hideAddedObject: 1
     isCompleted: 1
     isHidden: 0
   - instruction: Once ramen is cooking add the veggie packet and seasoning
     validInteractions:
     - targetObjectType: 2
       interactionType: 4
-      isCompleted: 0
+      isCompleted: 1
     - targetObjectType: 3
       interactionType: 4
-      isCompleted: 0
-    spriteChanges: []
-    isCompleted: 0
+      isCompleted: 1
+    isCompleted: 1
     isHidden: 0
-  completionEventID: lvl1complete
+  completionEventID: Ramen
