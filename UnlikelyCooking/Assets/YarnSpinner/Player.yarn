@@ -1,7 +1,27 @@
-﻿title: Player
+﻿title: Lvl1Player
 tags:
 ---
-Player:It's been a long day, I should eat dinner and go to bed.
-Player:I'm so sick of eating the same thing every day.
-Player:Maybe I should try something new one of these days.
+<<if not $memory1_played>>
+    Player:It's been a long day, I should eat dinner and go to bed.
+    Player:I'm so sick of eating the same thing every day.
+    Player:Maybe I should try something new one of these days.
+<<else>>
+    <<if $made_correct_choice>>
+        <<jump Level1PlayerAfterCorrect>>
+    <<else>>
+        <<jump Level1PlayerAfter>>
+    <<endif>>
+<<endif>>
+===
+
+title: Lvl1PlayerAfter
+tags:
+---
+Player:Man my mom is so annoying.
+===
+
+title: Lvl1PlayerAfterCorrect
+tags:
+---
+Player:Damn I really should have taken out the trash.
 ===

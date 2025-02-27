@@ -1,0 +1,183 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+public class GameHandler : MonoBehaviour
+{
+    public static GameHandler Instance { get; private set; }
+
+    public enum GameScene
+    {
+        MainMenu,
+        Level1, 
+        Memory1,
+        Level2,
+        Level3,
+        GameOver,
+        Credits
+    }
+
+    private readonly Dictionary<GameScene, string> sceneNames = new Dictionary<GameScene, string>()
+    {
+        { GameScene.MainMenu, "MainMenu" },
+        { GameScene.Level1, "RamenQuestScene" },
+        { GameScene.Memory1, "Memory1Scene"},
+        { GameScene.Level2, "Level2" },
+        { GameScene.Level3, "Level3" },
+        { GameScene.GameOver, "GameOver" },
+        { GameScene.Credits, "Credits" }
+    };
+
+    public enum GameState
+    {
+        MainMenu,
+        Playing,
+        Paused,
+        GameOver
+    }
+
+    public GameState CurrentGameState { get; private set; } = GameState.MainMenu;
+    public GameScene CurrentScene { get; private set; }
+
+    private void Awake()
+    {
+        if (Instance == null)
+        {
+            Instance = this;
+            DontDestroyOnLoad(gameObject);
+            
+            CurrentScene = GetCurrentSceneAsEnum();
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
+    }
+
+    public void StartNewGame()
+    {
+        ChangeScene(GameScene.Level1);
+    }
+
+    public void ChangeScene(GameScene targetScene)
+    {
+        if (sceneNames.TryGetValue(targetScene, out string sceneName))
+        {
+            SceneManager.LoadScene(sceneName);
+            CurrentScene = targetScene;
+            
+            UpdateGameState(targetScene);
+        }
+        else
+        {
+            Debug.LogError($"Scene {targetScene} not found in dictionary!");
+        }
+    }
+
+    public GameScene GetScene(string sceneName)
+    {
+        foreach (var pair in sceneNames)
+        {
+            if (pair.Value == sceneName)
+            {
+                return pair.Key;
+            }
+        }
+        
+        Debug.LogError($"Scene name '{sceneName}' not found in dictionary!");
+        return GameScene.MainMenu;
+    }
+
+    private void UpdateGameState(GameScene scene)
+    {
+        switch (scene)
+        {
+            case GameScene.MainMenu:
+                SetGameState(GameState.MainMenu);
+                break;
+            case GameScene.GameOver:
+                SetGameState(GameState.GameOver);
+                break;
+            case GameScene.Level1:
+            case GameScene.Level2:
+            case GameScene.Level3:
+            case GameScene.Memory1:
+                SetGameState(GameState.Playing);
+                break;
+            default:
+                break;
+        }
+    }
+
+    public void SetGameState(GameState newState)
+    {
+        GameState previousState = CurrentGameState;
+        CurrentGameState = newState;
+        
+        OnGameStateChanged(previousState, newState);
+    }
+
+    private void OnGameStateChanged(GameState previousState, GameState newState)
+    {
+        if (newState == GameState.Paused)
+        {
+            Time.timeScale = 0f;
+        }
+        else if (previousState == GameState.Paused)
+        {
+            Time.timeScale = 1f;
+        }
+    }
+
+    public void TogglePause()
+    {
+        if (CurrentGameState == GameState.Playing)
+        {
+            SetGameState(GameState.Paused);
+        }
+        else if (CurrentGameState == GameState.Paused)
+        {
+            SetGameState(GameState.Playing);
+        }
+    }
+
+    private GameScene GetCurrentSceneAsEnum()
+    {
+        string currentSceneName = SceneManager.GetActiveScene().name;
+        
+        foreach (var pair in sceneNames)
+        {
+            if (pair.Value == currentSceneName)
+            {
+                return pair.Key;
+            }
+        }
+        
+        return GameScene.MainMenu;
+    }
+
+    public void RestartCurrentLevel()
+    {
+        ChangeScene(CurrentScene);
+    }
+    
+    public void GoToNextLevel()
+    {
+        switch (CurrentScene)
+        {
+            case GameScene.Level1:
+                ChangeScene(GameScene.Level2);
+                break;
+            case GameScene.Level2:
+                ChangeScene(GameScene.Level3);
+                break;
+            case GameScene.Level3:
+                ChangeScene(GameScene.Credits);
+                break;
+            default:
+                Debug.LogWarning("No next level defined for current scene!");
+                break;
+        }
+    }
+}
