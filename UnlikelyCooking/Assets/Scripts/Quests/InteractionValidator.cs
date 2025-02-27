@@ -3,15 +3,22 @@ using UnityEngine;
 public class InteractionValidator : MonoBehaviour
 {
     private RecipeHandler recipeHandler;
+    private WaitInteractionHandler waitHandler;
     
     private void Start()
     {
         recipeHandler = RecipeHandler.Instance;
+        waitHandler = WaitInteractionHandler.Instance;
     }
     
    public bool ValidateInteraction(GameObject targetObject, RecipeInteractionType interactionType)
     {
         if (recipeHandler == null) return true;
+        
+        if (interactionType == RecipeInteractionType.Wait)
+        {
+            return recipeHandler.TryCompleteInteraction(targetObject, interactionType);
+        }
         
         bool isValid = recipeHandler.TryCompleteInteraction(targetObject, interactionType);
         
@@ -32,7 +39,49 @@ public class InteractionValidator : MonoBehaviour
             return true;
         }
         
+        if (isValid && ShouldTriggerWaitStep(targetObject, interactionType))
+        {
+            TriggerWaitStep(targetObject);
+        }
+        
         return isValid;
+    }
+    
+    private bool ShouldTriggerWaitStep(GameObject targetObject, RecipeInteractionType interactionType)
+    {
+        if (recipeHandler == null || waitHandler == null) return false;
+        
+        RecipeStep currentStep = recipeHandler.GetCurrentStep();
+        if (currentStep == null) return false;
+
+        bool allInteractionsCompleted = true;
+        foreach (var interaction in currentStep.validInteractions)
+        {
+            if (!interaction.isCompleted)
+            {
+                allInteractionsCompleted = false;
+                break;
+            }
+        }
+        
+        if (allInteractionsCompleted)
+        {
+            int nextStepIndex = recipeHandler.GetCurrentStepIndex() + 1;
+            Recipe activeRecipe = recipeHandler.GetActiveRecipe();
+            
+            if (activeRecipe != null && nextStepIndex < activeRecipe.steps.Count)
+            {
+                RecipeStep nextStep = activeRecipe.steps[nextStepIndex];
+                return nextStep.isWaitingStep;
+            }
+        }
+        
+        return false;
+    }
+    
+    private void TriggerWaitStep(GameObject targetObject)
+    {
+        Debug.Log("Next step is a waiting step. It will be triggered automatically by WaitInteractionHandler.");
     }
     
     private void ReturnObjectToPlace(GameObject targetObject)

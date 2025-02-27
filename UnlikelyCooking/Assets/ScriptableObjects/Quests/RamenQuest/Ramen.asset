@@ -25,6 +25,12 @@ MonoBehaviour:
     - targetObjectType: 1
       interactionType: 1
       isCompleted: 1
+    isWaitingStep: 0
+    waitStepData:
+      waitTime: 5
+      stateChangesOnComplete: []
+      waitingMessage: 
+      waitingSound: {fileID: 0}
     isCompleted: 1
     isHidden: 0
   - instruction: 'Turn on heat
@@ -34,6 +40,12 @@ MonoBehaviour:
     - targetObjectType: 6
       interactionType: 0
       isCompleted: 1
+    isWaitingStep: 0
+    waitStepData:
+      waitTime: 1
+      stateChangesOnComplete: []
+      waitingMessage: 
+      waitingSound: {fileID: 0}
     isCompleted: 1
     isHidden: 0
   - instruction: Add ramen into the pan
@@ -41,6 +53,32 @@ MonoBehaviour:
     - targetObjectType: 4
       interactionType: 4
       isCompleted: 1
+    isWaitingStep: 0
+    waitStepData:
+      waitTime: 5
+      stateChangesOnComplete: []
+      waitingMessage: 
+      waitingSound: {fileID: 0}
+    isCompleted: 1
+    isHidden: 0
+  - instruction: 'Wait for ramen to cook
+
+'
+    validInteractions:
+    - targetObjectType: 4
+      interactionType: 7
+      isCompleted: 1
+    isWaitingStep: 1
+    waitStepData:
+      waitTime: 3
+      stateChangesOnComplete:
+      - targetType: 5
+        spriteToChangeTo: {fileID: 1135778188, guid: a1f6c54454ad08d478d21316a6d514a7, type: 3}
+        soundEffect: {fileID: 0}
+        enableObject: 0
+        disableObject: 0
+      waitingMessage: 
+      waitingSound: {fileID: 0}
     isCompleted: 1
     isHidden: 0
   - instruction: Once ramen is cooking add the veggie packet and seasoning
@@ -51,6 +89,12 @@ MonoBehaviour:
     - targetObjectType: 3
       interactionType: 4
       isCompleted: 1
+    isWaitingStep: 0
+    waitStepData:
+      waitTime: 5
+      stateChangesOnComplete: []
+      waitingMessage: 
+      waitingSound: {fileID: 0}
     isCompleted: 1
     isHidden: 0
   completionEventID: Ramen

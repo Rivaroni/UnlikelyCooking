@@ -8,6 +8,9 @@ public class RecipeStep
     public string instruction;
     public List<StepInteraction> validInteractions = new List<StepInteraction>();
     
+    public bool isWaitingStep = false;
+    public WaitRecipeStep waitStepData;
+    
     [HideInInspector]
     public bool isCompleted = false;
     public bool isHidden = false;
