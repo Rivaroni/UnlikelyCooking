@@ -45,6 +45,7 @@ public enum InteractiveObjectType
     Butter,
     Garlic,
     Meat,
+    CoolMeat,
     // Add all potential objects here
 }
 

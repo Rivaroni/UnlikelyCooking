@@ -1509,7 +1509,6 @@ MonoBehaviour:
   availableRecipes:
   - {fileID: 11400000, guid: 38bb2a820ea784ec9b9b664691e19d0b, type: 2}
   activeRecipe: {fileID: 0}
-  questID: kbbq
 --- !u!4 &323639066
 Transform:
   m_ObjectHideFlags: 0
@@ -8772,6 +8771,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   dialogueRunner: {fileID: 847162499}
+  questID: KbbqScene
 --- !u!1 &1736497136
 GameObject:
   m_ObjectHideFlags: 0

@@ -44,6 +44,7 @@ public class GameHandler : MonoBehaviour
 
     private FadeOverlay fadeOverlay;
     private RecipeHandler recipeHandler;
+    [SerializeField] private string questID;
 
     private void Awake()
     {
@@ -56,7 +57,7 @@ public class GameHandler : MonoBehaviour
             fadeOverlay = FindObjectOfType<FadeOverlay>();
             recipeHandler = FindObjectOfType<RecipeHandler>();
 
-            recipeHandler.StartRecipe("ramen");
+            recipeHandler.StartRecipe(questID);
 
             dialogueRunner.AddCommandHandler<string>("change_scene", ChangeSceneFromString);
             dialogueRunner.AddCommandHandler<float>("fadeIn", FadeIn);

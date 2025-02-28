@@ -8232,6 +8232,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   dialogueRunner: {fileID: 847162499}
+  questID: ramen
 --- !u!1 &1736497136
 GameObject:
   m_ObjectHideFlags: 0

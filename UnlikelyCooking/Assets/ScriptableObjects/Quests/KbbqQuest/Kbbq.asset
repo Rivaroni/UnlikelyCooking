@@ -24,7 +24,7 @@ MonoBehaviour:
     validInteractions:
     - targetObjectType: 9
       interactionType: 4
-      isCompleted: 0
+      isCompleted: 1
     enforceOrder: 0
     isWaitingStep: 0
     waitStepData:
@@ -32,13 +32,13 @@ MonoBehaviour:
       stateChangesOnComplete: []
       waitingMessage: 
       waitingSound: {fileID: 0}
-    isCompleted: 0
+    isCompleted: 1
     isHidden: 0
   - instruction: Cook both sides of meat
     validInteractions:
     - targetObjectType: 9
       interactionType: 11
-      isCompleted: 0
+      isCompleted: 1
     - targetObjectType: 9
       interactionType: 14
       isCompleted: 0
@@ -49,15 +49,15 @@ MonoBehaviour:
       stateChangesOnComplete: []
       waitingMessage: 
       waitingSound: {fileID: 0}
-    isCompleted: 0
-    isHidden: 1
+    isCompleted: 1
+    isHidden: 0
   - instruction: 'Remove meat before it burns
 
 '
     validInteractions:
     - targetObjectType: 9
       interactionType: 5
-      isCompleted: 0
+      isCompleted: 1
     enforceOrder: 0
     isWaitingStep: 0
     waitStepData:
@@ -65,15 +65,15 @@ MonoBehaviour:
       stateChangesOnComplete: []
       waitingMessage: 
       waitingSound: {fileID: 0}
-    isCompleted: 0
-    isHidden: 1
+    isCompleted: 1
+    isHidden: 0
   - instruction: 'Cut Meat
 
 '
     validInteractions:
     - targetObjectType: 9
       interactionType: 1
-      isCompleted: 0
+      isCompleted: 1
     enforceOrder: 0
     isWaitingStep: 0
     waitStepData:
@@ -81,6 +81,6 @@ MonoBehaviour:
       stateChangesOnComplete: []
       waitingMessage: 
       waitingSound: {fileID: 0}
-    isCompleted: 0
-    isHidden: 1
+    isCompleted: 1
+    isHidden: 0
   completionEventID: Kbbq

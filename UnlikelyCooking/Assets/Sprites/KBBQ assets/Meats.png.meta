@@ -354,7 +354,7 @@ TextureImporter:
         width: 220
         height: 759
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -362,6 +362,27 @@ TextureImporter:
       bones: []
       spriteID: 40df74e8a70564405add43e215dd9dd1
       internalID: 618886118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Meats_11
+      rect:
+        serializedVersion: 2
+        x: 888
+        y: 79
+        width: 217
+        height: 622
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5ae1c67707beb4ac1b618a29212a71c9
+      internalID: -1219811986
       vertices: []
       indices: 
       edges: []
@@ -380,6 +401,7 @@ TextureImporter:
       Meats_0: 1428020390
       Meats_1: -478226167
       Meats_10: 618886118
+      Meats_11: -1219811986
       Meats_2: 417989407
       Meats_3: 197082992
       Meats_4: 1095296742
