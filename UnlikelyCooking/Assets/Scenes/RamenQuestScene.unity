@@ -1985,6 +1985,7 @@ MonoBehaviour:
     usingToolSprite: {fileID: 0}
     isContainer: 0
     stages: []
+  spriteRenderer: {fileID: 0}
 --- !u!212 &595771352
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -2087,7 +2088,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 41eceb71c7dbe47ed854c0b0a9a17f15, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  startFadeOut: 1
+  startFadeOut: 0
 --- !u!225 &622375748
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -8945,6 +8946,7 @@ MonoBehaviour:
     usingToolSprite: {fileID: 0}
     isContainer: 0
     stages: []
+  spriteRenderer: {fileID: 0}
 --- !u!114 &1736497142
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10276,6 +10278,7 @@ MonoBehaviour:
     usingToolSprite: {fileID: 0}
     isContainer: 0
     stages: []
+  spriteRenderer: {fileID: 0}
 --- !u!114 &2144809356
 MonoBehaviour:
   m_ObjectHideFlags: 0

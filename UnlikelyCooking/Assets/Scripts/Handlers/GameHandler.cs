@@ -26,7 +26,7 @@ public class GameHandler : MonoBehaviour
         { GameScene.Level1, "RamenQuestScene" },
         { GameScene.Memory1, "Memory1Scene"},
         { GameScene.Level2, "KbbqScene" },
-        { GameScene.Level3, "Level3" },
+        { GameScene.Level3, "TamalesScene" },
         { GameScene.GameOver, "GameOver" },
         { GameScene.Credits, "Credits" }
     };
@@ -75,8 +75,24 @@ public class GameHandler : MonoBehaviour
 
     private void ChangedActiveScene(Scene current, Scene next)
     {
-        dialogueRunner = FindObjectOfType<DialogueRunner>();
+        FindDialogueRunner();
         dialogueRunner.AddCommandHandler<string>("changeScene", ChangeSceneFromString);
+    }
+
+    private void FindDialogueRunner()
+    {
+        GameObject dialogueObject = GameObject.FindGameObjectWithTag("PDialogue");
+        
+        if (dialogueObject != null)
+        {
+            dialogueRunner = dialogueObject.GetComponent<DialogueRunner>();
+            if (dialogueRunner != null)
+            {
+                return;
+            }
+        }
+        
+        dialogueRunner = FindObjectOfType<DialogueRunner>();
     }
 
     public void StartNewGame()

@@ -1645,6 +1645,7 @@ MonoBehaviour:
     usingToolSprite: {fileID: 0}
     isContainer: 0
     stages: []
+  spriteRenderer: {fileID: 0}
 --- !u!212 &345458132
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -2341,6 +2342,7 @@ MonoBehaviour:
     usingToolSprite: {fileID: 0}
     isContainer: 0
     stages: []
+  spriteRenderer: {fileID: 0}
 --- !u!212 &595771352
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -2785,6 +2787,7 @@ MonoBehaviour:
     usingToolSprite: {fileID: 0}
     isContainer: 0
     stages: []
+  spriteRenderer: {fileID: 0}
   butterData: {fileID: 11400000, guid: ffc2c384cf0c805438d152e2ed7c69fa, type: 2}
   garlicData: {fileID: 11400000, guid: eb5af93897f79b24d99e4ce3d85b9592, type: 2}
   cookingContainer: {fileID: 0}
@@ -3147,7 +3150,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &1272002955
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9249,6 +9252,7 @@ MonoBehaviour:
     usingToolSprite: {fileID: 0}
     isContainer: 0
     stages: []
+  spriteRenderer: {fileID: 0}
 --- !u!114 &1736497142
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10047,6 +10051,7 @@ MonoBehaviour:
     usingToolSprite: {fileID: 0}
     isContainer: 0
     stages: []
+  spriteRenderer: {fileID: 0}
 --- !u!212 &1936738832
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -10680,6 +10685,7 @@ MonoBehaviour:
     usingToolSprite: {fileID: 0}
     isContainer: 0
     stages: []
+  spriteRenderer: {fileID: 0}
 --- !u!114 &2144809356
 MonoBehaviour:
   m_ObjectHideFlags: 0

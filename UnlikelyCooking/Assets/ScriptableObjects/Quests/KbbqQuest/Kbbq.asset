@@ -23,7 +23,7 @@ MonoBehaviour:
 '
     validInteractions:
     - targetObjectType: 7
-      interactionType: 15
+      interactionType: 17
       isCompleted: 0
     enforceOrder: 0
     isWaitingStep: 0
@@ -44,7 +44,7 @@ MonoBehaviour:
 '
     validInteractions:
     - targetObjectType: 7
-      interactionType: 7
+      interactionType: 9
       isCompleted: 0
     enforceOrder: 0
     isWaitingStep: 1
@@ -65,7 +65,7 @@ MonoBehaviour:
 '
     validInteractions:
     - targetObjectType: 8
-      interactionType: 15
+      interactionType: 17
       isCompleted: 0
     enforceOrder: 0
     isWaitingStep: 0
@@ -81,7 +81,7 @@ MonoBehaviour:
 '
     validInteractions:
     - targetObjectType: 8
-      interactionType: 15
+      interactionType: 9
       isCompleted: 0
     enforceOrder: 0
     isWaitingStep: 1
@@ -116,10 +116,10 @@ MonoBehaviour:
   - instruction: Cook both sides of meat
     validInteractions:
     - targetObjectType: 9
-      interactionType: 11
+      interactionType: 13
       isCompleted: 0
     - targetObjectType: 9
-      interactionType: 14
+      interactionType: 16
       isCompleted: 0
     enforceOrder: 0
     isWaitingStep: 0
@@ -135,10 +135,10 @@ MonoBehaviour:
 '
     validInteractions:
     - targetObjectType: 9
-      interactionType: 5
+      interactionType: 6
       isCompleted: 0
     - targetObjectType: 9
-      interactionType: 14
+      interactionType: 16
       isCompleted: 0
     enforceOrder: 0
     isWaitingStep: 0

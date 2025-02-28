@@ -10,7 +10,7 @@ public class FadeOverlay : MonoBehaviour
     void Awake()
     {
         canvasGroup = GetComponent<CanvasGroup>();
-        canvasGroup.alpha = startFadeOut ? 1 : 0;
+        canvasGroup.alpha = 1;
         if(startFadeOut)
             StartCoroutine(FadeOut(3));
     }

@@ -5,6 +5,9 @@ public class InteractionValidator : MonoBehaviour
     private RecipeHandler recipeHandler;
     private WaitInteractionHandler waitHandler;
 
+    private bool butterSpreadCompleted = false;
+    private bool garlicSpreadCompleted = false;
+
     private void Start()
     {
         recipeHandler = RecipeHandler.Instance;
@@ -29,15 +32,44 @@ public class InteractionValidator : MonoBehaviour
         {
             return recipeHandler.TryCompleteInteraction(targetObject, interactionType);
         }
-
+        
+        if (interactionType == RecipeInteractionType.Spread)
+        {
+            InteractiveObjectType objectType = InteractiveObjectHandler.Instance?.GetObjectType(targetObject) ?? InteractiveObjectType.None;
+            
+            if ((objectType == InteractiveObjectType.Butter && butterSpreadCompleted) ||
+                (objectType == InteractiveObjectType.Garlic && garlicSpreadCompleted))
+            {
+                Debug.Log($"Already spread {objectType} - no need to do it again");
+                DialogueManager.Instance?.PlayErrorDialogue(RecipeInteractionType.DoneSpreading, objectType);
+                return true;
+            }
+            
+            bool isValid1 = recipeHandler.TryCompleteInteraction(targetObject, interactionType);
+            
+            if (isValid1)
+            {
+                if (objectType == InteractiveObjectType.Butter)
+                    butterSpreadCompleted = true;
+                else if (objectType == InteractiveObjectType.Garlic)
+                    garlicSpreadCompleted = true;
+                
+                return true;
+            }
+            else
+            {
+                InteractiveObjectType target = InteractiveObjectHandler.Instance?.GetObjectType(targetObject) ?? InteractiveObjectType.None;
+                DialogueManager.Instance?.PlayErrorDialogue(interactionType, target);
+                return false;
+            }
+        }
         bool isValid = recipeHandler.TryCompleteInteraction(targetObject, interactionType);
 
         if (!isValid)
         {
-
             InteractiveObjectType target = InteractiveObjectHandler.Instance?.GetObjectType(targetObject) ?? InteractiveObjectType.None;
         
-             DialogueManager.Instance?.PlayErrorDialogue(interactionType, target);
+            DialogueManager.Instance?.PlayErrorDialogue(interactionType, target);
 
             RecipeStep currentStep = recipeHandler.GetCurrentStep();
             if (currentStep != null && currentStep.enforceOrder)

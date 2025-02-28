@@ -2628,6 +2628,7 @@ GameObject:
   - component: {fileID: 674373596}
   - component: {fileID: 674373598}
   - component: {fileID: 674373597}
+  - component: {fileID: 674373599}
   m_Layer: 7
   m_Name: MixingBowl
   m_TagString: Untagged
@@ -2737,6 +2738,48 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &674373599
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 674373595}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e4a70cc248847443a822ad88d664be04, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  cookingState: 0
+  temperature: 0
+  sprites:
+    interactableType: 1
+    defaultSprite: {fileID: -1068415745, guid: 5ff651dccda6d4d7b809fdf0d5f6e56d, type: 3}
+    defaultSpriteOutline: {fileID: 1020273014, guid: acb369d3572e348e7967312d8b6e6836, type: 3}
+    canCook: 0
+    cookedSprite: {fileID: 0}
+    cookedSpriteOutline: {fileID: 0}
+    burnedSprite: {fileID: 0}
+    burnedSpriteOutline: {fileID: 0}
+    canFlip: 0
+    flippedRawSprite: {fileID: 0}
+    flippedRawSpriteOutline: {fileID: 0}
+    flippedCookedSprite: {fileID: 0}
+    flippedCookedSpriteOutline: {fileID: 0}
+    flippedBurnedSprite: {fileID: 0}
+    flippedBurnedSpriteOutline: {fileID: 0}
+    canOpen: 0
+    cutSprite: {fileID: 0}
+    cutSpriteOutline: {fileID: 0}
+    emptySprite: {fileID: 0}
+    isTool: 0
+    usingToolSprite: {fileID: 0}
+    isContainer: 0
+    stages: []
+  requiredIngredients: 0c0000000d000000
+  resultIngredientType: 14
+  mixingMotion: {fileID: 11400000, guid: 588af519da7dd354fafb18cad99abd07, type: 2}
+  mixingDuration: 3
 --- !u!1 &726068474
 GameObject:
   m_ObjectHideFlags: 0
@@ -2859,8 +2902,10 @@ MonoBehaviour:
     gameObject: {fileID: 1642083317}
   - objectType: 17
     gameObject: {fileID: 674373595}
-  - objectType: 8
+  - objectType: 13
     gameObject: {fileID: 1775456578}
+  - objectType: 12
+    gameObject: {fileID: 1451588598}
 --- !u!4 &732303878
 Transform:
   m_ObjectHideFlags: 0
@@ -8903,6 +8948,7 @@ GameObject:
   - component: {fileID: 1451588601}
   - component: {fileID: 1451588600}
   - component: {fileID: 1451588603}
+  - component: {fileID: 1451588604}
   m_Layer: 6
   m_Name: MasaFlour
   m_TagString: Ingredient
@@ -9024,11 +9070,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0c99ffd1f59df482ca78fe9510c98e14, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  data: {fileID: 0}
+  data: {fileID: 11400000, guid: 5cbc1f4cb59d94125a91f76140ef6565, type: 2}
   spriteData:
     interactableType: 0
-    defaultSprite: {fileID: 0}
-    defaultSpriteOutline: {fileID: 0}
+    defaultSprite: {fileID: -251328947, guid: 5ff651dccda6d4d7b809fdf0d5f6e56d, type: 3}
+    defaultSpriteOutline: {fileID: -1811931415, guid: acb369d3572e348e7967312d8b6e6836, type: 3}
     canCook: 0
     cookedSprite: {fileID: 0}
     cookedSpriteOutline: {fileID: 0}
@@ -9050,6 +9096,24 @@ MonoBehaviour:
     isContainer: 0
     stages: []
   spriteRenderer: {fileID: 0}
+--- !u!114 &1451588604
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1451588598}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f915f6f4d53f487c9caeb2b5db1a4ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  canCook: 0
+  isFlipped: 0
+  isCooked: 0
+  isTopSideCooked: 0
+  isBottomSideCooked: 0
+  isBurned: 0
 --- !u!1001 &1507629241
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9785,53 +9849,15 @@ GameObject:
   - component: {fileID: 1775456582}
   - component: {fileID: 1775456581}
   - component: {fileID: 1775456580}
-  - component: {fileID: 1775456579}
+  - component: {fileID: 1775456583}
+  - component: {fileID: 1775456584}
   m_Layer: 6
   m_Name: ChickenBroth
-  m_TagString: Untagged
+  m_TagString: Ingredient
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1775456579
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1775456578}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 21bfe7a95b2b9dc4ca178003e7ed1ac5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  sprites:
-    interactableType: 4
-    defaultSprite: {fileID: -1148066585, guid: 5ff651dccda6d4d7b809fdf0d5f6e56d, type: 3}
-    defaultSpriteOutline: {fileID: -203874058, guid: acb369d3572e348e7967312d8b6e6836, type: 3}
-    canCook: 0
-    cookedSprite: {fileID: 0}
-    cookedSpriteOutline: {fileID: 0}
-    burnedSprite: {fileID: 0}
-    burnedSpriteOutline: {fileID: 0}
-    canFlip: 0
-    flippedRawSprite: {fileID: 21300000, guid: 065a3566166c24b55af34a7e9c46cb4b, type: 3}
-    flippedRawSpriteOutline: {fileID: 0}
-    flippedCookedSprite: {fileID: 0}
-    flippedCookedSpriteOutline: {fileID: 0}
-    flippedBurnedSprite: {fileID: 0}
-    flippedBurnedSpriteOutline: {fileID: 0}
-    canOpen: 0
-    cutSprite: {fileID: 0}
-    cutSpriteOutline: {fileID: 0}
-    emptySprite: {fileID: 0}
-    isTool: 0
-    usingToolSprite: {fileID: 164767281, guid: f07f732576110463f875dceff02e3894, type: 3}
-    isContainer: 0
-    stages: []
-  toolMotion: {fileID: 11400000, guid: f27b05aaafeeba94198b06b01cfe0d34, type: 2}
-  toolType: 5
-  heldSprite: {fileID: 164767281, guid: f07f732576110463f875dceff02e3894, type: 3}
 --- !u!58 &1775456580
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -9934,6 +9960,62 @@ Transform:
   m_Children: []
   m_Father: {fileID: 495849865}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1775456583
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1775456578}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c99ffd1f59df482ca78fe9510c98e14, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  data: {fileID: 11400000, guid: 12ae9cb8e357548708cfa433cc12b690, type: 2}
+  spriteData:
+    interactableType: 0
+    defaultSprite: {fileID: -1148066585, guid: 5ff651dccda6d4d7b809fdf0d5f6e56d, type: 3}
+    defaultSpriteOutline: {fileID: -203874058, guid: acb369d3572e348e7967312d8b6e6836, type: 3}
+    canCook: 0
+    cookedSprite: {fileID: 0}
+    cookedSpriteOutline: {fileID: 0}
+    burnedSprite: {fileID: 0}
+    burnedSpriteOutline: {fileID: 0}
+    canFlip: 0
+    flippedRawSprite: {fileID: 0}
+    flippedRawSpriteOutline: {fileID: 0}
+    flippedCookedSprite: {fileID: 0}
+    flippedCookedSpriteOutline: {fileID: 0}
+    flippedBurnedSprite: {fileID: 0}
+    flippedBurnedSpriteOutline: {fileID: 0}
+    canOpen: 0
+    cutSprite: {fileID: 0}
+    cutSpriteOutline: {fileID: 0}
+    emptySprite: {fileID: 0}
+    isTool: 0
+    usingToolSprite: {fileID: 0}
+    isContainer: 0
+    stages: []
+  spriteRenderer: {fileID: 0}
+--- !u!114 &1775456584
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1775456578}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f915f6f4d53f487c9caeb2b5db1a4ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  canCook: 0
+  isFlipped: 0
+  isCooked: 0
+  isTopSideCooked: 0
+  isBottomSideCooked: 0
+  isBurned: 0
 --- !u!1 &1802024236
 GameObject:
   m_ObjectHideFlags: 0

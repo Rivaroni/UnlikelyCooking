@@ -78,4 +78,6 @@ public enum RecipeInteractionType
     Spread,
     MustOpen,
     Fold,
+    DoneMixing,
+    DoneSpreading,
 }

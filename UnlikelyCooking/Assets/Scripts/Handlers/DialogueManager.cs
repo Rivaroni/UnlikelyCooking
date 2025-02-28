@@ -93,6 +93,8 @@ public class DialogueManager : MonoBehaviour
                 return "ErrorCut";
             case RecipeInteractionType.Spread:
                 return "ErrorSpread";
+            case RecipeInteractionType.DoneSpreading:
+                return "DoneSpread";
             default:
                 return "ErrorGeneric";
         }

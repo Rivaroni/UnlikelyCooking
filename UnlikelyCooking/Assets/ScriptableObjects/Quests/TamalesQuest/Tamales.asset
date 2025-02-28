@@ -22,7 +22,7 @@ MonoBehaviour:
     validInteractions:
     - targetObjectType: 6
       interactionType: 0
-      isCompleted: 1
+      isCompleted: 0
     enforceOrder: 0
     isWaitingStep: 0
     waitStepData:
@@ -35,13 +35,13 @@ MonoBehaviour:
         disableObject: 0
       waitingMessage: 
       waitingSound: {fileID: 0}
-    isCompleted: 1
+    isCompleted: 0
     isHidden: 0
   - instruction: Soak Corn Husk
     validInteractions:
     - targetObjectType: 11
       interactionType: 4
-      isCompleted: 1
+      isCompleted: 0
     enforceOrder: 0
     isWaitingStep: 0
     waitStepData:
@@ -49,12 +49,12 @@ MonoBehaviour:
       stateChangesOnComplete: []
       waitingMessage: 
       waitingSound: {fileID: 0}
-    isCompleted: 1
-    isHidden: 0
+    isCompleted: 0
+    isHidden: 1
   - instruction: Wait for corn husk to soak
     validInteractions:
     - targetObjectType: 11
-      interactionType: 7
+      interactionType: 6
       isCompleted: 0
     enforceOrder: 0
     isWaitingStep: 1
@@ -73,13 +73,13 @@ MonoBehaviour:
         disableObject: 0
       waitingMessage: 
       waitingSound: {fileID: 0}
-    isCompleted: 1
-    isHidden: 0
+    isCompleted: 0
+    isHidden: 1
   - instruction: Remove corn husk
     validInteractions:
     - targetObjectType: 11
-      interactionType: 5
-      isCompleted: 1
+      interactionType: 6
+      isCompleted: 0
     enforceOrder: 0
     isWaitingStep: 0
     waitStepData:
@@ -97,6 +97,32 @@ MonoBehaviour:
         disableObject: 0
       waitingMessage: 
       waitingSound: {fileID: 0}
-    isCompleted: 1
-    isHidden: 0
+    isCompleted: 0
+    isHidden: 1
+  - instruction: 'Add chicken broth and masa flour into mixing bowl
+
+'
+    validInteractions:
+    - targetObjectType: 12
+      interactionType: 5
+      isCompleted: 0
+    enforceOrder: 0
+    isWaitingStep: 0
+    waitStepData:
+      waitTime: 5
+      stateChangesOnComplete:
+      - targetType: 5
+        spriteToChangeTo: {fileID: 1135778188, guid: a1f6c54454ad08d478d21316a6d514a7, type: 3}
+        soundEffect: {fileID: 0}
+        enableObject: 0
+        disableObject: 0
+      - targetType: 11
+        spriteToChangeTo: {fileID: 0}
+        soundEffect: {fileID: 0}
+        enableObject: 1
+        disableObject: 0
+      waitingMessage: 
+      waitingSound: {fileID: 0}
+    isCompleted: 0
+    isHidden: 1
   completionEventID: CocktailScene

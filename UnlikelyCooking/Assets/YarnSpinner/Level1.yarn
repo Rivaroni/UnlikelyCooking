@@ -11,9 +11,8 @@ tags:
 ---
 <<wait 8>>
 <<fadeOut 3>>
-<<wait 2>>
+<<wait 1>>
     Player:Maybe I should try something new one of these days.
-<<jump Lvl1Mom>>
 ===
 
 title: Lvl1Mom
@@ -52,4 +51,10 @@ title: ErrorSpread
 tags:
 ---
 Player: I dont think I spread this on yet.
+===
+
+title: DoneSpread
+tags:
+---
+Player: I think that's good enough
 ===

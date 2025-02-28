@@ -22,22 +22,22 @@ public class CookingSpriteStages
 public class Container : MonoBehaviour
 {
     public CookingState cookingState;
-    private List<Ingredient> containedIngredients;
+    protected List<Ingredient> containedIngredients;
     [SerializeField] private float temperature;
-    [SerializeField] private SpriteData sprites;
+    [SerializeField] protected SpriteData sprites;
 
-    private SpriteRenderer spriteRenderer;
+    protected SpriteRenderer spriteRenderer;
 
-    private InteractionValidator interactionValidator;
+    protected InteractionValidator interactionValidator;
 
-    private void Awake()
+    protected virtual void Awake()
     {
         interactionValidator = FindObjectOfType<InteractionValidator>();
         spriteRenderer = GetComponent<SpriteRenderer>();
     }
 
     // we can check here if the ingredient is in the right order as the cookbook
-     public bool AddIngredient(Ingredient ingredient) 
+     public virtual bool AddIngredient(Ingredient ingredient) 
     { 
         if(containedIngredients == null)
         {
