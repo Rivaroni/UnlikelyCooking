@@ -9,6 +9,15 @@ public enum CookingState
     Cooked
 }
 
+[System.Serializable]
+public class CookingSpriteStages
+{
+    public InteractiveObjectType ingredientType;
+    public Sprite containerSprite;
+    public bool hideIngredient = true;
+}
+
+
 public class Container : MonoBehaviour
 {
     public CookingState cookingState;
@@ -16,11 +25,14 @@ public class Container : MonoBehaviour
     [SerializeField] private float temperature;
     [SerializeField] private SpriteData sprites;
 
+    private SpriteRenderer spriteRenderer;
+
     private InteractionValidator interactionValidator;
 
     private void Awake()
     {
         interactionValidator = FindObjectOfType<InteractionValidator>();
+        spriteRenderer = GetComponent<SpriteRenderer>();
     }
 
     // we can check here if the ingredient is in the right order as the cookbook
@@ -35,15 +47,42 @@ public class Container : MonoBehaviour
         {
             return false;
         }
+
+        if (!ingredient.CanSetContainer())
+        {
+            return false;
+        }
         
         if (interactionValidator != null)
         {
-            bool isValid = interactionValidator.ValidateInteraction(
-                ingredient.gameObject, RecipeInteractionType.PlaceInContainer);
-            
-            if (!isValid)
+            bool isFreePlace = interactionValidator.ValidateInteraction(
+                ingredient.gameObject, RecipeInteractionType.FreePlacement);
+                
+            if (!isFreePlace)
             {
-                return false;
+                bool isValid = interactionValidator.ValidateInteraction(
+                    ingredient.gameObject, RecipeInteractionType.PlaceInContainer);
+                    
+                if (!isValid)
+                {
+                    return false;
+                }
+
+                InteractiveObjectHandler objectHandler = InteractiveObjectHandler.Instance;
+                if (objectHandler != null)
+                {
+                    InteractiveObjectType ingredientType = objectHandler.GetObjectType(ingredient.gameObject);
+                    if (ingredientType != InteractiveObjectType.Meat)
+                    {
+                        // Not meat, so disable interactions
+                        ingredient.EnableInteractions(false);
+                    }
+                    // If it is meat, leave interactions enabled
+            }
+            }
+            else
+            {
+                ingredient.EnableInteractions(true);
             }
         }
 
@@ -60,8 +99,12 @@ public class Container : MonoBehaviour
 
         ingredient.transform.position = worldPos;
         ingredient.SetContainer(this);
+        
 
-        Debug.Log($"[Container] Successfully added {ingredient.name} to container");
+        Debug.Log($"Successfully added {ingredient.name} to container");
+
+        ChangeSprite(ingredient);
+
         return true;
     }
 
@@ -71,7 +114,28 @@ public class Container : MonoBehaviour
         Debug.Log("Ingredient removed from container");
         containedIngredients.Remove(ingredient);
         ingredient.transform.SetParent(null);
+        ingredient.EnableIngredientSprite();
         ingredient.SetContainer(null);
+
+        if (containedIngredients.Count == 0 && spriteRenderer != null && sprites != null)
+        {
+            //spriteRenderer.sprite = sprites.defaultSprite;
+        }
+
+        if (interactionValidator != null)
+        {
+            interactionValidator.ValidateInteraction(ingredient.gameObject, RecipeInteractionType.FreePlacement);
+
+            interactionValidator.ValidateInteraction(ingredient.gameObject, RecipeInteractionType.RemoveFromContainer);
+        }
+    }
+
+    public void SetDefaultSprite()
+    {
+        if (spriteRenderer != null && sprites != null)
+        {
+            spriteRenderer.sprite = sprites.defaultSprite;
+        }
     }
 
     public void SetTemperature(float temp) // Will make more complex
@@ -82,5 +146,40 @@ public class Container : MonoBehaviour
     public float GetTemperature()
     {
         return temperature;
+    }
+
+     private void ChangeSprite(Ingredient ingredient)
+    {
+        if (ingredient == null || spriteRenderer == null) return;
+        
+        InteractiveObjectHandler objectHandler = InteractiveObjectHandler.Instance;
+        if (objectHandler == null)
+        {
+            return;
+        }
+        
+        InteractiveObjectType ingredientType = objectHandler.GetObjectType(ingredient.gameObject);
+        
+        foreach (var mapping in sprites.stages)
+        {
+            if (mapping.ingredientType == ingredientType)
+            {
+                if (mapping.containerSprite != null)
+                {
+                    spriteRenderer.sprite = mapping.containerSprite;
+                }
+                
+                if (mapping.hideIngredient)
+                {
+                    SpriteRenderer ingredientRenderer = ingredient.GetComponent<SpriteRenderer>();
+                    if (ingredientRenderer != null)
+                    {
+                        ingredientRenderer.enabled = false;
+                    }
+                }
+                
+                return;
+            }
+        }
     }
 }

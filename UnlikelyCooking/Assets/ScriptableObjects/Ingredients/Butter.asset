@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 99cbbc9418fc2b9449723c8dd3a891a5, type: 3}
+  m_Name: Butter
+  m_EditorClassIdentifier: 
+  ingredientName: Garlic
+  sprites:
+    interactableType: 0
+    defaultSprite: {fileID: -251328947, guid: 5ff651dccda6d4d7b809fdf0d5f6e56d, type: 3}
+    defaultSpriteOutline: {fileID: -203874058, guid: acb369d3572e348e7967312d8b6e6836, type: 3}
+    canCook: 0
+    cookedSprite: {fileID: 0}
+    cookedSpriteOutline: {fileID: 0}
+    burnedSprite: {fileID: 0}
+    burnedSpriteOutline: {fileID: 0}
+    canFlip: 1
+    flippedRawSprite: {fileID: 21300000, guid: 065a3566166c24b55af34a7e9c46cb4b, type: 3}
+    flippedRawSpriteOutline: {fileID: 0}
+    flippedCookedSprite: {fileID: 0}
+    flippedCookedSpriteOutline: {fileID: 0}
+    flippedBurnedSprite: {fileID: 0}
+    flippedBurnedSpriteOutline: {fileID: 0}
+    canOpen: 0
+    cutSprite: {fileID: 0}
+    cutSpriteOutline: {fileID: 0}
+    emptySprite: {fileID: 0}
+    isTool: 0
+    usingToolSprite: {fileID: 0}
+    isContainer: 0
+    stages: []
+  cookTime: 5
+  burnThreshold: 10
+  minCookTemperature: 100
+  requiresFlipping: 0
+  validTools: 04000000
+  pickupSound: {fileID: 0}
+  dropSound: {fileID: 0}

@@ -26,5 +26,5 @@ public class SpriteData
     public Sprite usingToolSprite;
 
     public bool isContainer;
-    public Sprite[] stages;
+    public List<CookingSpriteStages> stages = new List<CookingSpriteStages>();
 }

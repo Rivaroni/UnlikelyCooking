@@ -7,6 +7,10 @@ public class RecipeStep
     [TextArea(2, 5)]
     public string instruction;
     public List<StepInteraction> validInteractions = new List<StepInteraction>();
+    public bool enforceOrder = false;
+    
+    public bool isWaitingStep = false;
+    public WaitRecipeStep waitStepData;
     
     [HideInInspector]
     public bool isCompleted = false;
@@ -38,6 +42,10 @@ public enum InteractiveObjectType
     Noodles,
     Pot,
     StoveKnob,
+    Butter,
+    Garlic,
+    Meat,
+    CoolMeat,
     // Add all potential objects here
 }
 
@@ -53,5 +61,10 @@ public enum RecipeInteractionType
     Wait,
     Stir,
     Season,
-    Serve
+    Serve,
+    Cooked,
+    Burned,
+    Flipped,
+    FreePlacement,
+    Spread,
 }
