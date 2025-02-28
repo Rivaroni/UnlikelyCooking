@@ -3110,9 +3110,9 @@ MonoBehaviour:
     gameObject: {fileID: 1775456578}
   - objectType: 12
     gameObject: {fileID: 1451588598}
-  - objectType: 14
+  - objectType: 7
     gameObject: {fileID: 1934858754}
-  - objectType: 15
+  - objectType: 8
     gameObject: {fileID: 1167082079}
 --- !u!4 &732303878
 Transform:

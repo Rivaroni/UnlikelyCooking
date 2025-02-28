@@ -159,7 +159,7 @@ MonoBehaviour:
     isHidden: 0
   - instruction: Spread Masa on Corn Husk
     validInteractions:
-    - targetObjectType: 14
+    - targetObjectType: 7
       interactionType: 17
       isCompleted: 1
     enforceOrder: 0
@@ -183,7 +183,7 @@ MonoBehaviour:
     isHidden: 0
   - instruction: Wait
     validInteractions:
-    - targetObjectType: 14
+    - targetObjectType: 7
       interactionType: 9
       isCompleted: 0
     enforceOrder: 0
@@ -202,7 +202,7 @@ MonoBehaviour:
     isHidden: 0
   - instruction: Throw chicken on masa dough
     validInteractions:
-    - targetObjectType: 15
+    - targetObjectType: 8
       interactionType: 17
       isCompleted: 1
     enforceOrder: 0
@@ -223,7 +223,7 @@ MonoBehaviour:
 
 '
     validInteractions:
-    - targetObjectType: 15
+    - targetObjectType: 8
       interactionType: 9
       isCompleted: 0
     enforceOrder: 0
