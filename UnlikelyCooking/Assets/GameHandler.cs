@@ -2,9 +2,11 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using Yarn.Unity;
 
 public class GameHandler : MonoBehaviour
 {
+    public DialogueRunner dialogueRunner;
     public static GameHandler Instance { get; private set; }
 
     public enum GameScene
@@ -48,6 +50,10 @@ public class GameHandler : MonoBehaviour
             DontDestroyOnLoad(gameObject);
             
             CurrentScene = GetCurrentSceneAsEnum();
+
+            dialogueRunner.AddCommandHandler<string>("change_scene", ChangeSceneFromString);
+
+            SceneManager.activeSceneChanged += ChangedActiveScene;
         }
         else
         {
@@ -55,9 +61,24 @@ public class GameHandler : MonoBehaviour
         }
     }
 
+    private void ChangedActiveScene(Scene current, Scene next)
+    {
+        dialogueRunner = FindObjectOfType<DialogueRunner>();
+        dialogueRunner.AddCommandHandler<string>("change_scene", ChangeSceneFromString);
+    }
+
     public void StartNewGame()
     {
         ChangeScene(GameScene.Level1);
+    }
+
+    public void ChangeSceneFromString(string scene)
+    {
+        foreach (var item in sceneNames)
+        {
+            if(item.Value == scene)
+                ChangeScene(item.Key);
+        }
     }
 
     public void ChangeScene(GameScene targetScene)
