@@ -1,6 +1,8 @@
 ﻿title: Lvl1Player
 tags:
 ---
+<<fadeOut>>
+<<wait 1>>
 <<if not $memory1_played>>
     Player:It's been a long day, I should eat dinner and go to bed.
     Player:I'm so sick of eating the same thing every day.

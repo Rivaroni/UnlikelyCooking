@@ -15,6 +15,11 @@ public class InteractionValidator : MonoBehaviour
     {
         if (recipeHandler == null) return true;
 
+        if(interactionType == RecipeInteractionType.Burned)
+        {
+            GameHandler.Instance.RestartCurrentLevel();
+        }
+
         if (interactionType == RecipeInteractionType.FreePlacement)
         {
             return CheckIfFreelyPlaceable(targetObject);

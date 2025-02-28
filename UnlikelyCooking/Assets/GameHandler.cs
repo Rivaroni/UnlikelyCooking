@@ -25,7 +25,7 @@ public class GameHandler : MonoBehaviour
         { GameScene.MainMenu, "MainMenu" },
         { GameScene.Level1, "RamenQuestScene" },
         { GameScene.Memory1, "Memory1Scene"},
-        { GameScene.Level2, "Level2" },
+        { GameScene.Level2, "KbbqScene" },
         { GameScene.Level3, "Level3" },
         { GameScene.GameOver, "GameOver" },
         { GameScene.Credits, "Credits" }
@@ -42,6 +42,8 @@ public class GameHandler : MonoBehaviour
     public GameState CurrentGameState { get; private set; } = GameState.MainMenu;
     public GameScene CurrentScene { get; private set; }
 
+    private FadeOverlay fadeOverlay;
+
     private void Awake()
     {
         if (Instance == null)
@@ -50,8 +52,11 @@ public class GameHandler : MonoBehaviour
             DontDestroyOnLoad(gameObject);
             
             CurrentScene = GetCurrentSceneAsEnum();
+            fadeOverlay = FindObjectOfType<FadeOverlay>();
 
             dialogueRunner.AddCommandHandler<string>("change_scene", ChangeSceneFromString);
+            dialogueRunner.AddCommandHandler<float>("fadeIn", FadeIn);
+            dialogueRunner.AddCommandHandler<float>("fadeOut", FadeOut);
   
             SceneManager.activeSceneChanged += ChangedActiveScene;
         }
@@ -72,14 +77,36 @@ public class GameHandler : MonoBehaviour
         ChangeScene(GameScene.Level1);
     }
 
-    public void ChangeSceneFromString(string scene)
+public void ChangeSceneFromString(string scene)
+{
+    StartCoroutine(FadeAndChangeScene(scene));
+}
+
+private IEnumerator FadeAndChangeScene(string scene)
+{
+    if (fadeOverlay != null)
     {
-        foreach (var item in sceneNames)
+        yield return fadeOverlay.FadeIn(1f);
+    }
+
+    foreach (var item in sceneNames)
+    {
+        if (item.Value == scene)
         {
-            if(item.Value == scene)
-                ChangeScene(item.Key);
+            ChangeScene(item.Key);
+            break;
         }
     }
+
+    yield return null;
+
+    fadeOverlay = FindObjectOfType<FadeOverlay>();
+
+    if (fadeOverlay != null)
+    {
+        yield return fadeOverlay.FadeOut(1f);
+    }
+}
 
     public void ChangeScene(GameScene targetScene)
     {
@@ -200,5 +227,15 @@ public class GameHandler : MonoBehaviour
                 Debug.LogWarning("No next level defined for current scene!");
                 break;
         }
+    }
+
+    public Coroutine FadeIn(float duration = 1f)
+    {
+        return StartCoroutine(fadeOverlay.FadeIn(duration));
+    }
+
+    public Coroutine FadeOut(float duration = 1f)
+    {
+        return StartCoroutine(fadeOverlay.FadeOut(duration));
     }
 }

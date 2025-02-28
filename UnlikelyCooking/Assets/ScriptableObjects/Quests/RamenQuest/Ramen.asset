@@ -24,7 +24,7 @@ MonoBehaviour:
     validInteractions:
     - targetObjectType: 1
       interactionType: 1
-      isCompleted: 1
+      isCompleted: 0
     enforceOrder: 0
     isWaitingStep: 0
     waitStepData:
@@ -32,7 +32,7 @@ MonoBehaviour:
       stateChangesOnComplete: []
       waitingMessage: 
       waitingSound: {fileID: 0}
-    isCompleted: 1
+    isCompleted: 0
     isHidden: 0
   - instruction: 'Turn on heat
 
@@ -40,7 +40,7 @@ MonoBehaviour:
     validInteractions:
     - targetObjectType: 6
       interactionType: 0
-      isCompleted: 1
+      isCompleted: 0
     enforceOrder: 0
     isWaitingStep: 0
     waitStepData:
@@ -48,13 +48,13 @@ MonoBehaviour:
       stateChangesOnComplete: []
       waitingMessage: 
       waitingSound: {fileID: 0}
-    isCompleted: 1
-    isHidden: 0
+    isCompleted: 0
+    isHidden: 1
   - instruction: Add ramen into the pan
     validInteractions:
     - targetObjectType: 4
       interactionType: 4
-      isCompleted: 1
+      isCompleted: 0
     enforceOrder: 0
     isWaitingStep: 0
     waitStepData:
@@ -62,8 +62,8 @@ MonoBehaviour:
       stateChangesOnComplete: []
       waitingMessage: 
       waitingSound: {fileID: 0}
-    isCompleted: 1
-    isHidden: 0
+    isCompleted: 0
+    isHidden: 1
   - instruction: 'Wait for ramen to cook
 
 '
@@ -83,16 +83,16 @@ MonoBehaviour:
         disableObject: 0
       waitingMessage: 
       waitingSound: {fileID: 0}
-    isCompleted: 1
-    isHidden: 0
+    isCompleted: 0
+    isHidden: 1
   - instruction: Cut open and add the veggie packet and seasoning
     validInteractions:
     - targetObjectType: 2
       interactionType: 4
-      isCompleted: 1
+      isCompleted: 0
     - targetObjectType: 3
       interactionType: 4
-      isCompleted: 1
+      isCompleted: 0
     enforceOrder: 1
     isWaitingStep: 0
     waitStepData:
@@ -100,8 +100,8 @@ MonoBehaviour:
       stateChangesOnComplete: []
       waitingMessage: 
       waitingSound: {fileID: 0}
-    isCompleted: 1
-    isHidden: 0
+    isCompleted: 0
+    isHidden: 1
   - instruction: Wait for ramen to finish cooking
     validInteractions:
     - targetObjectType: 4
@@ -119,6 +119,6 @@ MonoBehaviour:
         disableObject: 0
       waitingMessage: 
       waitingSound: {fileID: 0}
-    isCompleted: 1
-    isHidden: 0
-  completionEventID: Ramen
+    isCompleted: 0
+    isHidden: 1
+  completionEventID: KbbqScene

@@ -57,20 +57,22 @@ public class Container : MonoBehaviour
         {
             bool isFreePlace = interactionValidator.ValidateInteraction(
                 ingredient.gameObject, RecipeInteractionType.FreePlacement);
-
-                Debug.Log($"isFreePlace value = {isFreePlace}");
                 
             if (!isFreePlace)
             {
                 bool isValid = interactionValidator.ValidateInteraction(
                     ingredient.gameObject, RecipeInteractionType.PlaceInContainer);
-
-                Debug.Log($"Meat placed in container");
                     
                 if (!isValid)
                 {
                     return false;
                 }
+                
+                ingredient.EnableInteractions(false);
+            }
+            else
+            {
+                ingredient.EnableInteractions(true);
             }
         }
 
@@ -87,7 +89,7 @@ public class Container : MonoBehaviour
 
         ingredient.transform.position = worldPos;
         ingredient.SetContainer(this);
-        //ingredient.EnableInteractions(false);
+        
 
         Debug.Log($"Successfully added {ingredient.name} to container");
 
