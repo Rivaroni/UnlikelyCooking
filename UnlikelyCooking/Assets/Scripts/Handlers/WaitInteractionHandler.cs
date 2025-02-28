@@ -153,10 +153,12 @@ public class WaitInteractionHandler : MonoBehaviour
                     if (change.enableObject)
                     {
                         targetObj.SetActive(true);
+                        
                         Ingredient ingredient = targetObj.GetComponent<Ingredient>();
                         if (ingredient != null)
                         {
                             ingredient.EnableInteractions(true);
+                            ingredient.spriteRenderer.enabled = true;
                         }
                     }
                     

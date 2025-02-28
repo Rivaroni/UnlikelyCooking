@@ -1731,6 +1731,7 @@ MonoBehaviour:
     usingToolSprite: {fileID: 0}
     isContainer: 0
     stages: []
+  spriteRenderer: {fileID: 0}
 --- !u!212 &345458132
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -2040,12 +2041,12 @@ GameObject:
   - component: {fileID: 495849865}
   - component: {fileID: 495849864}
   m_Layer: 6
-  m_Name: GarlicContainer
+  m_Name: ChickenBrothContainer
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!212 &495849864
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -2107,7 +2108,7 @@ Transform:
   m_GameObject: {fileID: 495849863}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -6.9, y: -3.44, z: 0}
+  m_LocalPosition: {x: -3.38, y: -2.71, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -2427,6 +2428,7 @@ MonoBehaviour:
     usingToolSprite: {fileID: 0}
     isContainer: 0
     stages: []
+  spriteRenderer: {fileID: 0}
 --- !u!212 &595771352
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -2855,8 +2857,8 @@ MonoBehaviour:
     gameObject: {fileID: 982491444}
   - objectType: 5
     gameObject: {fileID: 1642083317}
-  - objectType: 7
-    gameObject: {fileID: 1451588598}
+  - objectType: 17
+    gameObject: {fileID: 674373595}
   - objectType: 8
     gameObject: {fileID: 1775456578}
 --- !u!4 &732303878
@@ -2991,6 +2993,7 @@ MonoBehaviour:
     usingToolSprite: {fileID: 0}
     isContainer: 0
     stages: []
+  spriteRenderer: {fileID: 0}
   butterData: {fileID: 11400000, guid: ffc2c384cf0c805438d152e2ed7c69fa, type: 2}
   garlicData: {fileID: 11400000, guid: eb5af93897f79b24d99e4ce3d85b9592, type: 2}
   cookingContainer: {fileID: 0}
@@ -8899,53 +8902,14 @@ GameObject:
   - component: {fileID: 1451588602}
   - component: {fileID: 1451588601}
   - component: {fileID: 1451588600}
-  - component: {fileID: 1451588599}
+  - component: {fileID: 1451588603}
   m_Layer: 6
-  m_Name: Butter (1)
+  m_Name: MasaFlour
   m_TagString: Ingredient
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1451588599
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1451588598}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 21bfe7a95b2b9dc4ca178003e7ed1ac5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  sprites:
-    interactableType: 4
-    defaultSprite: {fileID: -251328947, guid: 5ff651dccda6d4d7b809fdf0d5f6e56d, type: 3}
-    defaultSpriteOutline: {fileID: -1811931415, guid: acb369d3572e348e7967312d8b6e6836, type: 3}
-    canCook: 0
-    cookedSprite: {fileID: 0}
-    cookedSpriteOutline: {fileID: 0}
-    burnedSprite: {fileID: 0}
-    burnedSpriteOutline: {fileID: 0}
-    canFlip: 0
-    flippedRawSprite: {fileID: 0}
-    flippedRawSpriteOutline: {fileID: 0}
-    flippedCookedSprite: {fileID: 0}
-    flippedCookedSpriteOutline: {fileID: 0}
-    flippedBurnedSprite: {fileID: 0}
-    flippedBurnedSpriteOutline: {fileID: 0}
-    canOpen: 0
-    cutSprite: {fileID: 0}
-    cutSpriteOutline: {fileID: 0}
-    emptySprite: {fileID: 0}
-    isTool: 0
-    usingToolSprite: {fileID: -2053055042, guid: f07f732576110463f875dceff02e3894, type: 3}
-    isContainer: 0
-    stages: []
-  toolMotion: {fileID: 11400000, guid: f27b05aaafeeba94198b06b01cfe0d34, type: 2}
-  toolType: 4
-  heldSprite: {fileID: -2053055042, guid: f07f732576110463f875dceff02e3894, type: 3}
 --- !u!58 &1451588600
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -9048,6 +9012,44 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1749591561}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1451588603
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1451588598}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c99ffd1f59df482ca78fe9510c98e14, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  data: {fileID: 0}
+  spriteData:
+    interactableType: 0
+    defaultSprite: {fileID: 0}
+    defaultSpriteOutline: {fileID: 0}
+    canCook: 0
+    cookedSprite: {fileID: 0}
+    cookedSpriteOutline: {fileID: 0}
+    burnedSprite: {fileID: 0}
+    burnedSpriteOutline: {fileID: 0}
+    canFlip: 0
+    flippedRawSprite: {fileID: 0}
+    flippedRawSpriteOutline: {fileID: 0}
+    flippedCookedSprite: {fileID: 0}
+    flippedCookedSpriteOutline: {fileID: 0}
+    flippedBurnedSprite: {fileID: 0}
+    flippedBurnedSpriteOutline: {fileID: 0}
+    canOpen: 0
+    cutSprite: {fileID: 0}
+    cutSpriteOutline: {fileID: 0}
+    emptySprite: {fileID: 0}
+    isTool: 0
+    usingToolSprite: {fileID: 0}
+    isContainer: 0
+    stages: []
+  spriteRenderer: {fileID: 0}
 --- !u!1001 &1507629241
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9623,6 +9625,7 @@ MonoBehaviour:
     usingToolSprite: {fileID: 0}
     isContainer: 0
     stages: []
+  spriteRenderer: {fileID: 0}
 --- !u!114 &1736497142
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9697,12 +9700,12 @@ GameObject:
   - component: {fileID: 1749591561}
   - component: {fileID: 1749591560}
   m_Layer: 6
-  m_Name: ButterContainer
+  m_Name: MasaFlourContainer
   m_TagString: Ingredient
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!212 &1749591560
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -9764,7 +9767,7 @@ Transform:
   m_GameObject: {fileID: 1749591559}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.88, y: -2.85, z: 0}
+  m_LocalPosition: {x: 0.64, y: -2.12, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -9784,7 +9787,7 @@ GameObject:
   - component: {fileID: 1775456580}
   - component: {fileID: 1775456579}
   m_Layer: 6
-  m_Name: Garlic (1)
+  m_Name: ChickenBroth
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -10262,6 +10265,7 @@ MonoBehaviour:
     usingToolSprite: {fileID: 0}
     isContainer: 0
     stages: []
+  spriteRenderer: {fileID: 0}
 --- !u!212 &1936738832
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -10895,6 +10899,7 @@ MonoBehaviour:
     usingToolSprite: {fileID: 0}
     isContainer: 0
     stages: []
+  spriteRenderer: {fileID: 0}
 --- !u!114 &2144809356
 MonoBehaviour:
   m_ObjectHideFlags: 0

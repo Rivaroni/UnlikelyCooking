@@ -8,6 +8,7 @@ public class Ingredient : InteractableHandler
     [SerializeField] protected IngredientData data;
     public SpriteData spriteData;
     protected Container currentContainer;
+    public SpriteRenderer spriteRenderer;
 
     protected CookingHandler cookingHandler;
 
@@ -25,6 +26,7 @@ public class Ingredient : InteractableHandler
     {
         base.Awake();
         cookingHandler = GetComponent<CookingHandler>();
+        spriteRenderer = GetComponent<SpriteRenderer>();
         if (cookingHandler == null)
         {
         }

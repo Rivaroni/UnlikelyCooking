@@ -62,7 +62,7 @@ MonoBehaviour:
       waitTime: 5
       stateChangesOnComplete:
       - targetType: 5
-        spriteToChangeTo: {fileID: 1135778188, guid: a1f6c54454ad08d478d21316a6d514a7, type: 3}
+        spriteToChangeTo: {fileID: 1320942209, guid: 855445c7c1d3d7a41945b6133db41b65, type: 3}
         soundEffect: {fileID: 0}
         enableObject: 0
         disableObject: 0
@@ -79,7 +79,7 @@ MonoBehaviour:
     validInteractions:
     - targetObjectType: 11
       interactionType: 5
-      isCompleted: 0
+      isCompleted: 1
     enforceOrder: 0
     isWaitingStep: 0
     waitStepData:

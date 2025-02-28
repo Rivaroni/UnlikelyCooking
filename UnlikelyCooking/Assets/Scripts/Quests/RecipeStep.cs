@@ -52,6 +52,7 @@ public enum InteractiveObjectType
     MasaDough,
     Chicken,
     Tamale,
+    MixingBowl,
     // Add all potential objects here
 }
 
@@ -62,7 +63,9 @@ public enum RecipeInteractionType
     Knife,
     Tongs,
     PlaceInContainer,
+    PlaceInBowl,
     RemoveFromContainer,
+    RemoveFromBowl,
     SetTemperature,
     Wait,
     Stir,
