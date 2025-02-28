@@ -16,24 +16,7 @@ tags:
 <<endif>>
 ===
 
-title: Memory1
-tags:
----
-Mom: You can't just expect me to do everything for you.
--> I know, I'm sorry.
-    <<set $made_correct_choice to true>>
-    <<jump ChangeToRamenScene>>
--> *Ignore it, I don't care.*
-    <<set $made_correct_choice to false>>
-    <<jump ChangeToRamenScene>>
-===
 
-title: ChangeToRamenScene
-tags:
----
-<<set $memory1_played to true>>
-<<changeScene RamenQuestScene>>
-===
 
 title: Lvl1PlayerAfter
 tags:
@@ -45,4 +28,12 @@ title: Lvl1PlayerAfterCorrect
 tags:
 ---
 Player:Damn I really should have taken out the trash.
+===
+
+title: Lvl1Mom
+tags:
+---
+<<wait  6>>
+Mom: You can't just expect me to do everything for you.
+Mom: Dumbass
 ===
