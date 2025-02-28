@@ -19,7 +19,9 @@ public enum ToolType
     Hand,
     Knife,
     Scissors,
-    Tongs
+    Tongs,
+    Butter,
+    Garlic,
 }
 
 public class Tool : InteractableHandler
@@ -27,9 +29,11 @@ public class Tool : InteractableHandler
     //[SerializeField] private ToolData data;
 
     //Should replace some of this stuff with a general scriptable object for sprites
-    [SerializeField] private SpriteData sprites;
+    [SerializeField] protected SpriteData sprites;
     [SerializeField] private MotionShape toolMotion;
     [SerializeField] private ToolType toolType;
+    protected bool isReturning;
+    protected bool isHeld;
     //Don't think we need this since we can just use the tooltype in the interact of the food
     //[SerializeField] private bool canFlip;
     //[SerializeField] private bool canCut;
@@ -40,12 +44,12 @@ public class Tool : InteractableHandler
         spriteRenderer = GetComponent<SpriteRenderer>();
     }
 
-    public void OnUseStart()
+    public virtual void OnUseStart()
     {
         spriteRenderer.sprite = sprites.usingToolSprite;
     }
 
-    public void OnUseEnd()
+    public virtual void OnUseEnd()
     {
         spriteRenderer.sprite = sprites.defaultSprite;
     }
@@ -87,6 +91,7 @@ public class Tool : InteractableHandler
         col.enabled = false;
         spriteRenderer.sortingOrder += 10;
         PlayPickupAnimation();
+        isHeld = true;
     }
 
     public override void OnInteractionEnd(ToolType heldTool)
@@ -96,11 +101,18 @@ public class Tool : InteractableHandler
         spriteRenderer.sortingOrder -= 10;
         spriteRenderer.sprite = sprites.defaultSpriteOutline;
         PlayDropAnimation();
+        isHeld = false;
     }
 
     protected override void OnDropAnimationComplete()
     {
         PlayReturnAnimation();
+        isReturning = true;
     }
 
+    protected override void OnReturnAnimationComplete()
+    {
+        base.OnReturnAnimationComplete();
+        isReturning = false;
+    }
 }
