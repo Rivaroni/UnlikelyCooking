@@ -65,6 +65,7 @@ public class InteractionValidator : MonoBehaviour
             }
         }
         
+
         if (interactionType == RecipeInteractionType.PlaceInBowl)
         {
             InteractiveObjectType targetType = InteractiveObjectHandler.Instance?.GetObjectType(targetObject) ?? InteractiveObjectType.None;

@@ -24,7 +24,7 @@ MonoBehaviour:
     validInteractions:
     - targetObjectType: 7
       interactionType: 17
-      isCompleted: 0
+      isCompleted: 1
     enforceOrder: 0
     isWaitingStep: 0
     waitStepData:
@@ -37,7 +37,7 @@ MonoBehaviour:
         disableObject: 0
       waitingMessage: 
       waitingSound: {fileID: 0}
-    isCompleted: 0
+    isCompleted: 1
     isHidden: 0
   - instruction: 'Wait
 
@@ -49,7 +49,7 @@ MonoBehaviour:
     enforceOrder: 0
     isWaitingStep: 1
     waitStepData:
-      waitTime: 0.5
+      waitTime: 0.1
       stateChangesOnComplete:
       - targetType: 5
         spriteToChangeTo: {fileID: 353333913, guid: e49affe50f0224945a8b92d55377d99c, type: 3}
@@ -58,15 +58,15 @@ MonoBehaviour:
         disableObject: 0
       waitingMessage: 
       waitingSound: {fileID: 0}
-    isCompleted: 0
-    isHidden: 1
+    isCompleted: 1
+    isHidden: 0
   - instruction: 'Spread Garlic
 
 '
     validInteractions:
     - targetObjectType: 8
       interactionType: 17
-      isCompleted: 0
+      isCompleted: 1
     enforceOrder: 0
     isWaitingStep: 0
     waitStepData:
@@ -74,8 +74,8 @@ MonoBehaviour:
       stateChangesOnComplete: []
       waitingMessage: 
       waitingSound: {fileID: 0}
-    isCompleted: 0
-    isHidden: 1
+    isCompleted: 1
+    isHidden: 0
   - instruction: 'Wait
 
 '
@@ -86,7 +86,7 @@ MonoBehaviour:
     enforceOrder: 0
     isWaitingStep: 1
     waitStepData:
-      waitTime: 0.5
+      waitTime: 0.1
       stateChangesOnComplete:
       - targetType: 5
         spriteToChangeTo: {fileID: -1079766130, guid: 5ff651dccda6d4d7b809fdf0d5f6e56d, type: 3}
@@ -95,8 +95,8 @@ MonoBehaviour:
         disableObject: 0
       waitingMessage: 
       waitingSound: {fileID: 0}
-    isCompleted: 0
-    isHidden: 1
+    isCompleted: 1
+    isHidden: 0
   - instruction: 'Toss meat on grill
 
 '
@@ -112,7 +112,7 @@ MonoBehaviour:
       waitingMessage: 
       waitingSound: {fileID: 0}
     isCompleted: 0
-    isHidden: 1
+    isHidden: 0
   - instruction: Cook both sides of meat
     validInteractions:
     - targetObjectType: 9

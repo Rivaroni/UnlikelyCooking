@@ -231,6 +231,16 @@ private IEnumerator FadeAndChangeScene(string scene)
 
     public void RestartCurrentLevel()
     {
+        string currentSceneName = "";
+        if (sceneNames.TryGetValue(CurrentScene, out currentSceneName))
+        {
+            if (recipeHandler != null)
+            {
+                Debug.Log($"[GameHandler] Resetting recipe for scene: {currentSceneName}");
+                recipeHandler.StartRecipe(currentSceneName);
+            }
+        }
+
         ChangeScene(CurrentScene);
     }
     

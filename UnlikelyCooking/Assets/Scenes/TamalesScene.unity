@@ -3769,7 +3769,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &1272002955
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4086,6 +4086,10 @@ PrefabInstance:
     - target: {fileID: 2156942812097086369, guid: 4cf03d55ccbfc471fa2af7df31d4417d, type: 3}
       propertyPath: startPos.y
       value: 8.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 8948962944733105542, guid: 4cf03d55ccbfc471fa2af7df31d4417d, type: 3}
+      propertyPath: m_RaycastTarget
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
