@@ -77,7 +77,7 @@ public class Container : MonoBehaviour
 
         ingredient.transform.position = worldPos;
         ingredient.SetContainer(this);
-        ingredient.EnableInteractions(false);
+        //ingredient.EnableInteractions(false);
 
         Debug.Log($"Successfully added {ingredient.name} to container");
 
@@ -98,6 +98,11 @@ public class Container : MonoBehaviour
         if (containedIngredients.Count == 0 && spriteRenderer != null && sprites != null)
         {
             spriteRenderer.sprite = sprites.defaultSprite;
+        }
+
+        if (interactionValidator != null)
+        {
+            interactionValidator.ValidateInteraction(gameObject, RecipeInteractionType.RemoveFromContainer);
         }
     }
 

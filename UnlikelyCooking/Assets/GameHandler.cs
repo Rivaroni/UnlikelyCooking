@@ -52,7 +52,7 @@ public class GameHandler : MonoBehaviour
             CurrentScene = GetCurrentSceneAsEnum();
 
             dialogueRunner.AddCommandHandler<string>("change_scene", ChangeSceneFromString);
-
+  
             SceneManager.activeSceneChanged += ChangedActiveScene;
         }
         else
@@ -64,7 +64,7 @@ public class GameHandler : MonoBehaviour
     private void ChangedActiveScene(Scene current, Scene next)
     {
         dialogueRunner = FindObjectOfType<DialogueRunner>();
-        dialogueRunner.AddCommandHandler<string>("change_scene", ChangeSceneFromString);
+        dialogueRunner.AddCommandHandler<string>("changeScene", ChangeSceneFromString);
     }
 
     public void StartNewGame()

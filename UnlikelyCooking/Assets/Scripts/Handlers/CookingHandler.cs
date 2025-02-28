@@ -17,10 +17,13 @@ public class CookingHandler : MonoBehaviour
     private float currentCookTime;
     private float burnTimer;
 
+    private InteractionValidator interactionValidator;
+
     private void Awake()
     {
         ingredient = GetComponent<Ingredient>();
         spriteRenderer = GetComponent<SpriteRenderer>();
+        interactionValidator = FindObjectOfType<InteractionValidator>();
 
         if(ingredient != null)
         {
@@ -107,6 +110,11 @@ public class CookingHandler : MonoBehaviour
         isCooked = true;
         Debug.Log($"{data.ingredientName} is fully cooked!");
         ingredient.UpdateSprite();
+
+        if (interactionValidator != null)
+        {
+            interactionValidator.ValidateInteraction(gameObject, RecipeInteractionType.Cooked);
+        }
     }
 
     private void OnBurned()
@@ -114,6 +122,11 @@ public class CookingHandler : MonoBehaviour
         isBurned = true;
         Debug.Log($"{data.ingredientName} is burned!");
         ingredient.UpdateSprite();
+
+        if (interactionValidator != null)
+        {
+            interactionValidator.ValidateInteraction(gameObject, RecipeInteractionType.Burned);
+        }
     }
 
     public void HandleFlip()
@@ -127,7 +140,7 @@ public class CookingHandler : MonoBehaviour
             burnTimer = 0f;
         }
 
-        //UpdateSprite();
+        //ingredient.UpdateSprite();
     }
 
     public void ResetCooking()

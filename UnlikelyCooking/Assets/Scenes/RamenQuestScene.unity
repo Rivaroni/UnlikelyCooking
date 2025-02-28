@@ -2236,6 +2236,17 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &847162499 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3577829173346369070, guid: a1808a97a2cb149ed9ea43083691c048, type: 3}
+  m_PrefabInstance: {fileID: 1560418737944782562}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bec29c0a230741bdac901dba8da47ee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &906513464
 GameObject:
   m_ObjectHideFlags: 0
@@ -8058,6 +8069,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7b863a03e9774184bb2046b27f1820a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  dialogueRunner: {fileID: 847162499}
 --- !u!1 &1736497136
 GameObject:
   m_ObjectHideFlags: 0

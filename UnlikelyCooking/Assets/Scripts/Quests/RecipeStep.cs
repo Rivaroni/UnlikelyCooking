@@ -42,6 +42,9 @@ public enum InteractiveObjectType
     Noodles,
     Pot,
     StoveKnob,
+    Butter,
+    Garlic,
+    Meat,
     // Add all potential objects here
 }
 
@@ -57,5 +60,8 @@ public enum RecipeInteractionType
     Wait,
     Stir,
     Season,
-    Serve
+    Serve,
+    Cooked,
+    Burned,
+    Flipped,
 }
