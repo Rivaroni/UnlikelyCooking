@@ -115,6 +115,8 @@ public class CookingHandler : MonoBehaviour
         {
             interactionValidator.ValidateInteraction(gameObject, RecipeInteractionType.Cooked);
         }
+
+        ingredient.EnableInteractions(true);
     }
 
     private void OnBurned()

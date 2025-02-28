@@ -5,9 +5,20 @@ public class SpreadedIngredient : Tool
     public Sprite heldSprite;
     private bool isHeld = false;
     private bool isReturning = false;
+    private bool canInteract = true;
+    private bool hasBeenUsed = false;
+
+    public override bool CanInteract(ToolType currentTool)
+    {
+        if (hasBeenUsed)
+            return false;
+            
+        return base.CanInteract(currentTool);
+    }
 
     public override void OnInteract(ToolType heldTool)
     {
+        if(!canInteract) return;
         base.OnInteract(heldTool);
         spriteRenderer.sprite = heldSprite;
         isHeld = true;
@@ -28,7 +39,12 @@ public class SpreadedIngredient : Tool
         InteractionValidator validator = FindObjectOfType<InteractionValidator>();
         if (validator != null)
         {
-            validator.ValidateInteraction(gameObject, RecipeInteractionType.Spread);
+            bool isValid = validator.ValidateInteraction(gameObject, RecipeInteractionType.Spread);
+            if (isValid)
+            {
+                hasBeenUsed = true;
+                canInteract = false;
+            }
         }
     }
 
@@ -45,17 +61,22 @@ public class SpreadedIngredient : Tool
         base.OnReturnAnimationComplete();
         spriteRenderer.sprite = sprites.defaultSprite;
         isReturning = false;
+        
+        if (hasBeenUsed)
+        {
+            col.enabled = false;
+        }
     }
 
     public override void OnHoverEnter()
     {
-        if(!isReturning && !isHeld)
+        if(!isReturning && !isHeld && !hasBeenUsed)
             spriteRenderer.sprite = sprites.defaultSpriteOutline;
     }
 
     public override void OnHoverExit()
     {
-        if(!isReturning && !isHeld)
+        if(!isReturning && !isHeld && !hasBeenUsed)
             spriteRenderer.sprite = sprites.defaultSprite;
     }
 }
