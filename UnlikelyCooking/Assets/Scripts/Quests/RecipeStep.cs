@@ -67,4 +67,5 @@ public enum RecipeInteractionType
     Flipped,
     FreePlacement,
     Spread,
+    MustOpen,
 }

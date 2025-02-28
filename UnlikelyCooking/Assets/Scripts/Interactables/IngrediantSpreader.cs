@@ -8,8 +8,8 @@ public class IngrediantSpreader : Ingredient
     public IngredientData garlicData;
     public Container cookingContainer;
 
-    private bool buttered;
-    private bool garliced;
+    public bool buttered;
+    public bool garliced;
 
     private float butterTimer = 3;
     private float garlicTimer = 3;
@@ -59,7 +59,6 @@ public class IngrediantSpreader : Ingredient
         garlicTimer -= Time.deltaTime;
         if(garlicTimer < 0)
         {
-            // send info to container here
             garliced = true;
         }
     }
@@ -69,7 +68,6 @@ public class IngrediantSpreader : Ingredient
         butterTimer -= Time.deltaTime;
         if (butterTimer < 0)
         {
-            // Send info to container here
             buttered = true;
         }
     }

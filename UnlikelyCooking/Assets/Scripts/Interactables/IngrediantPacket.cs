@@ -42,6 +42,8 @@ public class IngrediantPacket : Ingredient
 
     public override bool CanSetContainer()
     {
+        if(!isOpen)
+            DialogueManager.Instance?.PlayErrorDialogue(RecipeInteractionType.MustOpen, InteractiveObjectType.VeggiePacket);
         return isOpen;
     }
 

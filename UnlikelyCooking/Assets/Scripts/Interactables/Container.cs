@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public enum CookingState
@@ -128,6 +129,19 @@ public class Container : MonoBehaviour
 
             interactionValidator.ValidateInteraction(ingredient.gameObject, RecipeInteractionType.RemoveFromContainer);
         }
+    }
+
+    public bool AddSpread(GameObject target)
+    {
+        bool isValid = false;
+        
+        if (interactionValidator != null)
+        {
+           isValid = interactionValidator.ValidateInteraction(target, RecipeInteractionType.Spread);
+            
+        }
+
+        return isValid;
     }
 
     public void SetDefaultSprite()

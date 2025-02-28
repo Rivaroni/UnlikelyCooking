@@ -2788,6 +2788,8 @@ MonoBehaviour:
   butterData: {fileID: 11400000, guid: ffc2c384cf0c805438d152e2ed7c69fa, type: 2}
   garlicData: {fileID: 11400000, guid: eb5af93897f79b24d99e4ce3d85b9592, type: 2}
   cookingContainer: {fileID: 0}
+  buttered: 0
+  garliced: 0
 --- !u!212 &913858482
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -3147,7 +3149,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1272002955
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8753,6 +8755,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player Dialogue System Variant
       objectReference: {fileID: 0}
+    - target: {fileID: 3696944196433139457, guid: d719c193656f14f98afb92db7bfcfe8d, type: 3}
+      propertyPath: m_TagString
+      value: PDialogue
+      objectReference: {fileID: 0}
     - target: {fileID: 4130989118445577599, guid: d719c193656f14f98afb92db7bfcfe8d, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -8816,6 +8822,14 @@ PrefabInstance:
     - target: {fileID: 9118656151778607257, guid: d719c193656f14f98afb92db7bfcfe8d, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9118656152190266154, guid: d719c193656f14f98afb92db7bfcfe8d, type: 3}
+      propertyPath: m_ChildControlWidth
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9118656152190266154, guid: d719c193656f14f98afb92db7bfcfe8d, type: 3}
+      propertyPath: m_ChildControlHeight
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 9118656152190266157, guid: d719c193656f14f98afb92db7bfcfe8d, type: 3}
       propertyPath: m_SizeDelta.y

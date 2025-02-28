@@ -3,31 +3,9 @@ tags:
 ---
 <<fadeOut>>
 <<wait 1>>
-<<if not $memory1_played>>
     Player:It's been a long day, I should eat dinner and go to bed.
     Player:I'm so sick of eating the same thing every day.
     Player:Maybe I should try something new one of these days.
-<<else>>
-    <<if $made_correct_choice>>
-        <<jump Level1PlayerAfterCorrect>>
-    <<else>>
-        <<jump Level1PlayerAfter>>
-    <<endif>>
-<<endif>>
-===
-
-
-
-title: Lvl1PlayerAfter
-tags:
----
-Player:Man my mom is so annoying.
-===
-
-title: Lvl1PlayerAfterCorrect
-tags:
----
-Player:Damn I really should have taken out the trash.
 ===
 
 title: Lvl1Mom
@@ -36,4 +14,34 @@ tags:
 <<wait  6>>
 Mom: You can't just expect me to do everything for you.
 Mom: Dumbass
+===
+
+title: ErrorContainerPlacement
+tags:
+---
+Player: I don't think I should put that there yet.
+===
+
+title: ErrorRamenPlacement
+tags:
+---
+Player: Maybe I should turn on the heat first.
+===
+
+title: ErrorGeneric
+tags:
+---
+Player: Hmm, that doesn't seem right.
+===
+
+title: ErrorCut
+tags:
+---
+Player: Hmm, I should probably cut this open first.
+===
+
+title: ErrorSpread
+tags:
+---
+Player: I dont think I spread this on yet.
 ===

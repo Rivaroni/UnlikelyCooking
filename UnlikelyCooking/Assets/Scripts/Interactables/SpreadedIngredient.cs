@@ -36,10 +36,10 @@ public class SpreadedIngredient : Tool
 
     public void OnSpread(GameObject target)
     {
-        InteractionValidator validator = FindObjectOfType<InteractionValidator>();
-        if (validator != null)
+        Container container = target.GetComponent<Container>();
+        if(container != null)
         {
-            bool isValid = validator.ValidateInteraction(gameObject, RecipeInteractionType.Spread);
+            bool isValid = container.AddSpread(gameObject);
             if (isValid)
             {
                 hasBeenUsed = true;

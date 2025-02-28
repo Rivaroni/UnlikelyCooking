@@ -34,6 +34,11 @@ public class InteractionValidator : MonoBehaviour
 
         if (!isValid)
         {
+
+            InteractiveObjectType target = InteractiveObjectHandler.Instance?.GetObjectType(targetObject) ?? InteractiveObjectType.None;
+        
+             DialogueManager.Instance?.PlayErrorDialogue(interactionType, target);
+
             RecipeStep currentStep = recipeHandler.GetCurrentStep();
             if (currentStep != null && currentStep.enforceOrder)
             {
@@ -93,14 +98,12 @@ public class InteractionValidator : MonoBehaviour
     {
         if (recipeHandler == null) return false;
         
-        // Only check the current active step
         RecipeStep currentStep = recipeHandler.GetCurrentStep();
         if (currentStep == null || currentStep.isCompleted) return false;
         
         InteractiveObjectType targetType = (InteractiveObjectType)(InteractiveObjectHandler.Instance?.GetObjectType(targetObject));
         if (targetType == InteractiveObjectType.None) return false;
         
-        // Check only the current step for a FreePlacement interaction with this object
         foreach (var interaction in currentStep.validInteractions)
         {
             if (interaction.TargetObjectType == targetType && 
