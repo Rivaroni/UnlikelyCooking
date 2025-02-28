@@ -66,4 +66,5 @@ public enum RecipeInteractionType
     Burned,
     Flipped,
     FreePlacement,
+    Spread,
 }

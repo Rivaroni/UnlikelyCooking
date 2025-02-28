@@ -27,7 +27,6 @@ public class Ingredient : InteractableHandler
         cookingHandler = GetComponent<CookingHandler>();
         if (cookingHandler == null)
         {
-            Debug.LogError("CookingHandler component not found on the object: " + gameObject.name);
         }
         canInteract = true;
     }

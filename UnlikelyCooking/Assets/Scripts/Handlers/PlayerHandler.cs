@@ -92,6 +92,19 @@ public class PlayerHandler : MonoBehaviour
 
     private void HandleToolMotionInteraction(Vector3 position)
     {
+
+         RaycastHit2D hit = Physics2D.Raycast(position, Vector2.zero, 0.1f, containerLayer);
+    
+        if (hit.collider != null)
+        {
+            Container container = hit.collider.GetComponent<Container>();
+            
+            if (container != null && heldTool != null && heldTool is SpreadedIngredient spreadTool && motionDetector.IsMotionDetected())
+            {
+                spreadTool.OnSpread(container.gameObject);
+            }
+        }
+
         IInteractable interactable = DetectInteractable(position);
         if (interactable != null)
         {
