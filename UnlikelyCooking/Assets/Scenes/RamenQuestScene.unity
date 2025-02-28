@@ -10209,7 +10209,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7780083013975515588, guid: a1808a97a2cb149ed9ea43083691c048, type: 3}
       propertyPath: m_margin.x
-      value: 426.1734
+      value: 504.6156
       objectReference: {fileID: 0}
     - target: {fileID: 7780083013975515588, guid: a1808a97a2cb149ed9ea43083691c048, type: 3}
       propertyPath: m_margin.y
@@ -10217,7 +10217,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7780083013975515588, guid: a1808a97a2cb149ed9ea43083691c048, type: 3}
       propertyPath: m_margin.z
-      value: 432.5931
+      value: 490.4875
       objectReference: {fileID: 0}
     - target: {fileID: 7780083013975515588, guid: a1808a97a2cb149ed9ea43083691c048, type: 3}
       propertyPath: m_fontAsset
