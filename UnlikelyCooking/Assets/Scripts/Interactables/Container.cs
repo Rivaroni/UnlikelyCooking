@@ -75,7 +75,7 @@ public class Container : MonoBehaviour
                     if (ingredientType != InteractiveObjectType.Meat)
                     {
                         // Not meat, so disable interactions
-                        //ingredient.EnableInteractions(false);
+                        ingredient.EnableInteractions(false);
                     }
                     // If it is meat, leave interactions enabled
             }

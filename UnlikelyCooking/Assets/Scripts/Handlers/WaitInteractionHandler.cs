@@ -1,6 +1,8 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 [System.Serializable]
 public class WaitRecipeStep
@@ -30,15 +32,57 @@ public class WaitInteractionHandler : MonoBehaviour
     private InteractiveObjectHandler objectHandler;
     private Coroutine currentWaitCoroutine;
     
+    private GameObject waitTargetObject;
+    private float remainingWaitTime;
+    private WaitStateChange[] pendingStateChanges;
+    private bool isWaitingActive = false;
+    private float waitStartTime;
+    
     private void Awake()
     {
         if (Instance == null)
         {
             Instance = this;
+            DontDestroyOnLoad(gameObject);
+            SceneManager.sceneLoaded += OnSceneLoaded;
         }
-        else
+        else if (Instance != this)
         {
             Destroy(gameObject);
+        }
+    }
+    
+    private void OnDestroy()
+    {
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+    }
+    
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        StartCoroutine(InitializeAfterSceneLoad());
+    }
+    
+    private IEnumerator InitializeAfterSceneLoad()
+    {
+        yield return null;
+
+        recipeHandler = RecipeHandler.Instance;
+        objectHandler = InteractiveObjectHandler.Instance;
+        
+        if (isWaitingActive && waitTargetObject != null)
+        {
+            float elapsedTime = Time.time - waitStartTime;
+            float adjustedWaitTime = remainingWaitTime - elapsedTime;
+            
+            if (adjustedWaitTime > 0)
+            {
+                StartCoroutine(WaitCoroutine(waitTargetObject, adjustedWaitTime, pendingStateChanges));
+            }
+            else
+            {
+                ApplyStateChanges(pendingStateChanges);
+                CompleteWait(waitTargetObject);
+            }
         }
     }
 
@@ -55,14 +99,26 @@ public class WaitInteractionHandler : MonoBehaviour
             StopCoroutine(currentWaitCoroutine);
         }
 
+        waitTargetObject = targetObject;
+        remainingWaitTime = waitTime;
+        pendingStateChanges = stateChanges;
+        isWaitingActive = true;
+        waitStartTime = Time.time;
+        
         currentWaitCoroutine = StartCoroutine(WaitCoroutine(targetObject, waitTime, stateChanges));
-        Debug.Log($"Started waiting for {waitTime} seconds on {targetObject.name}");
+        Debug.Log($"Started waiting for {waitTime} seconds on {targetObject?.name ?? "null"}");
     }
 
     private IEnumerator WaitCoroutine(GameObject targetObject, float waitTime, WaitStateChange[] stateChanges)
     {
         yield return new WaitForSeconds(waitTime);
         
+        ApplyStateChanges(stateChanges);
+        CompleteWait(targetObject);
+    }
+    
+    private void ApplyStateChanges(WaitStateChange[] stateChanges)
+    {
         if (stateChanges != null && objectHandler != null)
         {
             foreach (var change in stateChanges)
@@ -109,14 +165,67 @@ public class WaitInteractionHandler : MonoBehaviour
                         targetObj.SetActive(false);
                     }
                 }
+                else
+                {
+                    Debug.LogWarning($"[WaitInteractionHandler] Could not find object of type {change.targetType}");
+                }
             }
         }
-
-        if (recipeHandler != null)
+    }
+    
+    private void CompleteWait(GameObject targetObject)
+    {
+        if (recipeHandler != null && targetObject != null)
         {
             recipeHandler.TryCompleteInteraction(targetObject, RecipeInteractionType.Wait);
         }
         
+        ResetWaitState();
+    }
+    
+    private void ResetWaitState()
+    {
+        isWaitingActive = false;
         currentWaitCoroutine = null;
+        waitTargetObject = null;
+        pendingStateChanges = null;
+    }
+    
+    public void ForceCompleteWaiting()
+    {
+        if (isWaitingActive && waitTargetObject != null)
+        {
+            if (currentWaitCoroutine != null)
+            {
+                StopCoroutine(currentWaitCoroutine);
+            }
+            
+            ApplyStateChanges(pendingStateChanges);
+            CompleteWait(waitTargetObject);
+        }
+    }
+    
+    public void CancelWaiting()
+    {
+        if (currentWaitCoroutine != null)
+        {
+            StopCoroutine(currentWaitCoroutine);
+        }
+        
+        ResetWaitState();
+    }
+    
+    public float GetWaitProgress()
+    {
+        if (!isWaitingActive || remainingWaitTime <= 0)
+            return 1f;
+            
+        float elapsedTime = Time.time - waitStartTime;
+        return Mathf.Clamp01(elapsedTime / remainingWaitTime);
+    }
+    
+    public bool IsWaiting()
+    {
+        return isWaitingActive;
     }
 }
