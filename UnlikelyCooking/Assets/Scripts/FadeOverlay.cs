@@ -11,6 +11,8 @@ public class FadeOverlay : MonoBehaviour
     {
         canvasGroup = GetComponent<CanvasGroup>();
         canvasGroup.alpha = startFadeOut ? 1 : 0;
+        if(startFadeOut)
+            StartCoroutine(FadeOut(3));
     }
 
     public IEnumerator FadeIn(float time)

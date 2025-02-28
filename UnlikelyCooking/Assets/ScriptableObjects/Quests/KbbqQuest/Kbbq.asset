@@ -24,7 +24,7 @@ MonoBehaviour:
     validInteractions:
     - targetObjectType: 7
       interactionType: 15
-      isCompleted: 1
+      isCompleted: 0
     enforceOrder: 0
     isWaitingStep: 0
     waitStepData:
@@ -37,7 +37,7 @@ MonoBehaviour:
         disableObject: 0
       waitingMessage: 
       waitingSound: {fileID: 0}
-    isCompleted: 1
+    isCompleted: 0
     isHidden: 0
   - instruction: 'Wait
 
@@ -58,15 +58,15 @@ MonoBehaviour:
         disableObject: 0
       waitingMessage: 
       waitingSound: {fileID: 0}
-    isCompleted: 1
-    isHidden: 0
+    isCompleted: 0
+    isHidden: 1
   - instruction: 'Spread Garlic
 
 '
     validInteractions:
     - targetObjectType: 8
       interactionType: 15
-      isCompleted: 1
+      isCompleted: 0
     enforceOrder: 0
     isWaitingStep: 0
     waitStepData:
@@ -74,15 +74,15 @@ MonoBehaviour:
       stateChangesOnComplete: []
       waitingMessage: 
       waitingSound: {fileID: 0}
-    isCompleted: 1
-    isHidden: 0
+    isCompleted: 0
+    isHidden: 1
   - instruction: 'Wait
 
 '
     validInteractions:
     - targetObjectType: 8
       interactionType: 15
-      isCompleted: 1
+      isCompleted: 0
     enforceOrder: 0
     isWaitingStep: 1
     waitStepData:
@@ -95,15 +95,15 @@ MonoBehaviour:
         disableObject: 0
       waitingMessage: 
       waitingSound: {fileID: 0}
-    isCompleted: 1
-    isHidden: 0
+    isCompleted: 0
+    isHidden: 1
   - instruction: 'Toss meat on grill
 
 '
     validInteractions:
     - targetObjectType: 9
       interactionType: 4
-      isCompleted: 1
+      isCompleted: 0
     enforceOrder: 0
     isWaitingStep: 0
     waitStepData:
@@ -111,13 +111,13 @@ MonoBehaviour:
       stateChangesOnComplete: []
       waitingMessage: 
       waitingSound: {fileID: 0}
-    isCompleted: 1
-    isHidden: 0
+    isCompleted: 0
+    isHidden: 1
   - instruction: Cook both sides of meat
     validInteractions:
     - targetObjectType: 9
       interactionType: 11
-      isCompleted: 1
+      isCompleted: 0
     - targetObjectType: 9
       interactionType: 14
       isCompleted: 0
@@ -128,15 +128,15 @@ MonoBehaviour:
       stateChangesOnComplete: []
       waitingMessage: 
       waitingSound: {fileID: 0}
-    isCompleted: 1
-    isHidden: 0
+    isCompleted: 0
+    isHidden: 1
   - instruction: 'Remove meat before it burns
 
 '
     validInteractions:
     - targetObjectType: 9
       interactionType: 5
-      isCompleted: 1
+      isCompleted: 0
     - targetObjectType: 9
       interactionType: 14
       isCompleted: 0
@@ -147,15 +147,15 @@ MonoBehaviour:
       stateChangesOnComplete: []
       waitingMessage: 
       waitingSound: {fileID: 0}
-    isCompleted: 1
-    isHidden: 0
+    isCompleted: 0
+    isHidden: 1
   - instruction: 'Cut Meat
 
 '
     validInteractions:
     - targetObjectType: 9
       interactionType: 1
-      isCompleted: 1
+      isCompleted: 0
     enforceOrder: 0
     isWaitingStep: 0
     waitStepData:
@@ -163,6 +163,6 @@ MonoBehaviour:
       stateChangesOnComplete: []
       waitingMessage: 
       waitingSound: {fileID: 0}
-    isCompleted: 1
-    isHidden: 0
-  completionEventID: Kbbq
+    isCompleted: 0
+    isHidden: 1
+  completionEventID: TamalesScene

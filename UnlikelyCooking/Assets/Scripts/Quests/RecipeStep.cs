@@ -46,6 +46,12 @@ public enum InteractiveObjectType
     Garlic,
     Meat,
     CoolMeat,
+    CornHusk,
+    MasaFlour,
+    ChickenBroth,
+    MasaDough,
+    Chicken,
+    Tamale,
     // Add all potential objects here
 }
 
@@ -68,4 +74,5 @@ public enum RecipeInteractionType
     FreePlacement,
     Spread,
     MustOpen,
+    Fold,
 }

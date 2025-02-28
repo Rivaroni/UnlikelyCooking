@@ -1,0 +1,102 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d45225f6988e4129bc21209adc9b160, type: 3}
+  m_Name: Tamales
+  m_EditorClassIdentifier: 
+  recipeID: TamalesScene
+  recipeTitleText: Tamales Instructions
+  description: Level 3 player must make tamales
+  steps:
+  - instruction: 'Turn on heat
+
+'
+    validInteractions:
+    - targetObjectType: 6
+      interactionType: 0
+      isCompleted: 1
+    enforceOrder: 0
+    isWaitingStep: 0
+    waitStepData:
+      waitTime: 5
+      stateChangesOnComplete:
+      - targetType: 5
+        spriteToChangeTo: {fileID: 1135778188, guid: a1f6c54454ad08d478d21316a6d514a7, type: 3}
+        soundEffect: {fileID: 0}
+        enableObject: 1
+        disableObject: 0
+      waitingMessage: 
+      waitingSound: {fileID: 0}
+    isCompleted: 1
+    isHidden: 0
+  - instruction: Soak Corn Husk
+    validInteractions:
+    - targetObjectType: 11
+      interactionType: 4
+      isCompleted: 1
+    enforceOrder: 0
+    isWaitingStep: 0
+    waitStepData:
+      waitTime: 0
+      stateChangesOnComplete: []
+      waitingMessage: 
+      waitingSound: {fileID: 0}
+    isCompleted: 1
+    isHidden: 0
+  - instruction: Wait for corn husk to soak
+    validInteractions:
+    - targetObjectType: 11
+      interactionType: 7
+      isCompleted: 0
+    enforceOrder: 0
+    isWaitingStep: 1
+    waitStepData:
+      waitTime: 5
+      stateChangesOnComplete:
+      - targetType: 5
+        spriteToChangeTo: {fileID: 1135778188, guid: a1f6c54454ad08d478d21316a6d514a7, type: 3}
+        soundEffect: {fileID: 0}
+        enableObject: 0
+        disableObject: 0
+      - targetType: 11
+        spriteToChangeTo: {fileID: 0}
+        soundEffect: {fileID: 0}
+        enableObject: 1
+        disableObject: 0
+      waitingMessage: 
+      waitingSound: {fileID: 0}
+    isCompleted: 1
+    isHidden: 0
+  - instruction: Remove corn husk
+    validInteractions:
+    - targetObjectType: 11
+      interactionType: 5
+      isCompleted: 0
+    enforceOrder: 0
+    isWaitingStep: 0
+    waitStepData:
+      waitTime: 5
+      stateChangesOnComplete:
+      - targetType: 5
+        spriteToChangeTo: {fileID: 1135778188, guid: a1f6c54454ad08d478d21316a6d514a7, type: 3}
+        soundEffect: {fileID: 0}
+        enableObject: 0
+        disableObject: 0
+      - targetType: 11
+        spriteToChangeTo: {fileID: 0}
+        soundEffect: {fileID: 0}
+        enableObject: 1
+        disableObject: 0
+      waitingMessage: 
+      waitingSound: {fileID: 0}
+    isCompleted: 1
+    isHidden: 0
+  completionEventID: CocktailScene

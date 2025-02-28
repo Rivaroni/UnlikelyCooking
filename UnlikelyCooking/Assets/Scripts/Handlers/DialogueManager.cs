@@ -80,7 +80,7 @@ public class DialogueManager : MonoBehaviour
         switch (interactionType)
         {
             case RecipeInteractionType.PlaceInContainer:
-                if(objectType == InteractiveObjectType.Noodles)
+                if(objectType == InteractiveObjectType.Noodles || objectType == InteractiveObjectType.CornHusk)
                     return "ErrorRamenPlacement";
                 return "ErrorContainerPlacement";
             case RecipeInteractionType.Scissors:

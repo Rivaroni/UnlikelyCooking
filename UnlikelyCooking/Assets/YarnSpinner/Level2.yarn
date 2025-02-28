@@ -1,6 +1,13 @@
 ﻿title: Lvl2Player
 tags:
 ---
-<<wait  2>>
+<<wait  5>>
     Player:This looks about right
+===
+
+title: Lvl3Player
+tags:
+---
+<<wait  2>>
+    Player:Hmmm, how did grandma use to make these...
 ===
