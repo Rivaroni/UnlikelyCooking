@@ -2085,7 +2085,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: -1148066585, guid: 5ff651dccda6d4d7b809fdf0d5f6e56d, type: 3}
+  m_Sprite: {fileID: -1068415745, guid: 5ff651dccda6d4d7b809fdf0d5f6e56d, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -8832,12 +8832,12 @@ MonoBehaviour:
     cutSpriteOutline: {fileID: 0}
     emptySprite: {fileID: 0}
     isTool: 0
-    usingToolSprite: {fileID: 21300000, guid: 065a3566166c24b55af34a7e9c46cb4b, type: 3}
+    usingToolSprite: {fileID: -2053055042, guid: f07f732576110463f875dceff02e3894, type: 3}
     isContainer: 0
     stages: []
   toolMotion: {fileID: 11400000, guid: f27b05aaafeeba94198b06b01cfe0d34, type: 2}
   toolType: 4
-  heldSprite: {fileID: 21300000, guid: 065a3566166c24b55af34a7e9c46cb4b, type: 3}
+  heldSprite: {fileID: -2053055042, guid: f07f732576110463f875dceff02e3894, type: 3}
 --- !u!58 &1451588600
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -9427,7 +9427,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: -251328947, guid: 5ff651dccda6d4d7b809fdf0d5f6e56d, type: 3}
+  m_Sprite: {fileID: -1068415745, guid: 5ff651dccda6d4d7b809fdf0d5f6e56d, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -9505,12 +9505,12 @@ MonoBehaviour:
     cutSpriteOutline: {fileID: 0}
     emptySprite: {fileID: 0}
     isTool: 0
-    usingToolSprite: {fileID: 21300000, guid: 065a3566166c24b55af34a7e9c46cb4b, type: 3}
+    usingToolSprite: {fileID: 164767281, guid: f07f732576110463f875dceff02e3894, type: 3}
     isContainer: 0
     stages: []
   toolMotion: {fileID: 11400000, guid: f27b05aaafeeba94198b06b01cfe0d34, type: 2}
   toolType: 5
-  heldSprite: {fileID: 21300000, guid: 065a3566166c24b55af34a7e9c46cb4b, type: 3}
+  heldSprite: {fileID: 164767281, guid: f07f732576110463f875dceff02e3894, type: 3}
 --- !u!58 &1775456580
 CircleCollider2D:
   m_ObjectHideFlags: 0
