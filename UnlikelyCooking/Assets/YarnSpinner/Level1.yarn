@@ -1,17 +1,25 @@
-﻿title: Lvl1Player
+﻿title: Lvl1Start
 tags:
 ---
-<<fadeOut>>
-<<wait 1>>
-    Player:It's been a long day, I should eat dinner and go to bed.
-    Player:I'm so sick of eating the same thing every day.
+    It's been a long day...
+    I should eat dinner quickly
+<<wait 5>>
+===
+
+title: Lvl1Player
+tags:
+---
+<<wait 8>>
+<<fadeOut 3>>
+<<wait 2>>
     Player:Maybe I should try something new one of these days.
+<<jump Lvl1Mom>>
 ===
 
 title: Lvl1Mom
 tags:
 ---
-<<wait  6>>
+<<wait  20>>
 Mom: You can't just expect me to do everything for you.
 Mom: Dumbass
 ===

@@ -8,8 +8,8 @@ public class IngrediantSpreader : Ingredient
     public IngredientData garlicData;
     public Container cookingContainer;
 
-    public bool buttered;
-    public bool garliced;
+    private bool buttered;
+    private bool garliced;
 
     private float butterTimer = 3;
     private float garlicTimer = 3;
@@ -59,6 +59,11 @@ public class IngrediantSpreader : Ingredient
         garlicTimer -= Time.deltaTime;
         if(garlicTimer < 0)
         {
+            InteractionValidator validator = FindObjectOfType<InteractionValidator>();
+            if (validator != null)
+            {
+                validator.ValidateInteraction(gameObject, RecipeInteractionType.Spread);
+            }
             garliced = true;
         }
     }
@@ -68,6 +73,11 @@ public class IngrediantSpreader : Ingredient
         butterTimer -= Time.deltaTime;
         if (butterTimer < 0)
         {
+            InteractionValidator validator = FindObjectOfType<InteractionValidator>();
+            if (validator != null)
+            {
+                validator.ValidateInteraction(gameObject, RecipeInteractionType.Spread);
+            }
             buttered = true;
         }
     }
