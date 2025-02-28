@@ -19,6 +19,7 @@ public class Book : MonoBehaviour {
     public float fps;
     public Sprite background;
     public Sprite[] bookPages;
+    public GameObject[] bookPanels;
     public bool interactable=true;
     public bool enableShadowEffect=true;
     //represent the index of the sprite shown in the right page
@@ -95,7 +96,6 @@ public class Book : MonoBehaviour {
 
         ShadowLTR.rectTransform.sizeDelta = new Vector2(pageWidth, shadowPageHeight);
         ShadowLTR.rectTransform.pivot = new Vector2(0, (pageWidth / 2) / shadowPageHeight);
-
     }
 
     private void CalcCurlCriticalPoints()
@@ -310,7 +310,10 @@ public class Book : MonoBehaviour {
     public void OnMouseDragRightPage()
     {
         if (interactable)
-        DragRightPageToPoint(transformPoint(Input.mousePosition));
+        {
+            UpdatePanels(true);
+            DragRightPageToPoint(transformPoint(Input.mousePosition));
+        }
         
     }
     public void DragLeftPageToPoint(Vector3 point)
@@ -344,7 +347,10 @@ public class Book : MonoBehaviour {
     public void OnMouseDragLeftPage()
     {
         if (interactable)
-        DragLeftPageToPoint(transformPoint(Input.mousePosition));
+        {
+            UpdatePanels(true);
+            DragLeftPageToPoint(transformPoint(Input.mousePosition));
+        }
         
     }
     public void OnMouseRelease()
@@ -373,6 +379,28 @@ public class Book : MonoBehaviour {
         LeftNext.sprite= (currentPage > 0 && currentPage <= bookPages.Length) ? bookPages[currentPage-1] : background;
         RightNext.sprite=(currentPage>=0 &&currentPage<bookPages.Length) ? bookPages[currentPage] : background;
     }
+
+    void UpdatePanels(bool onlyDisable)
+    {
+        for (int i = 0; i < bookPanels.Length; i++)
+        {
+            bookPanels[i].SetActive(false);
+        }
+
+        if (onlyDisable)
+            return;
+
+        if (currentPage > 0 && currentPage <= bookPages.Length)
+        {
+            bookPanels[currentPage - 1].SetActive(true);
+        }
+
+        if (currentPage >= 0 && currentPage < bookPages.Length)
+        {
+            bookPanels[currentPage].SetActive(true);
+        }
+    }
+
     public void TweenForward()
     {
         if(mode== FlipMode.RightToLeft)
@@ -394,6 +422,8 @@ public class Book : MonoBehaviour {
         Right.transform.SetParent(BookPanel.transform, true);
         RightNext.transform.SetParent(BookPanel.transform, true);
         UpdateSprites();
+        UpdatePanels(false);
+
         Shadow.gameObject.SetActive(false);
         ShadowLTR.gameObject.SetActive(false);
         if (OnFlip != null)
@@ -435,7 +465,7 @@ public class Book : MonoBehaviour {
     }
     public IEnumerator TweenTo(Vector3 to, float duration, System.Action onFinish)
     {
-        duration *= 3;
+        duration *= 2;
         int steps = (int)(fps * duration);
         Vector3 displacement = (to - f) / steps;
         for (int i = 0; i < steps-1; i++)
