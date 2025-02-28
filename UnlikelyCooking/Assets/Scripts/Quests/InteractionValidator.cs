@@ -15,6 +15,11 @@ public class InteractionValidator : MonoBehaviour
     {
         if (recipeHandler == null) return true;
 
+        if (interactionType == RecipeInteractionType.FreePlacement)
+        {
+            return CheckIfFreelyPlaceable(targetObject);
+        }
+
         if (interactionType == RecipeInteractionType.Wait)
         {
             return recipeHandler.TryCompleteInteraction(targetObject, interactionType);
@@ -77,6 +82,30 @@ public class InteractionValidator : MonoBehaviour
         }
 
         return isValid;
+    }
+
+    private bool CheckIfFreelyPlaceable(GameObject targetObject)
+    {
+        if (recipeHandler == null) return false;
+        
+        // Only check the current active step
+        RecipeStep currentStep = recipeHandler.GetCurrentStep();
+        if (currentStep == null || currentStep.isCompleted) return false;
+        
+        InteractiveObjectType targetType = (InteractiveObjectType)(InteractiveObjectHandler.Instance?.GetObjectType(targetObject));
+        if (targetType == InteractiveObjectType.None) return false;
+        
+        // Check only the current step for a FreePlacement interaction with this object
+        foreach (var interaction in currentStep.validInteractions)
+        {
+            if (interaction.TargetObjectType == targetType && 
+                interaction.InteractionType == RecipeInteractionType.FreePlacement)
+            {
+                return true;
+            }
+        }
+        
+        return false;
     }
 
     private bool ShouldTriggerWaitStep(GameObject targetObject, RecipeInteractionType interactionType)

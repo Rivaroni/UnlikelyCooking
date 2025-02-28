@@ -6,11 +6,13 @@ using Unity.VisualScripting;
 public class Ingredient : InteractableHandler
 {
     [SerializeField] protected IngredientData data;
+    public SpriteData spriteData;
     protected Container currentContainer;
 
     protected CookingHandler cookingHandler;
 
     protected bool isBeingDropped = false;
+    private bool isCut = false;
     protected bool canInteract; // So you can't spam interact on a flipping object
     protected bool isReturning; // So you can't flip or interact with a moving object
 
@@ -32,12 +34,14 @@ public class Ingredient : InteractableHandler
 
     public override void OnHoverEnter()
     {
-        UpdateSprite(true);
+        if(!isCut)
+            UpdateSprite(true);
     }
 
     public override void OnHoverExit()
     {
-        UpdateSprite(false);
+        if(!isCut)
+            UpdateSprite(false);
     }
 
     public override bool CanInteract(ToolType currentTool)
@@ -108,7 +112,23 @@ public class Ingredient : InteractableHandler
 
     public virtual void OnScissorsInteraction()
     {
+        if (interactionValidator != null)
+        {
+            interactionValidator.ValidateInteraction(gameObject, RecipeInteractionType.Scissors);
+        }
 
+        if(cookingHandler.isCooked)
+        {
+            isCut = true;
+            spriteRenderer.sprite = spriteData.cutSprite;
+            EnableInteractions(false);
+        }
+        else
+        {
+            Debug.Log("Meat isnt cooked yet");
+        }
+
+ 
     }
 
     public virtual void OnTongsInteraction()

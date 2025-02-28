@@ -76,81 +76,96 @@ public class RecipeHandler : MonoBehaviour
         }
     }
 
-    public bool TryCompleteInteraction(GameObject targetObject, RecipeInteractionType interactionType)
+public bool TryCompleteInteraction(GameObject targetObject, RecipeInteractionType interactionType)
+{
+    if (activeRecipe == null || currentStepIndex >= activeRecipe.steps.Count)
     {
-        if (activeRecipe == null || currentStepIndex >= activeRecipe.steps.Count)
+        return false;
+    }
+
+    RecipeStep currentStep = activeRecipe.steps[currentStepIndex];
+    Debug.Log($"Current step: {currentStep.instruction}");
+    InteractiveObjectType targetType = GetObjectType(targetObject);
+
+    if (targetType == InteractiveObjectType.None)
+    {
+        return false;
+    }
+
+    if (interactionType == RecipeInteractionType.Wait && currentStep.isWaitingStep)
+    {
+        CompleteCurrentStep();
+        return true;
+    }
+
+    if (interactionType == RecipeInteractionType.FreePlacement)
+    {
+        return true;
+    }
+
+    StepInteraction matchingInteraction = currentStep.validInteractions.Find(i =>
+        i.TargetObjectType == targetType &&
+        i.InteractionType == interactionType &&
+        !i.isCompleted);
+
+    if (matchingInteraction != null)
+    {
+        if (currentStep.enforceOrder)
         {
-            return false;
-        }
+            int interactionIndex = currentStep.validInteractions.IndexOf(matchingInteraction);
 
-        RecipeStep currentStep = activeRecipe.steps[currentStepIndex];
-        Debug.Log($"Current step: {currentStep.instruction}");
-        InteractiveObjectType targetType = GetObjectType(targetObject);
-
-        if (targetType == InteractiveObjectType.None)
-        {
-            return false;
-        }
-
-        if (interactionType == RecipeInteractionType.Wait && currentStep.isWaitingStep)
-        {
-            CompleteCurrentStep();
-            return true;
-        }
-
-        StepInteraction matchingInteraction = currentStep.validInteractions.Find(i =>
-            i.TargetObjectType == targetType &&
-            i.InteractionType == interactionType &&
-            !i.isCompleted);
-
-        if (matchingInteraction != null)
-        {
-            if (currentStep.enforceOrder)
+            if (interactionIndex > 0)
             {
-                int interactionIndex = currentStep.validInteractions.IndexOf(matchingInteraction);
-
-                if (interactionIndex > 0)
+                for (int i = 0; i < interactionIndex; i++)
                 {
-                    for (int i = 0; i < interactionIndex; i++)
+                    if (currentStep.validInteractions[i].InteractionType == RecipeInteractionType.FreePlacement)
                     {
-                        if (!currentStep.validInteractions[i].isCompleted)
-                        {
-                            Debug.Log($"Interaction order enforced! Need to complete previous interactions first.");
-                            return false;
-                        }
+                        continue;
+                    }
+
+                    if (!currentStep.validInteractions[i].isCompleted)
+                    {
+                        Debug.Log($"Interaction order enforced! Need to complete previous interactions first.");
+                        return false;
                     }
                 }
             }
+        }
 
-            matchingInteraction.isCompleted = true;
-            OnInteractionCompleted?.Invoke(currentStep, matchingInteraction);
+        matchingInteraction.isCompleted = true;
+        OnInteractionCompleted?.Invoke(currentStep, matchingInteraction);
 
-            bool allInteractionsCompleted = true;
-            foreach (var interaction in currentStep.validInteractions)
+        bool allInteractionsCompleted = true;
+        foreach (var interaction in currentStep.validInteractions)
+        {
+            if (interaction.InteractionType == RecipeInteractionType.FreePlacement)
             {
-                if (!interaction.isCompleted)
-                {
-                    allInteractionsCompleted = false;
-                    break;
-                }
+                continue;
             }
 
-            if (allInteractionsCompleted)
+            if (!interaction.isCompleted)
             {
-                CompleteCurrentStep();
+                allInteractionsCompleted = false;
+                break;
             }
-            else
-            {
-                Debug.Log("Not yet complete. Some interactions still pending.");
-            }
+        }
 
-            return true;
+        if (allInteractionsCompleted)
+        {
+            CompleteCurrentStep();
         }
         else
         {
-            return false;
+            Debug.Log("Not yet complete. Some interactions still pending.");
         }
+
+        return true;
     }
+    else
+    {
+        return false;
+    }
+}
 
     private void CompleteCurrentStep()
     {

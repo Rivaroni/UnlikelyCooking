@@ -41,6 +41,6 @@ MonoBehaviour:
   burnThreshold: 10
   minCookTemperature: 50
   requiresFlipping: 1
-  validTools: 0000000003000000
+  validTools: 000000000300000002000000
   pickupSound: {fileID: 0}
   dropSound: {fileID: 0}

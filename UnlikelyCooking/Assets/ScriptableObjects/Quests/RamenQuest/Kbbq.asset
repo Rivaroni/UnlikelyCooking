@@ -39,6 +39,9 @@ MonoBehaviour:
     - targetObjectType: 9
       interactionType: 11
       isCompleted: 1
+    - targetObjectType: 9
+      interactionType: 14
+      isCompleted: 0
     enforceOrder: 0
     isWaitingStep: 0
     waitStepData:
@@ -54,6 +57,22 @@ MonoBehaviour:
     validInteractions:
     - targetObjectType: 9
       interactionType: 5
+      isCompleted: 1
+    enforceOrder: 0
+    isWaitingStep: 0
+    waitStepData:
+      waitTime: 99
+      stateChangesOnComplete: []
+      waitingMessage: 
+      waitingSound: {fileID: 0}
+    isCompleted: 1
+    isHidden: 0
+  - instruction: 'Cut Meat
+
+'
+    validInteractions:
+    - targetObjectType: 9
+      interactionType: 1
       isCompleted: 0
     enforceOrder: 0
     isWaitingStep: 0
