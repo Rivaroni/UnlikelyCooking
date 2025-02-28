@@ -58,13 +58,13 @@ public class Ingredient : InteractableHandler
                 break;
         }
 
-//        Debug.Log("Current tool: " + currentTool + " - can interact: " + data.validTools.Contains(currentTool));
+        //        Debug.Log("Current tool: " + currentTool + " - can interact: " + data.validTools.Contains(currentTool));
         return data.validTools.Contains(currentTool);
     }
 
     public override void OnInteract(ToolType toolUsed)
     {
-       // Debug.Log(data.ingredientName + " interacted with by " + toolUsed);
+        // Debug.Log(data.ingredientName + " interacted with by " + toolUsed);
         switch (toolUsed) // Could switch to a dictionary with function values if this gets unreadable
         {
             case ToolType.Hand:
@@ -86,7 +86,7 @@ public class Ingredient : InteractableHandler
 
     public virtual void OnHandInteraction()
     {
-//        Debug.Log("Ingredient picked up");
+        //        Debug.Log("Ingredient picked up");
         col.enabled = false;
         KillTween();
 
@@ -118,7 +118,7 @@ public class Ingredient : InteractableHandler
         canInteract = false;
         //spriteRenderer.sortingOrder += 10; // might not need this
 
-        Debug.Log("Ingredient flipped");       
+        Debug.Log("Ingredient flipped");
     }
 
     public override void OnInteractionEnd(ToolType toolUsed) // can also expand this like the on interact function
@@ -126,7 +126,7 @@ public class Ingredient : InteractableHandler
         switch (toolUsed)
         {
             case ToolType.Hand:
-            //    Debug.Log("Ingredient dropped");
+                //    Debug.Log("Ingredient dropped");
                 col.enabled = true;
                 isBeingDropped = true;
                 PlayDropAnimation();
@@ -151,7 +151,7 @@ public class Ingredient : InteractableHandler
         }
         isBeingDropped = false;
 
-        if(currentContainer == null)
+        if (currentContainer == null)
         {
             isReturning = true;
             PlayReturnAnimation();
@@ -165,7 +165,7 @@ public class Ingredient : InteractableHandler
 
     public virtual bool CanSetContainer()
     {
-       return true;
+        return true;
     }
 
     public virtual void SetContainer(Container container)
@@ -253,6 +253,32 @@ public class Ingredient : InteractableHandler
             else
             {
                 spriteRenderer.sprite = doHover ? data.sprites.cookedSpriteOutline : data.sprites.cookedSprite;
+            }
+        }
+        else if (cookingHandler.isTopSideCooked && !cookingHandler.isBottomSideCooked)
+        {
+            if (cookingHandler.isFlipped)
+            {
+                spriteRenderer.sprite = doHover ? data.sprites.defaultSpriteOutline : data.sprites.defaultSprite;
+            }
+            else
+            {
+
+                spriteRenderer.sprite = doHover ? data.sprites.flippedCookedSpriteOutline : data.sprites.flippedCookedSprite;
+
+            }
+        }
+        else if (!cookingHandler.isTopSideCooked && cookingHandler.isBottomSideCooked)
+        {
+            if (cookingHandler.isFlipped)
+            {
+                spriteRenderer.sprite = doHover ? data.sprites.cookedSpriteOutline : data.sprites.cookedSprite;
+
+            }
+            else
+            {
+
+                spriteRenderer.sprite = doHover ? data.sprites.flippedRawSpriteOutline : data.sprites.flippedRawSprite;
             }
         }
         else
