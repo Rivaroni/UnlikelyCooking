@@ -43,6 +43,7 @@ public class GameHandler : MonoBehaviour
     public GameScene CurrentScene { get; private set; }
 
     private FadeOverlay fadeOverlay;
+    private RecipeHandler recipeHandler;
 
     private void Awake()
     {
@@ -53,6 +54,9 @@ public class GameHandler : MonoBehaviour
             
             CurrentScene = GetCurrentSceneAsEnum();
             fadeOverlay = FindObjectOfType<FadeOverlay>();
+            recipeHandler = FindObjectOfType<RecipeHandler>();
+
+            recipeHandler.StartRecipe("ramen");
 
             dialogueRunner.AddCommandHandler<string>("change_scene", ChangeSceneFromString);
             dialogueRunner.AddCommandHandler<float>("fadeIn", FadeIn);
@@ -65,6 +69,8 @@ public class GameHandler : MonoBehaviour
             Destroy(gameObject);
         }
     }
+
+
 
     private void ChangedActiveScene(Scene current, Scene next)
     {
@@ -93,6 +99,7 @@ private IEnumerator FadeAndChangeScene(string scene)
     {
         if (item.Value == scene)
         {
+            recipeHandler.StartRecipe(scene);
             ChangeScene(item.Key);
             break;
         }

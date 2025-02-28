@@ -67,8 +67,18 @@ public class Container : MonoBehaviour
                 {
                     return false;
                 }
-                
-                ingredient.EnableInteractions(false);
+
+                InteractiveObjectHandler objectHandler = InteractiveObjectHandler.Instance;
+                if (objectHandler != null)
+                {
+                    InteractiveObjectType ingredientType = objectHandler.GetObjectType(ingredient.gameObject);
+                    if (ingredientType != InteractiveObjectType.Meat)
+                    {
+                        // Not meat, so disable interactions
+                        ingredient.EnableInteractions(false);
+                    }
+                    // If it is meat, leave interactions enabled
+            }
             }
             else
             {

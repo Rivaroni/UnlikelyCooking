@@ -11,7 +11,7 @@ public class RecipeHandler : MonoBehaviour
 
     private int currentStepIndex = 0;
 
-    [SerializeField] private string questID;
+    //[SerializeField] private string questID;
 
     public event Action<Recipe> OnRecipeStarted;
     public event Action<RecipeStep> OnStepStarted;
@@ -40,7 +40,7 @@ public class RecipeHandler : MonoBehaviour
     {
         waitHandler = WaitInteractionHandler.Instance;
 
-        StartRecipe(questID);
+        //StartRecipe(questID);
     }
 
     public void StartRecipe(string recipeID)
@@ -199,6 +199,7 @@ public bool TryCompleteInteraction(GameObject targetObject, RecipeInteractionTyp
             {
                 Debug.Log("Quest Completed");
                 GameHandler.Instance.ChangeSceneFromString(activeRecipe.completionEventID);
+               // StartRecipe(activeRecipe.completionEventID);
             }
         }
     }
