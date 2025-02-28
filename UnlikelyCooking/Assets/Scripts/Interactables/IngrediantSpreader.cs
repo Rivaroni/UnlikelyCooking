@@ -8,8 +8,8 @@ public class IngrediantSpreader : Ingredient
     public IngredientData garlicData;
     public Container cookingContainer;
 
-    private bool buttered;
-    private bool garliced;
+    private bool buttered = false;
+    private bool garliced = false;
 
     private float butterTimer = 3;
     private float garlicTimer = 3;
@@ -57,12 +57,14 @@ public class IngrediantSpreader : Ingredient
     private void OnGarlicInteraction()
     {
         garlicTimer -= Time.deltaTime;
+        Debug.Log("Garlic interaction");
         if(garlicTimer < 0)
         {
             InteractionValidator validator = FindObjectOfType<InteractionValidator>();
             if (validator != null)
             {
                 validator.ValidateInteraction(gameObject, RecipeInteractionType.Spread);
+                Debug.Log("Trying to validate interaction with quest");
             }
             garliced = true;
         }
@@ -85,5 +87,36 @@ public class IngrediantSpreader : Ingredient
     public override void UpdateSprite(bool doHover = false)
     {
 
+    }
+
+    public bool ReceiveSpread(SpreadedIngredient spreadTool)
+    {
+        ToolType spreadType = spreadTool.GetToolType();
+        
+        InteractionValidator validator = FindObjectOfType<InteractionValidator>();
+        if (validator != null)
+        {
+            bool isValid = validator.ValidateInteraction(gameObject, RecipeInteractionType.Spread);
+            if (isValid)
+            {
+                if (spreadType == ToolType.Butter)
+                {
+                    buttered = true;
+                    return true;
+                }
+                else if (spreadType == ToolType.Garlic)
+                {
+                    garliced = true;
+                    return true;
+                }
+                else if (spreadType == ToolType.MasaDough)
+                {
+                    Debug.Log("Masa dough spread onto cornhusk!");
+                    return true;
+                }
+            }
+        }
+        
+        return false;
     }
 }

@@ -18,13 +18,15 @@ public class PlayerHandler : MonoBehaviour
     private InteractableHandler currentHoveredObject;
     private float dropTimer;
 
+    private MixingBowl currentMixingBowl;
+    private bool isPerformingMixing = false;
+
     private void Start()
     {
         if (mainCamera == null)
             mainCamera = Camera.main;
 
         screenBounds = mainCamera.ScreenToWorldPoint(new Vector3(Screen.width, Screen.height, 0));
-
     }
 
     private void Update()
@@ -54,6 +56,15 @@ public class PlayerHandler : MonoBehaviour
                 return;
             }
 
+            if (isPerformingMixing && currentMixingBowl != null)
+            {
+                if (Input.GetMouseButtonUp(0))
+                {
+                    EndMixing();
+                }
+                return;
+            }
+
             if (Input.GetMouseButtonDown(0))
             {
                 HandleInteraction(mouseWorldPos);
@@ -64,7 +75,8 @@ public class PlayerHandler : MonoBehaviour
             //    HandleApplianceInteractions(mouseWorldPos);
             //}
 
-        }else
+        }
+        else
         {
             if (Input.GetMouseButtonDown(0))
             {
@@ -90,22 +102,32 @@ public class PlayerHandler : MonoBehaviour
         dropTimer -= Time.deltaTime;
     }
 
-    private void HandleToolMotionInteraction(Vector3 position)
+private void HandleToolMotionInteraction(Vector3 position)
+{
+    RaycastHit2D containerHit = Physics2D.Raycast(position, Vector2.zero, 0.1f, containerLayer);
+    if (containerHit.collider != null)
+    {
+        Container container = containerHit.collider.GetComponent<Container>();
+        
+        if (container != null && heldTool != null && heldTool is SpreadedIngredient spreadTool && motionDetector.IsMotionDetected())
+        {
+            spreadTool.OnSpread(container.gameObject);
+            return;
+        }
+    }
+    
+    RaycastHit2D interactableHit = Physics2D.Raycast(position, Vector2.zero, 0.1f, interactableLayer);
+    if (interactableHit.collider != null)
     {
 
-         RaycastHit2D hit = Physics2D.Raycast(position, Vector2.zero, 0.1f, containerLayer);
-    
-        if (hit.collider != null)
+        IngrediantSpreader spreader = interactableHit.collider.GetComponent<IngrediantSpreader>();
+        if (spreader != null && heldTool != null && heldTool is SpreadedIngredient spreadTool && motionDetector.IsMotionDetected())
         {
-            Container container = hit.collider.GetComponent<Container>();
-            
-            if (container != null && heldTool != null && heldTool is SpreadedIngredient spreadTool && motionDetector.IsMotionDetected())
-            {
-                spreadTool.OnSpread(container.gameObject);
-            }
+            spreadTool.OnSpread(spreader.gameObject);
+            return; 
         }
-
-        IInteractable interactable = DetectInteractable(position);
+        
+        IInteractable interactable = interactableHit.collider.GetComponent<IInteractable>();
         if (interactable != null)
         {
             if (interactable.CanInteract(currentTool) && motionDetector.IsMotionDetected())
@@ -113,12 +135,9 @@ public class PlayerHandler : MonoBehaviour
                 interactable.OnInteract(currentTool);
                 dropTimer = 0; // So the player can do really quick and far flicks with the motion and not drop the tool
             }
-            else
-            {
-                // Some type of player feedback maybe not
-            }
         }
     }
+}
 
     private void HandleInteraction(Vector3 position)
     {
@@ -174,7 +193,50 @@ public class PlayerHandler : MonoBehaviour
             return;
         }
 
+        if (currentTool == ToolType.Hand)
+        {
+            CheckForMixingBowl(position);
+        }
+
         HandInteractCheck(position);
+    }
+
+    // New method for mixing bowl detection
+    private void CheckForMixingBowl(Vector3 position)
+    {
+        RaycastHit2D hit = Physics2D.Raycast(position, Vector2.zero, 0.1f, containerLayer);
+        if (hit.collider != null)
+        {
+            MixingBowl mixingBowl = hit.collider.GetComponent<MixingBowl>();
+            if (mixingBowl != null && mixingBowl.CanMixNow())
+            {
+                // Player clicked on a ready-to-mix bowl with the hand tool
+                currentMixingBowl = mixingBowl;
+                isPerformingMixing = true;
+                
+                // Start the mixing process
+                mixingBowl.StartMixing();
+                
+                // Configure motion detector with the bowl's motion
+                motionDetector.motionShape = mixingBowl.GetMixingMotion();
+                motionDetector.BeginDetection();
+                
+                Debug.Log("Started hand mixing");
+            }
+        }
+    }
+
+    private void EndMixing()
+    {
+        if (currentMixingBowl != null)
+        {
+            currentMixingBowl.EndMixing();
+            motionDetector.EndDetection();
+            Debug.Log("Ended hand mixing");
+        }
+        
+        currentMixingBowl = null;
+        isPerformingMixing = false;
     }
 
     private void HandInteractCheck(Vector3 position)

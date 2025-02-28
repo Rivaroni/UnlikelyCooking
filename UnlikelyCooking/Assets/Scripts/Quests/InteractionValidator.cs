@@ -28,7 +28,8 @@ public class InteractionValidator : MonoBehaviour
             return CheckIfFreelyPlaceable(targetObject);
         }
 
-        if (interactionType == RecipeInteractionType.Wait)
+        if (interactionType == RecipeInteractionType.Wait || 
+            interactionType == RecipeInteractionType.DoneMixing)
         {
             return recipeHandler.TryCompleteInteraction(targetObject, interactionType);
         }
@@ -63,13 +64,40 @@ public class InteractionValidator : MonoBehaviour
                 return false;
             }
         }
+        
+        if (interactionType == RecipeInteractionType.PlaceInBowl)
+        {
+            InteractiveObjectType targetType = InteractiveObjectHandler.Instance?.GetObjectType(targetObject) ?? InteractiveObjectType.None;
+            
+            Transform parentTransform = targetObject.transform.parent;
+            if (parentTransform != null)
+            {
+                MixingBowl mixingBowl = parentTransform.GetComponent<MixingBowl>();
+                if (mixingBowl != null && mixingBowl.IsValidIngredient(targetType))
+                {
+                    recipeHandler.TryCompleteInteraction(targetObject, interactionType);
+                    
+                    return true;
+                }
+            }
+        }
+        
         bool isValid = recipeHandler.TryCompleteInteraction(targetObject, interactionType);
 
         if (!isValid)
         {
-            InteractiveObjectType target = InteractiveObjectHandler.Instance?.GetObjectType(targetObject) ?? InteractiveObjectType.None;
-        
-            DialogueManager.Instance?.PlayErrorDialogue(interactionType, target);
+            bool skipErrorDialog = false;
+            
+            if (interactionType == RecipeInteractionType.PlaceInBowl)
+            {
+                skipErrorDialog = true;
+            }
+            
+            if (!skipErrorDialog)
+            {
+                InteractiveObjectType target = InteractiveObjectHandler.Instance?.GetObjectType(targetObject) ?? InteractiveObjectType.None;
+                DialogueManager.Instance?.PlayErrorDialogue(interactionType, target);
+            }
 
             RecipeStep currentStep = recipeHandler.GetCurrentStep();
             if (currentStep != null && currentStep.enforceOrder)
@@ -89,18 +117,36 @@ public class InteractionValidator : MonoBehaviour
                         StepInteraction previousInteraction = currentStep.validInteractions[index - 1];
                         if (!previousInteraction.isCompleted)
                         {
-                            if (interactionType == RecipeInteractionType.PlaceInContainer)
+                            if (interactionType != RecipeInteractionType.PlaceInBowl &&
+                                (interactionType == RecipeInteractionType.PlaceInContainer))
                             {
                                 ReturnObjectToPlace(targetObject);
                             }
 
-                            return false;
+                            return interactionType == RecipeInteractionType.PlaceInBowl;
                         }
                     }
                 }
             }
 
-            if (interactionType == RecipeInteractionType.PlaceInContainer)
+            if (interactionType == RecipeInteractionType.PlaceInBowl)
+            {
+                InteractiveObjectType targetType = InteractiveObjectHandler.Instance?.GetObjectType(targetObject) ?? InteractiveObjectType.None;
+                Transform parentTransform = targetObject.transform.parent;
+                
+                if (parentTransform != null)
+                {
+                    MixingBowl mixingBowl = parentTransform.GetComponent<MixingBowl>();
+                    if (mixingBowl != null && mixingBowl.IsValidIngredient(targetType))
+                    {
+                        return true;
+                    }
+                }
+            
+                ReturnObjectToPlace(targetObject);
+                return false;
+            }
+            else if (interactionType == RecipeInteractionType.PlaceInContainer)
             {
                 ReturnObjectToPlace(targetObject);
             }
@@ -194,5 +240,11 @@ public class InteractionValidator : MonoBehaviour
         {
             handler.PlayReturnAnimation();
         }
+    }
+    
+    public void ResetSpreadStates()
+    {
+        butterSpreadCompleted = false;
+        garlicSpreadCompleted = false;
     }
 }

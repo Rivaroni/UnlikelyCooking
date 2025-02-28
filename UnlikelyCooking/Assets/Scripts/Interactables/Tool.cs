@@ -22,6 +22,7 @@ public enum ToolType
     Tongs,
     Butter,
     Garlic,
+    MasaDough,
 }
 
 public class Tool : InteractableHandler

@@ -45,7 +45,22 @@ public class SpreadedIngredient : Tool
                 hasBeenUsed = true;
                 canInteract = false;
             }
+            return;
         }
+        
+        IngrediantSpreader spreader = target.GetComponent<IngrediantSpreader>();
+        if(spreader != null)
+        {
+            bool isValid = spreader.ReceiveSpread(this);
+            if (isValid)
+            {
+                hasBeenUsed = true;
+                canInteract = false;
+            }
+            return;
+        }
+        
+        Debug.Log("Target cannot receive spread: " + target.name);
     }
 
     public override void OnInteractionEnd(ToolType heldTool)

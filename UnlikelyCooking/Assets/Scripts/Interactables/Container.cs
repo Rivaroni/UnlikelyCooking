@@ -23,7 +23,7 @@ public class Container : MonoBehaviour
 {
     public CookingState cookingState;
     protected List<Ingredient> containedIngredients;
-    [SerializeField] private float temperature;
+    [SerializeField] protected float temperature;
     [SerializeField] protected SpriteData sprites;
 
     protected SpriteRenderer spriteRenderer;
@@ -37,7 +37,7 @@ public class Container : MonoBehaviour
     }
 
     // we can check here if the ingredient is in the right order as the cookbook
-     public virtual bool AddIngredient(Ingredient ingredient) 
+    public virtual bool AddIngredient(Ingredient ingredient) 
     { 
         if(containedIngredients == null)
         {
@@ -61,8 +61,14 @@ public class Container : MonoBehaviour
                 
             if (!isFreePlace)
             {
+                bool isMixingBowl = this is MixingBowl;
+                
+                RecipeInteractionType interactionType = isMixingBowl ? 
+                    RecipeInteractionType.PlaceInBowl : 
+                    RecipeInteractionType.PlaceInContainer;
+                
                 bool isValid = interactionValidator.ValidateInteraction(
-                    ingredient.gameObject, RecipeInteractionType.PlaceInContainer);
+                    ingredient.gameObject, interactionType);
                     
                 if (!isValid)
                 {
@@ -79,7 +85,7 @@ public class Container : MonoBehaviour
                         ingredient.EnableInteractions(false);
                     }
                     // If it is meat, leave interactions enabled
-            }
+                }
             }
             else
             {
@@ -110,7 +116,7 @@ public class Container : MonoBehaviour
     }
 
 
-    public void RemoveIngredient(Ingredient ingredient)
+    public virtual void RemoveIngredient(Ingredient ingredient)
     {
         Debug.Log("Ingredient removed from container");
         containedIngredients.Remove(ingredient);
@@ -127,11 +133,17 @@ public class Container : MonoBehaviour
         {
             interactionValidator.ValidateInteraction(ingredient.gameObject, RecipeInteractionType.FreePlacement);
 
-            interactionValidator.ValidateInteraction(ingredient.gameObject, RecipeInteractionType.RemoveFromContainer);
+            bool isMixingBowl = this is MixingBowl;
+            
+            RecipeInteractionType interactionType = isMixingBowl ? 
+                RecipeInteractionType.RemoveFromBowl : 
+                RecipeInteractionType.RemoveFromContainer;
+                
+            interactionValidator.ValidateInteraction(ingredient.gameObject, interactionType);
         }
     }
 
-    public bool AddSpread(GameObject target)
+    public virtual bool AddSpread(GameObject target)
     {
         bool isValid = false;
         
@@ -144,7 +156,7 @@ public class Container : MonoBehaviour
         return isValid;
     }
 
-    public void SetDefaultSprite()
+    public virtual void SetDefaultSprite()
     {
         if (spriteRenderer != null && sprites != null)
         {
@@ -152,17 +164,17 @@ public class Container : MonoBehaviour
         }
     }
 
-    public void SetTemperature(float temp) // Will make more complex
+    public virtual void SetTemperature(float temp) // Will make more complex
     {
         temperature = temp;
     }
 
-    public float GetTemperature()
+    public virtual float GetTemperature()
     {
         return temperature;
     }
 
-     private void ChangeSprite(Ingredient ingredient)
+    protected virtual void ChangeSprite(Ingredient ingredient)
     {
         if (ingredient == null || spriteRenderer == null) return;
         
@@ -195,5 +207,10 @@ public class Container : MonoBehaviour
                 return;
             }
         }
+    }
+
+    public virtual List<Ingredient> GetContainedIngredients()
+    {
+        return containedIngredients;
     }
 }

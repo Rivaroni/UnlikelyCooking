@@ -16,17 +16,18 @@ public class MixingBowl : Container
     private float currentMixingTime = 0f;
 
     private MotionRecognition motionRecognition;
-    private AudioSource audioSource;
+    public Sprite mixedSprite;
+    public GameObject mixedSpriteObject;
 
-    protected new void Awake()
+    protected override void Awake()
     {
         base.Awake();
-
         motionRecognition = FindObjectOfType<MotionRecognition>();
         if (motionRecognition == null)
         {
             Debug.LogError("MotionRecognition component not found in scene");
         }
+        mixedSpriteObject.SetActive(false);
     }
 
     private void Update()
@@ -47,7 +48,6 @@ public class MixingBowl : Container
 
     public override bool AddIngredient(Ingredient ingredient)
     {
-
         if (mixingComplete)
         {
             Debug.Log("Mixing is already complete, can't add more ingredients");
@@ -96,7 +96,6 @@ public class MixingBowl : Container
             Debug.Log("All required ingredients added, bowl ready for mixing");
             
             // Update the bowl's sprite to show it's ready for mixing
-            // Add your specific sprite change logic here
         }
     }
 
@@ -153,6 +152,19 @@ public class MixingBowl : Container
         
         // Update bowl sprite to show mixed contents
         // Specific sprite change logic
+        spriteRenderer.sprite = mixedSprite;
+
+        if (containedIngredients != null)
+        {
+            foreach (Ingredient ingredient in containedIngredients)
+            {
+                if (ingredient != null)
+                {
+                    ingredient.gameObject.SetActive(false);
+                 }
+            }
+        }
+        
         
         if (interactionValidator != null)
         {
@@ -160,6 +172,9 @@ public class MixingBowl : Container
         }
         
         Debug.Log("Mixing complete!");
+
+        mixedSpriteObject.transform.position = this.transform.position;
+        mixedSpriteObject.SetActive(true);
     }
 
 
@@ -183,8 +198,28 @@ public class MixingBowl : Container
         EndMixing();
     }
 
+    public bool IsValidIngredient(InteractiveObjectType ingredientType)
+    {
+        return requiredIngredients.Contains(ingredientType);
+    }
+
+    public bool CanMixNow()
+    {
+        return canMix && !mixingComplete;
+    }
+    
+    public bool IsMixing()
+    {
+        return isMixing;
+    }
+    
     public bool IsMixingComplete()
     {
         return mixingComplete;
+    }
+
+    public MotionShape GetMixingMotion()
+    {
+        return mixingMotion;
     }
 }
