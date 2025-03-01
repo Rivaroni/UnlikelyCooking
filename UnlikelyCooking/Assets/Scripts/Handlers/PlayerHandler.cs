@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class PlayerHandler : MonoBehaviour
 {
+    public bool canInteractWithStuff;
     [SerializeField] private MotionRecognition motionDetector;
     [SerializeField] private Camera mainCamera;
     [SerializeField] private float screenPadding = 0.75f;
@@ -31,6 +32,9 @@ public class PlayerHandler : MonoBehaviour
 
     private void Update()
     {
+        if (!canInteractWithStuff)
+            return;
+
         Vector3 mouseWorldPos = MousePosition();
 
         if (heldIngredient != null)

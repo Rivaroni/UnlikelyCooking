@@ -7,6 +7,7 @@ using Yarn.Unity;
 public class GameHandler : MonoBehaviour
 {
     public DialogueRunner dialogueRunner;
+    public PlayerHandler playerHandler;
     public static GameHandler Instance { get; private set; }
 
     public enum GameScene
@@ -52,7 +53,7 @@ public class GameHandler : MonoBehaviour
         {
             Instance = this;
             DontDestroyOnLoad(gameObject);
-            
+
             CurrentScene = GetCurrentSceneAsEnum();
             fadeOverlay = FindObjectOfType<FadeOverlay>();
             recipeHandler = FindObjectOfType<RecipeHandler>();
@@ -75,6 +76,7 @@ public class GameHandler : MonoBehaviour
 
     private void ChangedActiveScene(Scene current, Scene next)
     {
+        playerHandler = FindObjectOfType<PlayerHandler>();
         FindDialogueRunner();
         dialogueRunner.AddCommandHandler<string>("changeScene", ChangeSceneFromString);
     }
@@ -265,11 +267,15 @@ private IEnumerator FadeAndChangeScene(string scene)
 
     public Coroutine FadeIn(float duration = 1f)
     {
+        if (playerHandler != null)
+            playerHandler.canInteractWithStuff = false;
         return StartCoroutine(fadeOverlay.FadeIn(duration));
     }
 
     public Coroutine FadeOut(float duration = 1f)
     {
+        if(playerHandler != null)
+            playerHandler.canInteractWithStuff = true;
         return StartCoroutine(fadeOverlay.FadeOut(duration));
     }
 }
