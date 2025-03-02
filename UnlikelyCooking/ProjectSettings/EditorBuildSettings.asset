@@ -14,4 +14,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/TamalesScene.unity
     guid: c6331c074d7df46a6963c70d3c781cc9
+  - enabled: 1
+    path: Assets/Scenes/KbbqMemory.unity
+    guid: da6773b55b5294aa0b726c6daf1f7fb0
   m_configObjects: {}

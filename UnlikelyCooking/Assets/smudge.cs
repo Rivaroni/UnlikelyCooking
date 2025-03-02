@@ -4,10 +4,24 @@ using UnityEngine;
 
 public class smudge : MonoBehaviour
 {
-    // Variable that determines what dialogue options to check
-
-    private void Awake()
+    [SerializeField] private string smudgeId;
+    
+    private void Start()
     {
-        // check if certain dialogue option was reached and if so disables this gameobject or something
+        CheckSmudgeStatus();
+    }
+    
+    private void OnEnable()
+    {
+        CheckSmudgeStatus();
+    }
+    
+    private void CheckSmudgeStatus()
+    {
+        if (DialogueManager.Instance != null && DialogueManager.Instance.IsSmudgeResolved(smudgeId))
+        {
+            gameObject.SetActive(false);
+            Debug.Log("smudgeID is set to true deactivating game object");
+        }
     }
 }

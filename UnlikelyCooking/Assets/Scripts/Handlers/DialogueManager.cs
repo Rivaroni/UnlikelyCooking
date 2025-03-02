@@ -1,13 +1,17 @@
 using UnityEngine;
 using Yarn.Unity;
 using UnityEngine.SceneManagement;
+using System.Collections.Generic;
 
 public class DialogueManager : MonoBehaviour
 {
     public static DialogueManager Instance { get; private set; }
-    
+
     private DialogueRunner dialogueRunner;
-    
+    private bool commandsRegistered = false;
+
+    private Dictionary<string, bool> memorySmudgeStates = new Dictionary<string, bool>();
+
     private void Awake()
     {
         if (Instance == null)
@@ -39,20 +43,55 @@ public class DialogueManager : MonoBehaviour
 
     private void FindDialogueRunner()
     {
+        dialogueRunner = null;
+
         GameObject dialogueObject = GameObject.FindGameObjectWithTag("PDialogue");
-        
         if (dialogueObject != null)
         {
             dialogueRunner = dialogueObject.GetComponent<DialogueRunner>();
             if (dialogueRunner != null)
             {
+                RegisterCommands();
                 return;
             }
         }
-        
-        dialogueRunner = FindObjectOfType<DialogueRunner>();
+
+        if (dialogueRunner == null)
+        {
+            dialogueRunner = FindObjectOfType<DialogueRunner>();
+            if (dialogueRunner != null)
+            {
+                RegisterCommands();
+            }
+        }
     }
-    
+
+    private void RegisterCommands()
+    {
+        if (dialogueRunner != null && !commandsRegistered)
+        {
+
+            dialogueRunner.AddCommandHandler<string, bool>("SetSmudgeResolved", SetSmudgeResolved);
+            commandsRegistered = true;
+
+        }
+    }
+
+    public void SetSmudgeResolved(string smudgeId, bool isResolved)
+    {
+        Debug.Log($"Setting smudge {smudgeId} to {isResolved}");
+        memorySmudgeStates[smudgeId] = isResolved;
+    }
+
+    public bool IsSmudgeResolved(string smudgeId)
+    {
+        if (memorySmudgeStates.TryGetValue(smudgeId, out bool resolved))
+        {
+            return resolved;
+        }
+        return false;
+    }
+
     public void PlayErrorDialogue(RecipeInteractionType interactionType, InteractiveObjectType objectType)
     {
         if (dialogueRunner == null)
@@ -64,7 +103,7 @@ public class DialogueManager : MonoBehaviour
                 return;
             }
         }
-        
+
         if (!dialogueRunner.IsDialogueRunning)
         {
             string nodeName = GetErrorDialogueNode(interactionType, objectType);
@@ -74,13 +113,13 @@ public class DialogueManager : MonoBehaviour
             }
         }
     }
-    
+
     private string GetErrorDialogueNode(RecipeInteractionType interactionType, InteractiveObjectType objectType)
     {
         switch (interactionType)
         {
             case RecipeInteractionType.PlaceInContainer:
-                if(objectType == InteractiveObjectType.Noodles || objectType == InteractiveObjectType.CornHusk)
+                if (objectType == InteractiveObjectType.Noodles || objectType == InteractiveObjectType.CornHusk)
                     return "ErrorRamenPlacement";
                 return "ErrorContainerPlacement";
             case RecipeInteractionType.Scissors:

@@ -1,0 +1,17 @@
+﻿title: KbbqMemory
+tags:
+---
+//Alex: Sorry I took so long, my ethics in radioactive botany class went over time
+//Brandon: Why on EARTH are you still attending that class?
+//Alex:I need the GPA boost!
+//Michael:Is everyone finally here? I'm starving!
+Tiffany:Yeah now do we throw the butter or the garlic on first?
+-> Butter
+    <<SetSmudgeResolved "butter" true>>
+    Alex: Everyone knows to throw the butter on first.
+    Brandon: Yeah what kind of question even is that tiffany.
+-> Garlic
+    Alex: I mean does it even matter.
+    Brandon: I dont care just start cooking.
+<<changeScene "KbbqScene">>
+===

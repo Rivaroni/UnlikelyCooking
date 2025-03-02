@@ -25,7 +25,7 @@ public class GameHandler : MonoBehaviour
     {
         { GameScene.MainMenu, "MainMenu" },
         { GameScene.Level1, "RamenQuestScene" },
-        { GameScene.Memory1, "Memory1Scene"},
+        { GameScene.Memory1, "KbbqMemory"},
         { GameScene.Level2, "KbbqScene" },
         { GameScene.Level3, "TamalesScene" },
         { GameScene.GameOver, "GameOver" },
