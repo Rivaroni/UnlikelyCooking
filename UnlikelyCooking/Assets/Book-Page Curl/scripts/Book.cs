@@ -78,6 +78,7 @@ public class Book : MonoBehaviour {
         Left.gameObject.SetActive(false);
         Right.gameObject.SetActive(false);
         UpdateSprites();
+        UpdatePanels(false);
         CalcCurlCriticalPoints();
 
         float pageWidth = BookPanel.rect.width / 2.0f;
@@ -392,11 +393,13 @@ public class Book : MonoBehaviour {
 
         if (currentPage > 0 && currentPage <= bookPages.Length)
         {
+            bookPanels[currentPage - 1].transform.position = LeftNext.transform.position;
             bookPanels[currentPage - 1].SetActive(true);
         }
 
         if (currentPage >= 0 && currentPage < bookPages.Length)
         {
+            bookPanels[currentPage].transform.position = RightNext.transform.position;
             bookPanels[currentPage].SetActive(true);
         }
     }
