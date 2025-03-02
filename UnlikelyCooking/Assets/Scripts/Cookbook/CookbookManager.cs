@@ -6,11 +6,23 @@ using DG.Tweening;
 public class CookbookManager : MonoBehaviour
 {
     public Vector3 startPos;
+    public bool overrideStartPos = false;
     public Vector3 startRot;
 
     public float tweenDuration;
 
     private bool isIn;
+
+    private void Start()
+    {
+        if(overrideStartPos)
+        {
+            startPos = transform.position;
+        }else
+        {
+            transform.position = startPos;
+        }
+    }
 
     private void Update()
     {

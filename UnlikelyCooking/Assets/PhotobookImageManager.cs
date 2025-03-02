@@ -37,11 +37,11 @@ public class PhotobookImageManager : MonoBehaviour
 
         Sequence zoomSequence = DOTween.Sequence();
 
-        zoomSequence.Append(cam.transform.DOMove(new Vector3(transform.position.x, transform.position.y, cam.transform.position.z), 1f));
+        zoomSequence.Append(cam.transform.DOMove(new Vector3(transform.position.x, transform.position.y, cam.transform.position.z), 2f));
 
-        zoomSequence.Insert(0, cam.transform.DORotateQuaternion(transform.rotation, 1f));
+        zoomSequence.Insert(0, cam.transform.DORotateQuaternion(transform.rotation, 2f));
 
-        zoomSequence.Append(cam.DOOrthoSize(0.5f, 3).SetDelay(0.25f));
+        zoomSequence.Insert(0, cam.DOOrthoSize(0.5f, 3));
 
         zoomSequence.OnComplete(OnZoomComplete);
     }
