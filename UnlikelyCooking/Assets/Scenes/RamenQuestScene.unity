@@ -215,7 +215,7 @@ MonoBehaviour:
   moveOnOpen:
   - {x: -0.5, y: 0.6, z: 0}
   - {x: 1.8, y: -1.7, z: 0}
-  - {x: 2.6, y: 2.1, z: 0}
+  - {x: 2.6, y: 1, z: 0}
   heldIngredients:
   - {fileID: 1736497136}
   - {fileID: 2144809350}
@@ -1500,6 +1500,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 38bb2a820ea784ec9b9b664691e19d0b, type: 2}
   - {fileID: 11400000, guid: b640915a058694b429c4a3d262ce11e6, type: 2}
   activeRecipe: {fileID: 0}
+  requiresMemoryBeforeStart: 0
 --- !u!4 &323639066
 Transform:
   m_ObjectHideFlags: 0
@@ -2000,7 +2001,8 @@ MonoBehaviour:
     usingToolSprite: {fileID: 0}
     isContainer: 0
     stages: []
-  spriteRenderer: {fileID: 0}
+  spriteRenderers: {fileID: 0}
+  isOpen: 0
 --- !u!212 &595771352
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -8962,7 +8964,7 @@ MonoBehaviour:
     usingToolSprite: {fileID: 0}
     isContainer: 0
     stages: []
-  spriteRenderer: {fileID: 0}
+  spriteRenderers: {fileID: 0}
 --- !u!114 &1736497142
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9223,6 +9225,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f36062ad32174fc1bcf1fbdba1bdaab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  testingModeKeepFalse: 0
 --- !u!4 &1802024238
 Transform:
   m_ObjectHideFlags: 0
@@ -10441,7 +10444,8 @@ MonoBehaviour:
     usingToolSprite: {fileID: 0}
     isContainer: 0
     stages: []
-  spriteRenderer: {fileID: 0}
+  spriteRenderers: {fileID: 0}
+  isOpen: 0
 --- !u!114 &2144809356
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11532,10 +11536,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9158efe4b89c7334593a209fc8fdb8b1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  startPos: {x: -7.4, y: 8.6, z: 0}
   overrideStartPos: 1
+  startPos: {x: -7.4, y: 8.6, z: 0}
   startRot: {x: 0, y: 0, z: 43.78}
+  endPos: {x: 0, y: 0, z: 0}
+  endRot: {x: 0, y: 0, z: 0}
   tweenDuration: 1
+  photobookImageManager: {fileID: 0}
 --- !u!1 &1971008005126466005
 GameObject:
   m_ObjectHideFlags: 0
@@ -12972,7 +12979,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   memory: 1
   photoCanvas: {fileID: 2391302044403749972}
+  bookCanvas: {fileID: 0}
+  bookButton: {fileID: 0}
   flippedPhotoCanvas: {fileID: 1340066035549626755}
+  isZooming: 0
 --- !u!114 &4855677772950897498
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14392,7 +14402,7 @@ Canvas:
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 1
+  m_SortingOrder: 5
   m_TargetDisplay: 0
 --- !u!224 &7510895452651847372
 RectTransform:
@@ -14955,6 +14965,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a278bbe9d9018e2459700276c6b9ca29, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  smudgeId: 
 --- !u!114 &9178175579155732819
 MonoBehaviour:
   m_ObjectHideFlags: 0
