@@ -15,10 +15,12 @@ public class PhotobookImageManager : MonoBehaviour
     private bool isFlipped;
     private bool diveIntoMemory;
     private Camera cam;
+    public bool isZooming = false;
 
     private void Start()
     {
         cam = Camera.main;
+        isZooming = false;
     }
 
     public void FlipPhoto()
@@ -33,6 +35,8 @@ public class PhotobookImageManager : MonoBehaviour
 
     private void ZoomIntoPhoto()
     {
+        isZooming = true;
+        RecipeHandler.Instance.MemoryWatched = false;
         photoCanvas.interactable = false;
         photoCanvas.blocksRaycasts = false;
         bookCanvas.interactable = false;

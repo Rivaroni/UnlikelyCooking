@@ -71,8 +71,14 @@ public class DialogueManager : MonoBehaviour
         {
             dialogueRunner.AddCommandHandler<string, bool>("SetSmudgeResolved", SetSmudgeResolved);
             dialogueRunner.AddCommandHandler("set_memory_watched", SetMemoryWatched);
+            dialogueRunner.AddFunction<bool>("get_memory_watched", GetMemoryWatched);
             Debug.Log("Commands registered");
         }
+    }
+
+    public bool GetMemoryWatched()
+    {
+        return RecipeHandler.Instance.MemoryWatched;
     }
 
     public void SetMemoryWatched()

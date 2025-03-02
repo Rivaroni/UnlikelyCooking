@@ -16,6 +16,8 @@ public class CookbookManager : MonoBehaviour
 
     private bool isIn;
 
+    [SerializeField] private PhotobookImageManager photobookImageManager;
+
     private void Start()
     {
         if(overrideStartPos)
@@ -25,11 +27,13 @@ public class CookbookManager : MonoBehaviour
         {
             transform.position = startPos;
         }
+
+        photobookImageManager = FindObjectOfType<PhotobookImageManager>();
     }
 
     private void Update()
     {
-        if(Input.GetKeyDown(KeyCode.Tab))
+        if(Input.GetKeyDown(KeyCode.Tab) && !photobookImageManager.isZooming)
         {
             ToggleInOut();
         }

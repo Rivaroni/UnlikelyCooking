@@ -2,7 +2,23 @@
 tags:
 ---
 <<wait  3>>
-    Player:This looks about right
+<<if get_memory_watched()>>
+    <<jump MemoryWatchedDialogue>>
+<<else>>
+    <<jump NoMemoryDialogue>>
+<<endif>>
+===
+
+title: MemoryWatchedDialogue
+tags:
+---
+Player: I remember exactly what to do now!
+===
+
+title: NoMemoryDialogue
+tags:
+---
+Player: Looks about right.
 ===
 
 title: Lvl3Player
