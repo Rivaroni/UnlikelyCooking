@@ -1,6 +1,7 @@
 ﻿title: KbbqMemory
 tags:
 ---
+<<wait  3>>
 //Alex: Sorry I took so long, my ethics in radioactive botany class went over time
 //Brandon: Why on EARTH are you still attending that class?
 //Alex:I need the GPA boost!
@@ -13,5 +14,6 @@ Tiffany:Yeah now do we throw the butter or the garlic on first?
 -> Garlic
     Alex: I mean does it even matter.
     Brandon: I dont care just start cooking.
+<<set_memory_watched>>
 <<changeScene "KbbqScene">>
 ===

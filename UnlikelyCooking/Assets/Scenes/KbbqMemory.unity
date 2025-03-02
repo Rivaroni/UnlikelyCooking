@@ -1524,6 +1524,7 @@ MonoBehaviour:
   availableRecipes:
   - {fileID: 11400000, guid: 38bb2a820ea784ec9b9b664691e19d0b, type: 2}
   activeRecipe: {fileID: 0}
+  requiresMemoryBeforeStart: 0
 --- !u!4 &323639066
 Transform:
   m_ObjectHideFlags: 0
@@ -9305,7 +9306,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1693525248
 MonoBehaviour:
   m_ObjectHideFlags: 0

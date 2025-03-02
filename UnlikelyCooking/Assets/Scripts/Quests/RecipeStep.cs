@@ -80,4 +80,5 @@ public enum RecipeInteractionType
     Fold,
     DoneMixing,
     DoneSpreading,
+    WatchMemory,
 }

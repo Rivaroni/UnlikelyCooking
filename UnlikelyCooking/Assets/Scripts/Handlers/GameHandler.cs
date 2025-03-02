@@ -116,7 +116,7 @@ private IEnumerator FadeAndChangeScene(string scene)
 {
     if (fadeOverlay != null)
     {
-        yield return fadeOverlay.FadeIn(3f);
+        yield return fadeOverlay.FadeIn(2f);
     }
 
     foreach (var item in sceneNames)
@@ -135,7 +135,7 @@ private IEnumerator FadeAndChangeScene(string scene)
 
     if (fadeOverlay != null)
     {
-        yield return fadeOverlay.FadeOut(3f);
+        yield return fadeOverlay.FadeOut(2f);
     }
 }
 

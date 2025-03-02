@@ -12,6 +12,15 @@ public class RecipeHandler : MonoBehaviour
     private int currentStepIndex = 0;
 
     //[SerializeField] private string questID;
+    // Memory logic
+    [SerializeField] public bool requiresMemoryBeforeStart = false;
+
+    private bool memoryWatched = false;
+    public bool MemoryWatched 
+    { 
+        get { return memoryWatched; } 
+        set { memoryWatched = value; }
+    }
 
     public event Action<Recipe> OnRecipeStarted;
     public event Action<RecipeStep> OnStepStarted;

@@ -3,11 +3,14 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using DG.Tweening;
+using UnityEngine.UI;
 
 public class PhotobookImageManager : MonoBehaviour
 {
     public GameHandler.GameScene memory;
     public CanvasGroup photoCanvas;
+    public CanvasGroup bookCanvas;
+    public Button bookButton;
     public CanvasGroup flippedPhotoCanvas;
     private bool isFlipped;
     private bool diveIntoMemory;
@@ -32,6 +35,9 @@ public class PhotobookImageManager : MonoBehaviour
     {
         photoCanvas.interactable = false;
         photoCanvas.blocksRaycasts = false;
+        bookCanvas.interactable = false;
+        bookCanvas.blocksRaycasts = false;
+        bookButton.interactable = false;
         flippedPhotoCanvas.interactable = false;
         flippedPhotoCanvas.blocksRaycasts = false;
 

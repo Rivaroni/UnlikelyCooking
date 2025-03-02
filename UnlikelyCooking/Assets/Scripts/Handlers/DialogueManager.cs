@@ -18,7 +18,7 @@ public class DialogueManager : MonoBehaviour
         {
             Instance = this;
             DontDestroyOnLoad(gameObject);
-            FindDialogueRunner();
+            //FindDialogueRunner();
         }
         else
         {
@@ -70,11 +70,17 @@ public class DialogueManager : MonoBehaviour
     {
         if (dialogueRunner != null && !commandsRegistered)
         {
-
             dialogueRunner.AddCommandHandler<string, bool>("SetSmudgeResolved", SetSmudgeResolved);
+            dialogueRunner.AddCommandHandler("set_memory_watched", SetMemoryWatched);
             commandsRegistered = true;
-
+            Debug.Log("Commands registered");
         }
+    }
+
+    public void SetMemoryWatched()
+    {
+        Debug.Log("Memory watched - quest now available");
+        RecipeHandler.Instance.MemoryWatched = true;
     }
 
     public void SetSmudgeResolved(string smudgeId, bool isResolved)
@@ -134,6 +140,8 @@ public class DialogueManager : MonoBehaviour
                 return "ErrorSpread";
             case RecipeInteractionType.DoneSpreading:
                 return "DoneSpread";
+            case RecipeInteractionType.WatchMemory:
+                return "WatchMemory";
             default:
                 return "ErrorGeneric";
         }

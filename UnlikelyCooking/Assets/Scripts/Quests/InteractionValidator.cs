@@ -22,6 +22,14 @@ public class InteractionValidator : MonoBehaviour
 
         if (recipeHandler == null) return true;
 
+        if (recipeHandler.GetActiveRecipe() != null && 
+        recipeHandler.requiresMemoryBeforeStart && 
+        !recipeHandler.MemoryWatched)
+        {
+            DialogueManager.Instance?.PlayErrorDialogue(RecipeInteractionType.WatchMemory, InteractiveObjectType.None);
+            return false;
+        }
+
         if(interactionType == RecipeInteractionType.Burned)
         {
             GameHandler.Instance.RestartCurrentLevel();

@@ -1,7 +1,7 @@
 ﻿title: Lvl2Player
 tags:
 ---
-<<wait  5>>
+<<wait  3>>
     Player:This looks about right
 ===
 
