@@ -158,7 +158,7 @@ public class WaitInteractionHandler : MonoBehaviour
                         if (ingredient != null)
                         {
                             ingredient.EnableInteractions(true);
-                            ingredient.spriteRenderer.enabled = true;
+                            ingredient.spriteRenderers.enabled = true;
                         }
                     }
                     

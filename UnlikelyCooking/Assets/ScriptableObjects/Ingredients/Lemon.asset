@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 99cbbc9418fc2b9449723c8dd3a891a5, type: 3}
+  m_Name: Lemon
+  m_EditorClassIdentifier: 
+  ingredientName: 
+  sprites:
+    interactableType: 6
+    defaultSprite: {fileID: 21300000, guid: 55ed56298bb34d1479e27fa32430c57c, type: 3}
+    defaultSpriteOutline: {fileID: 21300000, guid: 727a6a7574c07af4aa2200e10fd17c77, type: 3}
+    canCook: 0
+    cookedSprite: {fileID: 0}
+    cookedSpriteOutline: {fileID: 0}
+    burnedSprite: {fileID: 0}
+    burnedSpriteOutline: {fileID: 0}
+    canFlip: 0
+    flippedRawSprite: {fileID: 21300000, guid: 13386bd853fdda84b96e28b3a58c9baa, type: 3}
+    flippedRawSpriteOutline: {fileID: 21300000, guid: 13386bd853fdda84b96e28b3a58c9baa, type: 3}
+    flippedCookedSprite: {fileID: 0}
+    flippedCookedSpriteOutline: {fileID: 0}
+    flippedBurnedSprite: {fileID: 0}
+    flippedBurnedSpriteOutline: {fileID: 0}
+    canOpen: 0
+    cutSprite: {fileID: 21300000, guid: 13386bd853fdda84b96e28b3a58c9baa, type: 3}
+    cutSpriteOutline: {fileID: 21300000, guid: 99160f052ba3b5647b23784464e6ef7d, type: 3}
+    emptySprite: {fileID: 21300000, guid: 6ca5954a929af964a9f11326ee47ccdb, type: 3}
+    isTool: 0
+    usingToolSprite: {fileID: 0}
+    isContainer: 0
+    stages: []
+  cookTime: 5
+  burnThreshold: 10
+  minCookTemperature: 100
+  requiresFlipping: 0
+  validTools: 00000000
+  pickupSound: {fileID: 0}
+  dropSound: {fileID: 0}

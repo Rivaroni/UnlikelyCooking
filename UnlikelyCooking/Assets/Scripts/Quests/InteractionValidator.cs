@@ -2,6 +2,8 @@ using UnityEngine;
 
 public class InteractionValidator : MonoBehaviour
 {
+    public bool testingModeKeepFalse = false;
+
     private RecipeHandler recipeHandler;
     private WaitInteractionHandler waitHandler;
 
@@ -16,6 +18,8 @@ public class InteractionValidator : MonoBehaviour
 
     public bool ValidateInteraction(GameObject targetObject, RecipeInteractionType interactionType)
     {
+        if (testingModeKeepFalse) return true;
+
         if (recipeHandler == null) return true;
 
         if(interactionType == RecipeInteractionType.Burned)

@@ -5,7 +5,7 @@ using DG.Tweening;
 
 public class IngrediantPacket : Ingredient
 {
-    private bool isOpen;
+    public bool isOpen;
     private bool isEmpty;
 
     public override bool CanInteract(ToolType currentTool)

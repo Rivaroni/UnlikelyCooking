@@ -20,9 +20,12 @@ public enum ToolType
     Knife,
     Scissors,
     Tongs,
+    Spoon,
     Butter,
     Garlic,
     MasaDough,
+    Lemon,
+    Alcohol,
 }
 
 public class Tool : InteractableHandler

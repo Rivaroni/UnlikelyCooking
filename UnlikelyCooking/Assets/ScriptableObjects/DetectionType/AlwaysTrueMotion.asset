@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6aee62a38a5cc034484afbbd9a079b64, type: 3}
+  m_Name: AlwaysTrueMotion
+  m_EditorClassIdentifier: 
+  minPointDistance: -100
+  pointRemovalTime: 10
+  minShapeSize: {x: -10, y: -10}
+  maxPoints: 3

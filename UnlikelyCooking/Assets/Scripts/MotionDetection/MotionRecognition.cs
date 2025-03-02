@@ -68,6 +68,9 @@ public class MotionRecognition : MonoBehaviour
 
                 CenterList();
                 DetectMotion();
+
+                if (motionShape.minShapeSize.x < -1 && points.Count > minPoints)
+                    break;
             }
 
             for (int i = 0; i < pointsTimers.Count; i++)

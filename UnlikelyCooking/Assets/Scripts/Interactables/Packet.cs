@@ -77,7 +77,14 @@ public class Packet : InteractableHandler
         isCut = true;
         spriteRenderer.sprite = spriteData.cutSprite;
         transform.DOScale(1.05f, 0.2f);
+
         transform.DOScale(1f, 0.2f).SetDelay(0.2f);
+
+        if (!spriteData.canOpen)
+        {
+            transform.DOKill();
+            OnPullOut();
+        }
     }
 
     private void OnPullOut()

@@ -1,0 +1,81 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class SpecialContainer : Ingredient
+{
+    public Vector2 minMaxLemon, minMaxAlchohol; //The min and max amount of alcohol needed to use for the drink, if over max maybe we restart level
+    public ToolType currentlyFilledWith;
+    public IngredientData lemon, alcohol;
+
+    private float currentLemon, currentAlcohol;
+
+    public override bool CanInteract(ToolType currentTool)
+    {
+        bool canPour = currentTool == currentlyFilledWith || currentlyFilledWith == ToolType.Hand;
+
+        if(currentTool == ToolType.Alcohol && canPour)
+        {
+            return true;
+        }
+
+        if(currentTool == ToolType.Lemon && canPour)
+        {
+            return true;
+        }
+
+        return false;
+    }
+
+    public override void OnInteract(ToolType toolUsed)
+    {
+        if(toolUsed == ToolType.Lemon)
+        {
+            currentlyFilledWith = ToolType.Lemon;
+            currentLemon += Time.deltaTime;
+        }
+
+        if (toolUsed == ToolType.Alcohol)
+        {
+            currentlyFilledWith = ToolType.Alcohol;
+            currentLemon += Time.deltaTime;
+        }
+    }
+
+    public override bool CanSetContainer()
+    {
+        // Should return container empty but have added ingrediant to container
+
+        if (currentlyFilledWith == ToolType.Hand)
+            return false;
+
+        if(currentlyFilledWith == ToolType.Alcohol)
+        {
+            if(currentAlcohol > minMaxAlchohol.x && currentAlcohol < minMaxAlchohol.y)
+            {
+                // I don't know what you do here tbh
+                data = alcohol;
+                currentAlcohol = 0;
+                return true;
+            }
+        }
+
+        if (currentlyFilledWith == ToolType.Lemon)
+        {
+            if (currentLemon > minMaxLemon.x && currentLemon < minMaxLemon.y)
+            {
+                // I don't know what you do here tbh
+                data = lemon;
+                currentLemon = 0;
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    public override void UpdateSprite(bool doHover = false)
+    {
+        return;
+    }
+}
