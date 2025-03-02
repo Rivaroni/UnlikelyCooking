@@ -1168,7 +1168,7 @@ CanvasGroup:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3256061523530600573}
   m_Enabled: 1
-  m_Alpha: 1
+  m_Alpha: 0
   m_Interactable: 0
   m_BlocksRaycasts: 0
   m_IgnoreParentGroups: 0
@@ -2402,7 +2402,7 @@ CanvasGroup:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6049120690564486956}
   m_Enabled: 1
-  m_Alpha: 0
+  m_Alpha: 1
   m_Interactable: 1
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
@@ -4253,10 +4253,14 @@ MonoBehaviour:
       m_Calls: []
   m_text: '1: Heat up the grill
 
-    2. Spread ??? over th grill
+    2. Spread ??? and Garlic over the grill
 
-    3. Place meat
-    on grill'
+    3.
+    Place meat on grill
+
+    4. Cook both sides
+
+    5. Remove and slice'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 3adba2b5ac346464484bb57206d6e319, type: 2}
   m_sharedMaterial: {fileID: -4419800255275364875, guid: 3adba2b5ac346464484bb57206d6e319, type: 2}
