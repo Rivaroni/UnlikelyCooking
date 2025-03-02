@@ -9,7 +9,7 @@ public class UIChecker : MonoBehaviour
 
     private void Start()
     {
-        UILayer = LayerMask.NameToLayer("UI");
+        UILayer = LayerMask.NameToLayer("CookbookUI");
     }
 
     public bool IsPointerOverUIElement()

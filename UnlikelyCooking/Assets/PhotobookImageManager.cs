@@ -6,16 +6,52 @@ using DG.Tweening;
 
 public class PhotobookImageManager : MonoBehaviour
 {
+    public GameHandler.GameScene memory;
     public CanvasGroup photoCanvas;
     public CanvasGroup flippedPhotoCanvas;
     private bool isFlipped;
+    private bool diveIntoMemory;
+    private Camera cam;
+
+    private void Start()
+    {
+        cam = Camera.main;
+    }
 
     public void FlipPhoto()
     {
-        OnFlipStart();
+        OnFlipStart(false);
     }
 
-    private void OnFlipStart() // probably should make the values a variable or get it from the interactable handler
+    public void SmudgeClicked()
+    {
+        OnFlipStart(true);
+    }
+
+    private void ZoomIntoPhoto()
+    {
+        photoCanvas.interactable = false;
+        photoCanvas.blocksRaycasts = false;
+        flippedPhotoCanvas.interactable = false;
+        flippedPhotoCanvas.blocksRaycasts = false;
+
+        Sequence zoomSequence = DOTween.Sequence();
+
+        zoomSequence.Append(cam.transform.DOMove(new Vector3(transform.position.x, transform.position.y, cam.transform.position.z), 1f));
+
+        zoomSequence.Insert(0, cam.transform.DORotateQuaternion(transform.rotation, 1f));
+
+        zoomSequence.Append(cam.DOOrthoSize(0.5f, 3).SetDelay(0.25f));
+
+        zoomSequence.OnComplete(OnZoomComplete);
+    }
+
+    private void OnZoomComplete()
+    {
+        GameHandler.Instance.TransitionToMemory(memory);
+    }
+
+    private void OnFlipStart(bool zoomOnComplete)
     {
         isFlipped = !isFlipped;
         photoCanvas.interactable = false;
@@ -27,19 +63,21 @@ public class PhotobookImageManager : MonoBehaviour
 
         DG.Tweening.Sequence flipSequence = DOTween.Sequence();
 
-        flipSequence.Append(transform.DOScaleX(1.1f, 0.15f)
+        flipSequence.Append(transform.DOScaleY(1.1f, 0.15f)
             .SetEase(Ease.OutQuad));
 
-        flipSequence.Append(transform.DOScaleX(1f, 0.15f).SetDelay(0.1f)
+        flipSequence.Append(transform.DOScaleY(1f, 0.15f).SetDelay(0.1f)
             .SetEase(Ease.OutQuad));
 
         //flipSequence.Insert(0, transform.DOScaleY(transform.localScale.y < 0 ? 1.1f : -1.1f, 0.15f).SetDelay(0.05f));
         //flipSequence.Insert(0.2f, transform.DOScaleY(transform.localScale.y < 0 ? 1f : -1f, 0.15f));
 
-        flipSequence.Insert(0.1f, transform.DOScaleY(0, 0.1f).OnComplete(UpdateSprite));
-        flipSequence.Insert(0.2f, transform.DOScaleY(1f, 0.1f));
+        flipSequence.Insert(0.1f, transform.DOScaleX(0, 0.1f).OnComplete(UpdateSprite));
+        flipSequence.Insert(0.2f, transform.DOScaleX(1f, 0.1f));
 
         flipSequence.OnComplete(OnFlipComplete);
+        if (zoomOnComplete)
+            flipSequence.OnComplete(ZoomIntoPhoto);
     }
 
     private void UpdateSprite()

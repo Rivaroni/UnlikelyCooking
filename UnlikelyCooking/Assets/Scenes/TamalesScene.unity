@@ -879,6 +879,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6b4a0162817c44ee383933d9ad18fe61, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  canInteractWithStuff: 1
   motionDetector: {fileID: 150090595}
   mainCamera: {fileID: 519420031}
   screenPadding: 0.75
@@ -3999,6 +4000,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: BookCanvas
       objectReference: {fileID: 0}
+    - target: {fileID: 506166555885707157, guid: 4cf03d55ccbfc471fa2af7df31d4417d, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -0.0000006817281
+      objectReference: {fileID: 0}
+    - target: {fileID: 506166555885707157, guid: 4cf03d55ccbfc471fa2af7df31d4417d, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 3.0000005
+      objectReference: {fileID: 0}
     - target: {fileID: 1756050966768646336, guid: 4cf03d55ccbfc471fa2af7df31d4417d, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -4086,6 +4095,18 @@ PrefabInstance:
     - target: {fileID: 2156942812097086369, guid: 4cf03d55ccbfc471fa2af7df31d4417d, type: 3}
       propertyPath: startPos.y
       value: 8.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 4113147153242583754, guid: 4cf03d55ccbfc471fa2af7df31d4417d, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -4.5000005
+      objectReference: {fileID: 0}
+    - target: {fileID: 4113147153242583754, guid: 4cf03d55ccbfc471fa2af7df31d4417d, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 3.0000002
+      objectReference: {fileID: 0}
+    - target: {fileID: 7248425940630881404, guid: 4cf03d55ccbfc471fa2af7df31d4417d, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8948962944733105542, guid: 4cf03d55ccbfc471fa2af7df31d4417d, type: 3}
       propertyPath: m_RaycastTarget
@@ -9977,6 +9998,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   dialogueRunner: {fileID: 847162499}
+  playerHandler: {fileID: 0}
   questID: TamalesScene
 --- !u!1 &1693525247
 GameObject:

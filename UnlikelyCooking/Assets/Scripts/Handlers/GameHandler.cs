@@ -102,6 +102,11 @@ public class GameHandler : MonoBehaviour
         ChangeScene(GameScene.Level1);
     }
 
+    public void TransitionToMemory(GameScene sceneEnum)
+    {
+        ChangeSceneFromString(sceneNames[sceneEnum]);
+    }
+
 public void ChangeSceneFromString(string scene)
 {
     StartCoroutine(FadeAndChangeScene(scene));

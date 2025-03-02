@@ -1,5 +1,6 @@
 using UnityEngine;
 
+[RequireComponent(typeof(UIChecker))]
 public class PlayerHandler : MonoBehaviour
 {
     public bool canInteractWithStuff;
@@ -11,6 +12,7 @@ public class PlayerHandler : MonoBehaviour
     [SerializeField] private LayerMask interactableLayer;
     [SerializeField] private LayerMask containerLayer;
 
+    private UIChecker uiChecker;
     private InteractableHandler heldInteractable;
     private Ingredient heldIngredient;
     private Tool heldTool;
@@ -28,6 +30,7 @@ public class PlayerHandler : MonoBehaviour
             mainCamera = Camera.main;
 
         screenBounds = mainCamera.ScreenToWorldPoint(new Vector3(Screen.width, Screen.height, 0));
+        uiChecker = GetComponent<UIChecker>();
     }
 
     private void Update()
@@ -45,6 +48,9 @@ public class PlayerHandler : MonoBehaviour
         {
             heldTool.transform.position = mouseWorldPos;
         }
+
+        if (uiChecker.IsPointerOverUIElement())
+            return;
 
         CheckForHover(mouseWorldPos);
 
