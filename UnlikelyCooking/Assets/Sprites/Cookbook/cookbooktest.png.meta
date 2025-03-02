@@ -126,12 +126,12 @@ TextureImporter:
       name: cookbooktest_0
       rect:
         serializedVersion: 2
-        x: 576
-        y: 239
-        width: 730
-        height: 523
+        x: 553
+        y: 226
+        width: 778
+        height: 521
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
