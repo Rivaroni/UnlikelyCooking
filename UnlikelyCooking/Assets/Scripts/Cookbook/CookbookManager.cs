@@ -5,9 +5,12 @@ using DG.Tweening;
 
 public class CookbookManager : MonoBehaviour
 {
-    public Vector3 startPos;
     public bool overrideStartPos = false;
+    public Vector3 startPos;
     public Vector3 startRot;
+
+    public Vector3 endPos;
+    public Vector3 endRot;
 
     public float tweenDuration;
 
@@ -41,8 +44,8 @@ public class CookbookManager : MonoBehaviour
             transform.DORotate(startRot, tweenDuration);
         }else
         {
-            transform.DOMove(Vector3.zero, tweenDuration);
-            transform.DORotate(Vector3.zero, tweenDuration);
+            transform.DOMove(endPos, tweenDuration);
+            transform.DORotate(endRot, tweenDuration);
         }
         isIn = !isIn;
 

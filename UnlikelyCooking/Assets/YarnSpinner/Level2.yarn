@@ -11,3 +11,10 @@ tags:
 <<wait  2>>
     Player:Hmmm, how did grandma use to make these...
 ===
+
+title: Lvl4Player
+tags:
+---
+<<wait  2>>
+    Player:I could use a drink...
+===
