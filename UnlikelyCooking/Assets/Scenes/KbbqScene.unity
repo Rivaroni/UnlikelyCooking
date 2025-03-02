@@ -681,6 +681,17 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 133690492}
   m_CullTransparentMesh: 1
+--- !u!114 &144618639 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6503115327805116444, guid: 4cf03d55ccbfc471fa2af7df31d4417d, type: 3}
+  m_PrefabInstance: {fileID: 7827537162794019118}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &146014384
 GameObject:
   m_ObjectHideFlags: 0
@@ -3705,6 +3716,11 @@ RectTransform:
   m_AnchoredPosition: {x: 100, y: -43.15}
   m_SizeDelta: {x: 200, y: 42.983334}
   m_Pivot: {x: 0.5, y: 1}
+--- !u!225 &1388314110 stripped
+CanvasGroup:
+  m_CorrespondingSourceObject: {fileID: 2827328599042266525, guid: 4cf03d55ccbfc471fa2af7df31d4417d, type: 3}
+  m_PrefabInstance: {fileID: 7827537162794019118}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1390567179
 GameObject:
   m_ObjectHideFlags: 0
@@ -11142,6 +11158,14 @@ PrefabInstance:
       propertyPath: memory
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 5004789203340349509, guid: 4cf03d55ccbfc471fa2af7df31d4417d, type: 3}
+      propertyPath: bookButton
+      value: 
+      objectReference: {fileID: 144618639}
+    - target: {fileID: 5004789203340349509, guid: 4cf03d55ccbfc471fa2af7df31d4417d, type: 3}
+      propertyPath: bookCanvas
+      value: 
+      objectReference: {fileID: 1388314110}
     - target: {fileID: 6026656064750724803, guid: 4cf03d55ccbfc471fa2af7df31d4417d, type: 3}
       propertyPath: m_text
       value: '1: Heat up the grill

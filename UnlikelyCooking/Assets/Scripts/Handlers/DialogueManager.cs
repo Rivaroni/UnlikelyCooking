@@ -8,7 +8,6 @@ public class DialogueManager : MonoBehaviour
     public static DialogueManager Instance { get; private set; }
 
     private DialogueRunner dialogueRunner;
-    private bool commandsRegistered = false;
 
     private Dictionary<string, bool> memorySmudgeStates = new Dictionary<string, bool>();
 
@@ -68,11 +67,10 @@ public class DialogueManager : MonoBehaviour
 
     private void RegisterCommands()
     {
-        if (dialogueRunner != null && !commandsRegistered)
+        if (dialogueRunner != null)
         {
             dialogueRunner.AddCommandHandler<string, bool>("SetSmudgeResolved", SetSmudgeResolved);
             dialogueRunner.AddCommandHandler("set_memory_watched", SetMemoryWatched);
-            commandsRegistered = true;
             Debug.Log("Commands registered");
         }
     }
