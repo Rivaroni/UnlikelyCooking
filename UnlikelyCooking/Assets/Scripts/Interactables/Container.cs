@@ -38,7 +38,7 @@ public class Container : MonoBehaviour
 
     // we can check here if the ingredient is in the right order as the cookbook
     public virtual bool AddIngredient(Ingredient ingredient) 
-    { 
+    {
         if(containedIngredients == null)
         {
             containedIngredients = new List<Ingredient>();

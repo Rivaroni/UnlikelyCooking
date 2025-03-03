@@ -4,11 +4,13 @@ using UnityEngine;
 
 public class SpecialContainer : Ingredient
 {
+    public SpriteRenderer fillSprite;
     public Vector2 minMaxLemon, minMaxAlchohol; //The min and max amount of alcohol needed to use for the drink, if over max maybe we restart level
     public ToolType currentlyFilledWith;
     public IngredientData lemon, alcohol;
 
-    private float currentLemon, currentAlcohol;
+    private float baseFillSpriteY;
+    public float currentLemon, currentAlcohol;
 
     public override bool CanInteract(ToolType currentTool)
     {
@@ -24,21 +26,35 @@ public class SpecialContainer : Ingredient
             return true;
         }
 
+        if(currentTool == ToolType.Hand)
+        {
+            return true;
+        }
+
         return false;
     }
 
     public override void OnInteract(ToolType toolUsed)
     {
-        if(toolUsed == ToolType.Lemon)
+        if (toolUsed == ToolType.Lemon)
         {
             currentlyFilledWith = ToolType.Lemon;
             currentLemon += Time.deltaTime;
+            fillSprite.color = Color.yellow;
+            fillSprite.size = fillSprite.size + Vector2.up * Time.deltaTime;
         }
 
         if (toolUsed == ToolType.Alcohol)
         {
             currentlyFilledWith = ToolType.Alcohol;
             currentLemon += Time.deltaTime;
+            fillSprite.color = Color.red;
+            fillSprite.size = fillSprite.size + Vector2.up * Time.deltaTime;
+        }
+
+        if (toolUsed == ToolType.Hand)
+        {
+            base.OnHandInteraction();
         }
     }
 
@@ -54,6 +70,7 @@ public class SpecialContainer : Ingredient
             if(currentAlcohol > minMaxAlchohol.x && currentAlcohol < minMaxAlchohol.y)
             {
                 // I don't know what you do here tbh
+                Debug.Log("s");
                 data = alcohol;
                 currentAlcohol = 0;
                 return true;
