@@ -11,6 +11,7 @@ public class CookbookManager : MonoBehaviour
 
     public Vector3 endPos;
     public Vector3 endRot;
+    public bool cameBackFromMemory;
 
     public float tweenDuration;
 
@@ -18,14 +19,28 @@ public class CookbookManager : MonoBehaviour
 
     [SerializeField] private PhotobookImageManager photobookImageManager;
 
+    private void Awake()
+    {
+        //Check if coming back from memory
+    }
+
     private void Start()
     {
         if(overrideStartPos)
         {
             startPos = transform.position;
+            startRot = transform.rotation.eulerAngles;
         }else
         {
-            transform.position = startPos;
+            if(!cameBackFromMemory)
+            {
+                transform.position = startPos;
+                transform.rotation = Quaternion.Euler(startRot);
+            }else
+            {
+                transform.position = endPos;
+                transform.rotation = Quaternion.Euler(endRot);
+            }
         }
 
         photobookImageManager = FindObjectOfType<PhotobookImageManager>();

@@ -7,6 +7,7 @@ using UnityEngine.UI;
 
 public class PhotobookImageManager : MonoBehaviour
 {
+    public CookbookManager cookbookManager;
     public GameHandler.GameScene memory;
     public CanvasGroup photoCanvas;
     public CanvasGroup bookCanvas;
@@ -21,6 +22,11 @@ public class PhotobookImageManager : MonoBehaviour
     {
         cam = Camera.main;
         isZooming = false;
+
+        if(cookbookManager.cameBackFromMemory)
+        {
+            FlipPhoto();
+        }
     }
 
     public void FlipPhoto()
