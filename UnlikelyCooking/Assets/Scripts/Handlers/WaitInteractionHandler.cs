@@ -26,6 +26,8 @@ public class WaitInteractionHandler : MonoBehaviour
         public AudioClip soundEffect;
         public bool enableObject = false;
         public bool disableObject = false;
+        public bool changeSpriteColor = false;
+        public bool ignoreHover = false;
     }
 
     private RecipeHandler recipeHandler;
@@ -158,6 +160,16 @@ public class WaitInteractionHandler : MonoBehaviour
                         if (ingredient != null)
                         {
                             ingredient.EnableInteractions(true);
+
+                            if(change.ignoreHover)
+                            {
+                                ingredient.ignoreHover = true;
+                            }
+
+                            if(change.changeSpriteColor)
+                            {
+                                ingredient.spriteRenderers.color = Color.yellow;
+                            }
                             ingredient.spriteRenderers.enabled = true;
                         }
                     }

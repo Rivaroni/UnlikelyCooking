@@ -110,6 +110,16 @@ public class Container : MonoBehaviour
 
         Debug.Log($"Successfully added {ingredient.name} to container");
 
+        if(ingredient.name == "MeasuringCup")
+        {
+            Debug.Log("Measuring cup added to container do special logic");
+            RemoveIngredient(ingredient);
+            SpecialContainer container = ingredient.GetComponent<SpecialContainer>();
+            container.ResetMeasuringCupFill();
+        }
+
+        //TODO: add specifal thing if ingredient.name is measuringcup
+
         ChangeSprite(ingredient);
 
         return true;

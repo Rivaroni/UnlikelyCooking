@@ -16,6 +16,7 @@ public class Ingredient : InteractableHandler
     private bool isCut = false;
     protected bool canInteract; // So you can't spam interact on a flipping object
     protected bool isReturning; // So you can't flip or interact with a moving object
+    public bool ignoreHover = false;
 
     public override InteractableType Type
     {
@@ -253,6 +254,9 @@ public class Ingredient : InteractableHandler
 
     public override void UpdateSprite(bool doHover = false)
     {
+
+        if(ignoreHover)
+            return;
         if (cookingHandler.isBurned)
         {
             if (cookingHandler.isFlipped)

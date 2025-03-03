@@ -1,0 +1,105 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d45225f6988e4129bc21209adc9b160, type: 3}
+  m_Name: Cocktail
+  m_EditorClassIdentifier: 
+  recipeID: CocktailScene
+  recipeTitleText: Cocktail Instructions
+  description: Player must make a drink
+  steps:
+  - instruction: Cut Lemon
+    validInteractions:
+    - targetObjectType: 18
+      interactionType: 1
+      isCompleted: 1
+    enforceOrder: 0
+    isWaitingStep: 0
+    waitStepData:
+      waitTime: 0
+      stateChangesOnComplete: []
+      waitingMessage: 
+      waitingSound: {fileID: 0}
+    isCompleted: 1
+    isHidden: 0
+  - instruction: Squeeze lemon into measuring cup
+    validInteractions:
+    - targetObjectType: 22
+      interactionType: 23
+      isCompleted: 1
+    enforceOrder: 0
+    isWaitingStep: 0
+    waitStepData:
+      waitTime: 0
+      stateChangesOnComplete: []
+      waitingMessage: 
+      waitingSound: {fileID: 0}
+    isCompleted: 1
+    isHidden: 0
+  - instruction: 'Pour Measuring cup into shaker cup
+
+'
+    validInteractions:
+    - targetObjectType: 22
+      interactionType: 4
+      isCompleted: 1
+    enforceOrder: 0
+    isWaitingStep: 0
+    waitStepData:
+      waitTime: 0
+      stateChangesOnComplete: []
+      waitingMessage: 
+      waitingSound: {fileID: 0}
+    isCompleted: 1
+    isHidden: 0
+  - instruction: Pour alc into measuring cup
+    validInteractions:
+    - targetObjectType: 22
+      interactionType: 24
+      isCompleted: 0
+    enforceOrder: 0
+    isWaitingStep: 0
+    waitStepData:
+      waitTime: 0
+      stateChangesOnComplete: []
+      waitingMessage: 
+      waitingSound: {fileID: 0}
+    isCompleted: 0
+    isHidden: 0
+  - instruction: Pour into shaker cup
+    validInteractions:
+    - targetObjectType: 22
+      interactionType: 4
+      isCompleted: 0
+    enforceOrder: 0
+    isWaitingStep: 0
+    waitStepData:
+      waitTime: 0
+      stateChangesOnComplete: []
+      waitingMessage: 
+      waitingSound: {fileID: 0}
+    isCompleted: 0
+    isHidden: 0
+  - instruction: Put cup lid on
+    validInteractions:
+    - targetObjectType: 20
+      interactionType: 4
+      isCompleted: 0
+    enforceOrder: 0
+    isWaitingStep: 0
+    waitStepData:
+      waitTime: 0
+      stateChangesOnComplete: []
+      waitingMessage: 
+      waitingSound: {fileID: 0}
+    isCompleted: 0
+    isHidden: 0
+  completionEventID: 

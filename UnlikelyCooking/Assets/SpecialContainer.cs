@@ -40,6 +40,14 @@ public class SpecialContainer : Ingredient
         {
             currentlyFilledWith = ToolType.Lemon;
             currentLemon += Time.deltaTime;
+            if(currentLemon > minMaxLemon.x)
+            {
+                if (interactionValidator != null)
+                {
+                    interactionValidator.ValidateInteraction(gameObject, RecipeInteractionType.MeasuringCupFilledLem);
+                }
+                Debug.Log("lemon filled measuring cup to min");
+            }
             fillSprite.color = Color.yellow;
             fillSprite.size = fillSprite.size + Vector2.up * Time.deltaTime;
         }
@@ -48,6 +56,14 @@ public class SpecialContainer : Ingredient
         {
             currentlyFilledWith = ToolType.Alcohol;
             currentLemon += Time.deltaTime;
+            if(currentLemon > minMaxLemon.x)
+            {
+                if (interactionValidator != null)
+                {
+                    interactionValidator.ValidateInteraction(gameObject, RecipeInteractionType.MeasuringCupFilledAlc);
+                }
+                Debug.Log("alc filled measuring cup to min");
+            }
             fillSprite.color = Color.red;
             fillSprite.size = fillSprite.size + Vector2.up * Time.deltaTime;
         }
@@ -56,6 +72,13 @@ public class SpecialContainer : Ingredient
         {
             base.OnHandInteraction();
         }
+    }
+
+    public void ResetMeasuringCupFill()
+    {
+        fillSprite.size = new Vector2(fillSprite.size.x, baseFillSpriteY);
+        currentLemon = 0f;
+        currentlyFilledWith = ToolType.Hand;
     }
 
     public override bool CanSetContainer()
@@ -82,6 +105,7 @@ public class SpecialContainer : Ingredient
             if (currentLemon > minMaxLemon.x && currentLemon < minMaxLemon.y)
             {
                 // I don't know what you do here tbh
+
                 data = lemon;
                 currentLemon = 0;
                 return true;

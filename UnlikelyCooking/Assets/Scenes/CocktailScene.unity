@@ -240,6 +240,7 @@ MonoBehaviour:
     isContainer: 0
     stages: []
   spriteRenderers: {fileID: 0}
+  ignoreHover: 0
 --- !u!212 &15686213
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -1717,6 +1718,17 @@ Transform:
   - {fileID: 1440053809}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &305014602 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2156942812097086369, guid: 4cf03d55ccbfc471fa2af7df31d4417d, type: 3}
+  m_PrefabInstance: {fileID: 1256949122}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9158efe4b89c7334593a209fc8fdb8b1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &306292915
 GameObject:
   m_ObjectHideFlags: 0
@@ -2020,6 +2032,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 3a3714c0f50b34a798b82b8f3b62ee31, type: 2}
   - {fileID: 11400000, guid: 38bb2a820ea784ec9b9b664691e19d0b, type: 2}
   - {fileID: 11400000, guid: b640915a058694b429c4a3d262ce11e6, type: 2}
+  - {fileID: 11400000, guid: fe0a702339a0e4d4ebaa530b83fb82cc, type: 2}
   activeRecipe: {fileID: 0}
   requiresMemoryBeforeStart: 0
 --- !u!4 &323639066
@@ -2316,18 +2329,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectMappings:
-  - objectType: 1
-    gameObject: {fileID: 0}
-  - objectType: 4
-    gameObject: {fileID: 0}
-  - objectType: 2
-    gameObject: {fileID: 0}
-  - objectType: 3
-    gameObject: {fileID: 0}
-  - objectType: 6
-    gameObject: {fileID: 0}
-  - objectType: 5
-    gameObject: {fileID: 0}
+  - objectType: 18
+    gameObject: {fileID: 979674505}
+  - objectType: 22
+    gameObject: {fileID: 1440053808}
+  - objectType: 19
+    gameObject: {fileID: 199911290}
+  - objectType: 20
+    gameObject: {fileID: 15686209}
+  - objectType: 21
+    gameObject: {fileID: 154906860}
 --- !u!4 &732303878
 Transform:
   m_ObjectHideFlags: 0
@@ -2892,6 +2903,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 3.0000007
       objectReference: {fileID: 0}
+    - target: {fileID: 5004789203340349509, guid: 4cf03d55ccbfc471fa2af7df31d4417d, type: 3}
+      propertyPath: cookbookManager
+      value: 
+      objectReference: {fileID: 305014602}
     - target: {fileID: 7080735258577094723, guid: 4cf03d55ccbfc471fa2af7df31d4417d, type: 3}
       propertyPath: m_PresetInfoIsWorld
       value: 1
@@ -3418,6 +3433,7 @@ MonoBehaviour:
     isContainer: 0
     stages: []
   spriteRenderers: {fileID: 0}
+  ignoreHover: 0
   fillSprite: {fileID: 1541437682}
   minMaxLemon: {x: 2, y: 4}
   minMaxAlchohol: {x: 2, y: 4}
@@ -3683,7 +3699,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   dialogueRunner: {fileID: 847162499}
   playerHandler: {fileID: 0}
-  questID: ramen
+  questID: CocktailScene
 --- !u!1 &1714199992
 GameObject:
   m_ObjectHideFlags: 0
@@ -3882,7 +3898,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f36062ad32174fc1bcf1fbdba1bdaab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  testingModeKeepFalse: 1
+  testingModeKeepFalse: 0
 --- !u!4 &1802024238
 Transform:
   m_ObjectHideFlags: 0

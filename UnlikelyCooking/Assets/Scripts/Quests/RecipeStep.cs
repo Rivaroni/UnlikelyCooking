@@ -53,6 +53,11 @@ public enum InteractiveObjectType
     Chicken,
     Tamale,
     MixingBowl,
+    Lemon,
+    Cup,
+    CupLid,
+    Alc,
+    MeasuringCup,
     // Add all potential objects here
 }
 
@@ -81,4 +86,6 @@ public enum RecipeInteractionType
     DoneMixing,
     DoneSpreading,
     WatchMemory,
+    MeasuringCupFilledLem,
+    MeasuringCupFilledAlc,
 }

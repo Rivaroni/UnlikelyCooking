@@ -33,6 +33,8 @@ MonoBehaviour:
         soundEffect: {fileID: 0}
         enableObject: 1
         disableObject: 0
+        changeSpriteColor: 0
+        ignoreHover: 0
       waitingMessage: 
       waitingSound: {fileID: 0}
     isCompleted: 1
@@ -62,15 +64,19 @@ MonoBehaviour:
       waitTime: 5
       stateChangesOnComplete:
       - targetType: 5
-        spriteToChangeTo: {fileID: 1320942209, guid: 855445c7c1d3d7a41945b6133db41b65, type: 3}
+        spriteToChangeTo: {fileID: 21300000, guid: b6d985b5b1cda4764874bfd8f4693acf, type: 3}
         soundEffect: {fileID: 0}
         enableObject: 0
         disableObject: 0
+        changeSpriteColor: 0
+        ignoreHover: 0
       - targetType: 11
         spriteToChangeTo: {fileID: 0}
         soundEffect: {fileID: 0}
         enableObject: 1
         disableObject: 0
+        changeSpriteColor: 0
+        ignoreHover: 1
       waitingMessage: 
       waitingSound: {fileID: 0}
     isCompleted: 1
@@ -90,11 +96,15 @@ MonoBehaviour:
         soundEffect: {fileID: 0}
         enableObject: 0
         disableObject: 0
+        changeSpriteColor: 0
+        ignoreHover: 0
       - targetType: 11
         spriteToChangeTo: {fileID: 0}
         soundEffect: {fileID: 0}
         enableObject: 1
         disableObject: 0
+        changeSpriteColor: 0
+        ignoreHover: 0
       waitingMessage: 
       waitingSound: {fileID: 0}
     isCompleted: 1
@@ -119,11 +129,15 @@ MonoBehaviour:
         soundEffect: {fileID: 0}
         enableObject: 0
         disableObject: 0
+        changeSpriteColor: 0
+        ignoreHover: 0
       - targetType: 11
         spriteToChangeTo: {fileID: 0}
         soundEffect: {fileID: 0}
         enableObject: 1
         disableObject: 0
+        changeSpriteColor: 0
+        ignoreHover: 0
       waitingMessage: 
       waitingSound: {fileID: 0}
     isCompleted: 1
@@ -148,11 +162,15 @@ MonoBehaviour:
         soundEffect: {fileID: 0}
         enableObject: 0
         disableObject: 0
+        changeSpriteColor: 0
+        ignoreHover: 0
       - targetType: 11
         spriteToChangeTo: {fileID: 0}
         soundEffect: {fileID: 0}
         enableObject: 1
         disableObject: 0
+        changeSpriteColor: 0
+        ignoreHover: 0
       waitingMessage: 
       waitingSound: {fileID: 0}
     isCompleted: 1
@@ -172,11 +190,15 @@ MonoBehaviour:
         soundEffect: {fileID: 0}
         enableObject: 0
         disableObject: 0
+        changeSpriteColor: 0
+        ignoreHover: 0
       - targetType: 11
         spriteToChangeTo: {fileID: 0}
         soundEffect: {fileID: 0}
         enableObject: 1
         disableObject: 0
+        changeSpriteColor: 0
+        ignoreHover: 0
       waitingMessage: 
       waitingSound: {fileID: 0}
     isCompleted: 1
@@ -192,10 +214,12 @@ MonoBehaviour:
       waitTime: 0.1
       stateChangesOnComplete:
       - targetType: 11
-        spriteToChangeTo: {fileID: -487933945, guid: b708a989f5f95204fbf398645528ab29, type: 3}
+        spriteToChangeTo: {fileID: -889740207, guid: f273cf0e176bc41de9b7c8bca01ed40b, type: 3}
         soundEffect: {fileID: 0}
         enableObject: 0
         disableObject: 0
+        changeSpriteColor: 0
+        ignoreHover: 0
       waitingMessage: 
       waitingSound: {fileID: 0}
     isCompleted: 1
@@ -204,7 +228,7 @@ MonoBehaviour:
     validInteractions:
     - targetObjectType: 8
       interactionType: 17
-      isCompleted: 1
+      isCompleted: 0
     enforceOrder: 0
     isWaitingStep: 0
     waitStepData:
@@ -215,9 +239,11 @@ MonoBehaviour:
         soundEffect: {fileID: 0}
         enableObject: 0
         disableObject: 0
+        changeSpriteColor: 0
+        ignoreHover: 0
       waitingMessage: 
       waitingSound: {fileID: 0}
-    isCompleted: 1
+    isCompleted: 0
     isHidden: 0
   - instruction: 'Wait
 
@@ -232,14 +258,16 @@ MonoBehaviour:
       waitTime: 0.1
       stateChangesOnComplete:
       - targetType: 11
-        spriteToChangeTo: {fileID: 618886118, guid: 201452dcdcc904672a86f0a79f67f596, type: 3}
+        spriteToChangeTo: {fileID: -1142660417, guid: f273cf0e176bc41de9b7c8bca01ed40b, type: 3}
         soundEffect: {fileID: 0}
         enableObject: 0
         disableObject: 0
+        changeSpriteColor: 0
+        ignoreHover: 0
       waitingMessage: 
       waitingSound: {fileID: 0}
-    isCompleted: 1
-    isHidden: 0
+    isCompleted: 0
+    isHidden: 1
   - instruction: 'Fold Tamale
 
 '
@@ -257,8 +285,10 @@ MonoBehaviour:
         soundEffect: {fileID: 0}
         enableObject: 0
         disableObject: 0
+        changeSpriteColor: 0
+        ignoreHover: 0
       waitingMessage: 
       waitingSound: {fileID: 0}
     isCompleted: 0
-    isHidden: 0
+    isHidden: 1
   completionEventID: CocktailScene

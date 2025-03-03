@@ -18,6 +18,7 @@ public class MixingBowl : Container
     private MotionRecognition motionRecognition;
     public Sprite mixedSprite;
     public GameObject mixedSpriteObject;
+    public SpriteRenderer tempSpriteObject;
 
     protected override void Awake()
     {
@@ -173,8 +174,8 @@ public class MixingBowl : Container
         
         Debug.Log("Mixing complete!");
 
-        mixedSpriteObject.transform.position = this.transform.position;
         mixedSpriteObject.SetActive(true);
+        tempSpriteObject.enabled = false;
     }
 
 
