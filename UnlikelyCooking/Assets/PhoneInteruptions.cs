@@ -20,7 +20,7 @@ public class PhoneInteruptions : MonoBehaviour
 
     private void Start()
     {
-        StartInteruptions();
+        //StartInteruptions();
     }
 
     public void StartInteruptions()

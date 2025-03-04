@@ -12,7 +12,7 @@ public class BlackbarManager : MonoBehaviour
     {
         for (int i = 0; i < bars.Length; i++)
         {
-            bars[i].transform.DOMove(bars[i].transform.position + expandDirs[i] *amount, 1f);
+            bars[i].transform.DOLocalMove(bars[i].transform.localPosition + expandDirs[i] *amount, 1f);
         }
     }
 }

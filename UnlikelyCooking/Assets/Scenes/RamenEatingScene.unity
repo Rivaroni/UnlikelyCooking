@@ -1929,7 +1929,7 @@ Transform:
   m_GameObject: {fileID: 625308839}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -8, z: 10}
+  m_LocalPosition: {x: 0, y: -10, z: 10}
   m_LocalScale: {x: 30, y: 10, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2545,17 +2545,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a1808a97a2cb149ed9ea43083691c048, type: 3}
---- !u!114 &655834098 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 3577829173346369070, guid: a1808a97a2cb149ed9ea43083691c048, type: 3}
-  m_PrefabInstance: {fileID: 655834097}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1048190675}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4bec29c0a230741bdac901dba8da47ee, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &732303876
 GameObject:
   m_ObjectHideFlags: 0
@@ -2998,7 +2987,7 @@ Transform:
   m_GameObject: {fileID: 1054017411}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 8, z: 10}
+  m_LocalPosition: {x: 0, y: 10, z: 10}
   m_LocalScale: {x: 30, y: 10, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3204,7 +3193,7 @@ Transform:
   m_GameObject: {fileID: 1209654246}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 11, y: 0, z: 10}
+  m_LocalPosition: {x: 12, y: 0, z: 10}
   m_LocalScale: {x: 10, y: 30, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3729,7 +3718,7 @@ Transform:
   m_GameObject: {fileID: 1607189005}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -11, y: 0, z: 10}
+  m_LocalPosition: {x: -12, y: 0, z: 10}
   m_LocalScale: {x: 10, y: 30, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3843,6 +3832,7 @@ MonoBehaviour:
   - 'Canvas: Intro to Sociology: Assignment due 11:59pm '
   - 'Brandon: Did anyone finish the project? It''s due tonight '
   - 'Canvas: Sociology: Assignment due 11:59pm '
+  - 'Canvas: Physics 3: Assignment due 11:59pm  '
   - 'Canvas: Physics 3: Assignment due 11:59pm  '
   spacing: {x: 0, y: 1}
   interuptionsMinMax: {x: 0.6, y: 1}
@@ -4250,9 +4240,9 @@ MonoBehaviour:
   - {fileID: 643568673, guid: 50fa5e8015c503247a7fcecb9efca964, type: 3}
   foodBiteSizes:
   - 0
-  - 0.5
-  - 0.5
-  - 0
+  - 0.1
+  - 0.1
+  - -0.25
 --- !u!1 &1802024236
 GameObject:
   m_ObjectHideFlags: 0
@@ -4457,7 +4447,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1850745465}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0.008726558, w: 0.999962}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -4467,7 +4457,7 @@ Transform:
   - {fileID: 625308840}
   - {fileID: 1054017412}
   m_Father: {fileID: 519420032}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 1}
 --- !u!114 &1850745467
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4505,10 +4495,10 @@ MonoBehaviour:
   finishEvent:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 655834098}
-        m_TargetAssemblyTypeName: Yarn.Unity.DialogueRunner, YarnSpinner.Unity
-        m_MethodName: StartDialogue
-        m_Mode: 5
+      - m_Target: {fileID: 1663484945}
+        m_TargetAssemblyTypeName: PhoneInteruptions, Assembly-CSharp
+        m_MethodName: StartInteruptions
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
