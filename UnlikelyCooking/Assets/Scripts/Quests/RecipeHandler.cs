@@ -82,6 +82,10 @@ public class RecipeHandler : MonoBehaviour
         foreach (var interaction in step.validInteractions)
         {
             Debug.Log($"Target Type: '{interaction.TargetObjectType}', Interaction Type: '{interaction.InteractionType}'");
+
+            if(interaction.InteractionType == RecipeInteractionType.EnableCollider){
+                TryCompleteInteraction(interaction.TargetObject, interaction.InteractionType);
+            }
         }
     }
 
@@ -132,6 +136,13 @@ public bool TryCompleteInteraction(GameObject targetObject, RecipeInteractionTyp
                         continue;
                     }
 
+                    if(currentStep.validInteractions[i].InteractionType == RecipeInteractionType.EnableCollider)
+                    {
+                        targetObject.GetComponent<Collider2D>().enabled = true;
+                        continue;
+                    }
+
+
                     if (!currentStep.validInteractions[i].isCompleted)
                     {
                         Debug.Log($"Interaction order enforced! Need to complete previous interactions first.");
@@ -149,6 +160,12 @@ public bool TryCompleteInteraction(GameObject targetObject, RecipeInteractionTyp
         {
             if (interaction.InteractionType == RecipeInteractionType.FreePlacement)
             {
+                continue;
+            }
+
+            if(interaction.InteractionType == RecipeInteractionType.EnableCollider)
+            {
+                targetObject.GetComponent<Collider2D>().enabled = true;
                 continue;
             }
 

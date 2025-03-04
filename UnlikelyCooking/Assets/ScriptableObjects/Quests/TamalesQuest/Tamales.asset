@@ -90,7 +90,7 @@ MonoBehaviour:
     validInteractions:
     - targetObjectType: 12
       interactionType: 5
-      isCompleted: 0
+      isCompleted: 1
     - targetObjectType: 13
       interactionType: 5
       isCompleted: 1
@@ -117,7 +117,7 @@ MonoBehaviour:
         returnToOrigin: 0
       waitingMessage: 
       waitingSound: {fileID: 0}
-    isCompleted: 0
+    isCompleted: 1
     isHidden: 0
   - instruction: 'Mix into masa dough
 
@@ -125,10 +125,10 @@ MonoBehaviour:
     validInteractions:
     - targetObjectType: 17
       interactionType: 10
-      isCompleted: 0
+      isCompleted: 1
     - targetObjectType: 17
       interactionType: 20
-      isCompleted: 0
+      isCompleted: 1
     enforceOrder: 0
     isWaitingStep: 0
     waitStepData:
@@ -152,13 +152,13 @@ MonoBehaviour:
         returnToOrigin: 0
       waitingMessage: 
       waitingSound: {fileID: 0}
-    isCompleted: 0
-    isHidden: 1
+    isCompleted: 1
+    isHidden: 0
   - instruction: Spread Masa on Corn Husk
     validInteractions:
     - targetObjectType: 7
       interactionType: 17
-      isCompleted: 0
+      isCompleted: 1
     enforceOrder: 0
     isWaitingStep: 0
     waitStepData:
@@ -182,8 +182,8 @@ MonoBehaviour:
         returnToOrigin: 0
       waitingMessage: 
       waitingSound: {fileID: 0}
-    isCompleted: 0
-    isHidden: 1
+    isCompleted: 1
+    isHidden: 0
   - instruction: Wait
     validInteractions:
     - targetObjectType: 7
@@ -204,13 +204,37 @@ MonoBehaviour:
         returnToOrigin: 0
       waitingMessage: 
       waitingSound: {fileID: 0}
-    isCompleted: 0
-    isHidden: 1
+    isCompleted: 1
+    isHidden: 0
+  - instruction: 'Enable Collider for garlic
+
+'
+    validInteractions:
+    - targetObjectType: 8
+      interactionType: 25
+      isCompleted: 1
+    enforceOrder: 0
+    isWaitingStep: 0
+    waitStepData:
+      waitTime: 2
+      stateChangesOnComplete:
+      - targetType: 11
+        spriteToChangeTo: {fileID: 618886118, guid: 201452dcdcc904672a86f0a79f67f596, type: 3}
+        soundEffect: {fileID: 0}
+        enableObject: 0
+        disableObject: 0
+        changeSpriteColor: 0
+        ignoreHover: 0
+        returnToOrigin: 0
+      waitingMessage: 
+      waitingSound: {fileID: 0}
+    isCompleted: 1
+    isHidden: 0
   - instruction: Throw chicken on masa dough
     validInteractions:
     - targetObjectType: 8
       interactionType: 17
-      isCompleted: 0
+      isCompleted: 1
     enforceOrder: 0
     isWaitingStep: 0
     waitStepData:
@@ -226,8 +250,8 @@ MonoBehaviour:
         returnToOrigin: 0
       waitingMessage: 
       waitingSound: {fileID: 0}
-    isCompleted: 0
-    isHidden: 1
+    isCompleted: 1
+    isHidden: 0
   - instruction: 'Wait
 
 '
@@ -250,8 +274,8 @@ MonoBehaviour:
         returnToOrigin: 0
       waitingMessage: 
       waitingSound: {fileID: 0}
-    isCompleted: 0
-    isHidden: 1
+    isCompleted: 1
+    isHidden: 0
   - instruction: 'Fold Tamale
 
 '
@@ -275,5 +299,5 @@ MonoBehaviour:
       waitingMessage: 
       waitingSound: {fileID: 0}
     isCompleted: 0
-    isHidden: 1
+    isHidden: 0
   completionEventID: CocktailScene

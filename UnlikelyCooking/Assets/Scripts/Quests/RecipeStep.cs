@@ -88,4 +88,5 @@ public enum RecipeInteractionType
     WatchMemory,
     MeasuringCupFilledLem,
     MeasuringCupFilledAlc,
+    EnableCollider,
 }

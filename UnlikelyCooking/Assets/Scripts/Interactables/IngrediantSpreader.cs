@@ -67,6 +67,11 @@ public class IngrediantSpreader : Ingredient
                 Debug.Log("Trying to validate interaction with quest");
             }
             garliced = true;
+            SpreadedIngredient spreadedIngredient = GetComponent<SpreadedIngredient>();
+            if (spreadedIngredient != null)
+            {
+                spreadedIngredient.OnInteractionEnd(ToolType.Garlic);
+            }
         }
     }
 
