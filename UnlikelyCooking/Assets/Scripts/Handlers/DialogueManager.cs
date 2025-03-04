@@ -149,6 +149,8 @@ public class DialogueManager : MonoBehaviour
                 return "DoneSpread";
             case RecipeInteractionType.WatchMemory:
                 return "WatchMemory";
+            case RecipeInteractionType.MeasuringCupFilledLem:
+                return "ErrorMeasuring";
             default:
                 return "ErrorGeneric";
         }

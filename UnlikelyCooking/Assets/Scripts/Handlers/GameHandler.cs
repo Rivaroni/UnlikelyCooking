@@ -18,7 +18,10 @@ public class GameHandler : MonoBehaviour
         Level2,
         Level3,
         GameOver,
-        Credits
+        Credits,
+        Memory2,
+        Memory3,
+        Level4,
     }
 
     private readonly Dictionary<GameScene, string> sceneNames = new Dictionary<GameScene, string>()
@@ -29,7 +32,10 @@ public class GameHandler : MonoBehaviour
         { GameScene.Level2, "KbbqScene" },
         { GameScene.Level3, "TamalesScene" },
         { GameScene.GameOver, "GameOver" },
-        { GameScene.Credits, "Credits" }
+        { GameScene.Credits, "Credits" },
+        { GameScene.Memory2, "TamalesMemory" },
+        { GameScene.Level4, "CocktailScene" },
+        { GameScene.Memory3, "CocktailMemory" },
     };
 
     public enum GameState

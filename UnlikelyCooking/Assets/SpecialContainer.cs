@@ -75,6 +75,7 @@ public class SpecialContainer : Ingredient
         if (currentStep == null)
             return false;
 
+
         foreach (var interaction in currentStep.validInteractions)
         {
             if (interaction.TargetObjectType == InteractiveObjectType.MeasuringCup &&
@@ -83,6 +84,8 @@ public class SpecialContainer : Ingredient
                 return true;
             }
         }
+
+
 
         return false;
     }

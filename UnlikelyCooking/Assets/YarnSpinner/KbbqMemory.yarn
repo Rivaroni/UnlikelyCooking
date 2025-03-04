@@ -6,7 +6,7 @@ tags:
 //Brandon: Why on EARTH are you still attending that class?
 //Alex:I need the GPA boost!
 //Michael:Is everyone finally here? I'm starving!
-Tiffany:Yeah now do we throw the butter or the garlic on first?
+Tiffany: Yeah now do we throw the butter or the garlic on first?
 -> Butter
     <<SetSmudgeResolved "butter" true>>
     Alex: Everyone knows to throw the butter on first.
@@ -14,6 +14,45 @@ Tiffany:Yeah now do we throw the butter or the garlic on first?
 -> Garlic
     Alex: I mean does it even matter.
     Brandon: I dont care just start cooking.
+Michael: Bro pay attention make sure to cook both sides.
+Tiffany: What do I use?
+-> Scissors
+    Alex: Aint no way you just grabbed the scissors.
+-> Tongs
+    <<SetSmudgeResolved "meat" true>>
+    Brandon: The tongs are right next to you tiffany are you blind.
+Michael: It's basically done already remove it before it burns and ask for more rice paper.
+<<SetSmudgeResolved "cook" true>>
 <<set_memory_watched>>
 <<changeScene "KbbqScene">>
+===
+
+title: TamalesMemory
+tags:
+---
+<<wait  3>>
+//Alex: Sorry I took so long, my ethics in radioactive botany class went over time
+//Brandon: Why on EARTH are you still attending that class?
+//Alex:I need the GPA boost!
+//Michael:Is everyone finally here? I'm starving!
+Grandma: Make sure the water is boiling and toss in the corn husks and let them soak!
+Grandma: Sweetie can you grab that for me.
+-> Chicken Broth
+-> A glock
+Grandma: Thank you sweetie, now make sure you when you toss it in the flour to mix it real good.
+Grandma: Nice circular motion like this.
+<<SetSmudgeResolved "mix" true>>
+Grandma: Now that we got this dough what do you think we are going to do with it.
+-> Spread it
+    <<SetSmudgeResolved "spread" true>>
+    Grandma: So smart! Now grab that spoon and spread it on the corn husk.
+-> Eat it
+    Grandma: No silly! Grab that spoon and spread it.
+Grandma: Perfect now make sure to fold it tight. Fold it up then down then finally fold it over to the left!
+Grandma: Where you even listening to me young man?
+-> Down,Up,Left
+-> Up,Down,Left
+    <<SetSmudgeResolved "fold" true>>
+<<set_memory_watched>>
+<<changeScene "TamalesScene">>
 ===
