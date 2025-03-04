@@ -7,6 +7,7 @@ public class SpreadedIngredient : Tool
     private bool isReturning = false;
     private bool canInteract = true;
     private bool hasBeenUsed = false;
+    public ParticleSystem usingParticles;
 
     public override bool CanInteract(ToolType currentTool)
     {
@@ -27,11 +28,17 @@ public class SpreadedIngredient : Tool
     public override void OnUseStart()
     {
         spriteRenderer.sprite = sprites.usingToolSprite;
+
+        if (usingParticles != null)
+            usingParticles.Play();
     }
 
     public override void OnUseEnd()
     {
         spriteRenderer.sprite = sprites.usingToolSprite;
+
+        if (usingParticles != null)
+            usingParticles.Stop(false, ParticleSystemStopBehavior.StopEmitting);
     }
 
     public void OnSpread(GameObject target)
