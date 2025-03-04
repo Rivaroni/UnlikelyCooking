@@ -151,7 +151,7 @@ Transform:
   m_GameObject: {fileID: 15686209}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -6.47, y: -2.46, z: 0}
+  m_LocalPosition: {x: 1.39, y: -1.08, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -236,8 +236,8 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 1
-  m_Sprite: {fileID: 21300000, guid: e7ac0099930f0414c8caf8c88c29c06a, type: 3}
+  m_SortingOrder: 0
+  m_Sprite: {fileID: 439588280, guid: 020a05ac2e7d944aa9bf70302790b6fd, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -302,14 +302,14 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 5.12, y: 5.12}
+    oldSize: {x: 3.84, y: 3.11}
     newSize: {x: 5.12, y: 5.12}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 5.12, y: 5.12}
+  m_Size: {x: 3.84, y: 3.11}
   m_EdgeRadius: 0
 --- !u!1 &56807683
 GameObject:
@@ -871,6 +871,90 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 53703054ff1120f4cbf1b16344847824, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &151870281
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 151870282}
+  - component: {fileID: 151870286}
+  m_Layer: 6
+  m_Name: CupLid (1)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &151870282
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 151870281}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 3, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 254314105}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!212 &151870286
+SpriteRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 151870281}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_Sprite: {fileID: 439588280, guid: 020a05ac2e7d944aa9bf70302790b6fd, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 5.12, y: 5.12}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_MaskInteraction: 0
+  m_SpriteSortPoint: 0
 --- !u!1 &154906860
 GameObject:
   m_ObjectHideFlags: 0
@@ -882,7 +966,7 @@ GameObject:
   - component: {fileID: 154906861}
   - component: {fileID: 154906865}
   - component: {fileID: 154906864}
-  - component: {fileID: 154906862}
+  - component: {fileID: 154906866}
   m_Layer: 6
   m_Name: Alcohol
   m_TagString: Ingredient
@@ -899,57 +983,12 @@ Transform:
   m_GameObject: {fileID: 154906860}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 5.81, y: 1.48, z: 0}
+  m_LocalPosition: {x: 7.77, y: -0.88, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 303366073}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!61 &154906862
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 154906860}
-  m_Enabled: 1
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_UsedByComposite: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.28, y: 4.2}
-    newSize: {x: 1, y: 1}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  serializedVersion: 2
-  m_Size: {x: 1.28, y: 4.2}
-  m_EdgeRadius: 0
 --- !u!114 &154906864
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -964,8 +1003,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   sprites:
     interactableType: 4
-    defaultSprite: {fileID: 1384177809, guid: e84ca3b68cfd025469ac9e528c332a42, type: 3}
-    defaultSpriteOutline: {fileID: 1760911858, guid: 091d1cce1b192a04b96dbc2dd614d946, type: 3}
+    defaultSprite: {fileID: -251135246, guid: d68ff2429796944f0a87bda7f8d6db3e, type: 3}
+    defaultSpriteOutline: {fileID: -1362735279, guid: e1aeb671b63b847839103cc3927aae0d, type: 3}
     canCook: 0
     cookedSprite: {fileID: 0}
     cookedSpriteOutline: {fileID: 0}
@@ -983,7 +1022,7 @@ MonoBehaviour:
     cutSpriteOutline: {fileID: 0}
     emptySprite: {fileID: 0}
     isTool: 0
-    usingToolSprite: {fileID: 1760911858, guid: 091d1cce1b192a04b96dbc2dd614d946, type: 3}
+    usingToolSprite: {fileID: -1362735279, guid: e1aeb671b63b847839103cc3927aae0d, type: 3}
     isContainer: 0
     stages: []
   toolMotion: {fileID: 11400000, guid: 25abb376290bb3c4b96471182bcb4844, type: 2}
@@ -1028,8 +1067,8 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_Sprite: {fileID: 1384177809, guid: e84ca3b68cfd025469ac9e528c332a42, type: 3}
+  m_SortingOrder: 10
+  m_Sprite: {fileID: -251135246, guid: d68ff2429796944f0a87bda7f8d6db3e, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -1040,6 +1079,51 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!61 &154906866
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 154906860}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.6}
+    oldSize: {x: 4.73, y: 9.99}
+    newSize: {x: 1, y: 1}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  serializedVersion: 2
+  m_Size: {x: 4.73, y: 9.99}
+  m_EdgeRadius: 0
 --- !u!1 &166280433
 GameObject:
   m_ObjectHideFlags: 0
@@ -1310,7 +1394,7 @@ GameObject:
   - component: {fileID: 199911291}
   - component: {fileID: 199911294}
   - component: {fileID: 199911293}
-  - component: {fileID: 199911292}
+  - component: {fileID: 199911295}
   m_Layer: 7
   m_Name: Cup
   m_TagString: Untagged
@@ -1327,57 +1411,12 @@ Transform:
   m_GameObject: {fileID: 199911290}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.24, y: 0.13, z: 0}
+  m_LocalPosition: {x: 4.54, y: 1.02, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 303366073}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!61 &199911292
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 199911290}
-  m_Enabled: 1
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_UsedByComposite: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 5.12, y: 5.12}
-    newSize: {x: 5.12, y: 5.12}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  serializedVersion: 2
-  m_Size: {x: 2.57, y: 4.58}
-  m_EdgeRadius: 0
 --- !u!114 &199911293
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1456,8 +1495,8 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: 85296122d2b88ee45b259eb32525f3ab, type: 3}
+  m_SortingOrder: -2
+  m_Sprite: {fileID: -1462055230, guid: 020a05ac2e7d944aa9bf70302790b6fd, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -1468,6 +1507,51 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!61 &199911295
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 199911290}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 99
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 3.81, y: 6.25}
+    newSize: {x: 5.12, y: 5.12}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  serializedVersion: 2
+  m_Size: {x: 3.81, y: 6.25}
+  m_EdgeRadius: 0
 --- !u!1 &214301395
 GameObject:
   m_ObjectHideFlags: 0
@@ -1495,13 +1579,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 214301395}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -7.88, y: 2.17, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0.64014953, w: 0.7682504}
+  m_LocalPosition: {x: -8.06, y: 3.17, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 594827130}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: -79.606}
 --- !u!61 &214301397
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1538,7 +1622,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 5.12, y: 5.12}
+    oldSize: {x: 2.09, y: 9.29}
     newSize: {x: 0.92, y: 4.19}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -1561,8 +1645,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   sprites:
     interactableType: 4
-    defaultSprite: {fileID: 21300000, guid: 28aed3d4187b04445bb05b78eecd0222, type: 3}
-    defaultSpriteOutline: {fileID: 21300000, guid: 69d3a089a35b651438491df514f9450c, type: 3}
+    defaultSprite: {fileID: 1767718326, guid: 4ab0110b65e424897a2b7ff5540e38b6, type: 3}
+    defaultSpriteOutline: {fileID: 37175404, guid: 377ca6eeae87f418496b47dd0f231f6e, type: 3}
     canCook: 0
     cookedSprite: {fileID: 0}
     cookedSpriteOutline: {fileID: 0}
@@ -1580,7 +1664,7 @@ MonoBehaviour:
     cutSpriteOutline: {fileID: 0}
     emptySprite: {fileID: 0}
     isTool: 0
-    usingToolSprite: {fileID: 21300000, guid: 28aed3d4187b04445bb05b78eecd0222, type: 3}
+    usingToolSprite: {fileID: 1767718326, guid: 4ab0110b65e424897a2b7ff5540e38b6, type: 3}
     isContainer: 0
     stages: []
   toolMotion: {fileID: 11400000, guid: ccf755ff31210334cb41d966c6fe10bf, type: 2}
@@ -1625,8 +1709,8 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: 28aed3d4187b04445bb05b78eecd0222, type: 3}
+  m_SortingOrder: 4
+  m_Sprite: {fileID: 1767718326, guid: 4ab0110b65e424897a2b7ff5540e38b6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -1637,7 +1721,7 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!1 &217831313
+--- !u!1 &254314104
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1645,37 +1729,85 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 217831314}
-  - component: {fileID: 217831315}
-  m_Layer: 6
-  m_Name: CupLid (1)
+  - component: {fileID: 254314105}
+  - component: {fileID: 254314108}
+  - component: {fileID: 254314106}
+  - component: {fileID: 254314109}
+  m_Layer: 7
+  m_Name: ShakeableCup
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &217831314
+  m_IsActive: 0
+--- !u!4 &254314105
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 217831313}
+  m_GameObject: {fileID: 254314104}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 4.54, y: 0.90999997, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1775028996}
+  m_Children:
+  - {fileID: 151870282}
+  m_Father: {fileID: 303366073}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!212 &217831315
+--- !u!61 &254314106
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 254314104}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 99
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 3.81, y: 6.25}
+    newSize: {x: 5.12, y: 5.12}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  serializedVersion: 2
+  m_Size: {x: 3.81, y: 6.25}
+  m_EdgeRadius: 0
+--- !u!212 &254314108
 SpriteRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 217831313}
+  m_GameObject: {fileID: 254314104}
   m_Enabled: 1
   m_CastShadows: 0
   m_ReceiveShadows: 0
@@ -1709,8 +1841,8 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 1
-  m_Sprite: {fileID: 21300000, guid: e7ac0099930f0414c8caf8c88c29c06a, type: 3}
+  m_SortingOrder: -2
+  m_Sprite: {fileID: -1462055230, guid: 020a05ac2e7d944aa9bf70302790b6fd, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -1721,6 +1853,56 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &254314109
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 254314104}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7f45f50e54de4cfda602854c7bea3ed, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  cookingState: 0
+  temperature: 0
+  sprites:
+    interactableType: 1
+    defaultSprite: {fileID: 0}
+    defaultSpriteOutline: {fileID: 0}
+    canCook: 0
+    cookedSprite: {fileID: 0}
+    cookedSpriteOutline: {fileID: 0}
+    burnedSprite: {fileID: 0}
+    burnedSpriteOutline: {fileID: 0}
+    canFlip: 0
+    flippedRawSprite: {fileID: 0}
+    flippedRawSpriteOutline: {fileID: 0}
+    flippedCookedSprite: {fileID: 0}
+    flippedCookedSpriteOutline: {fileID: 0}
+    flippedBurnedSprite: {fileID: 0}
+    flippedBurnedSpriteOutline: {fileID: 0}
+    canOpen: 0
+    cutSprite: {fileID: 0}
+    cutSpriteOutline: {fileID: 0}
+    emptySprite: {fileID: 0}
+    isTool: 0
+    usingToolSprite: {fileID: 0}
+    isContainer: 0
+    stages: []
+  requiredSwipeCount: 6
+  swipeMotions:
+  - {fileID: 11400000, guid: d18b052b09f3c4243a47c17237fa6dbd, type: 2}
+  - {fileID: 11400000, guid: 02f6b7dc32568425cada98840fef2fa1, type: 2}
+  - {fileID: 11400000, guid: d18b052b09f3c4243a47c17237fa6dbd, type: 2}
+  - {fileID: 11400000, guid: 02f6b7dc32568425cada98840fef2fa1, type: 2}
+  - {fileID: 11400000, guid: d18b052b09f3c4243a47c17237fa6dbd, type: 2}
+  - {fileID: 11400000, guid: 02f6b7dc32568425cada98840fef2fa1, type: 2}
+  progressSprites: []
+  completedSprite: {fileID: -1998031840, guid: 020a05ac2e7d944aa9bf70302790b6fd, type: 3}
+  spriteRenderer: {fileID: 254314108}
+  ingredient: {fileID: 0}
 --- !u!1 &267145063
 GameObject:
   m_ObjectHideFlags: 0
@@ -1795,10 +1977,11 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1035374249}
+  - {fileID: 395172808}
   - {fileID: 979674506}
   - {fileID: 154906861}
-  - {fileID: 1775028996}
   - {fileID: 199911291}
+  - {fileID: 254314105}
   - {fileID: 15686210}
   - {fileID: 1440053809}
   m_Father: {fileID: 0}
@@ -2166,6 +2349,90 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &395172807
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 395172808}
+  - component: {fileID: 395172809}
+  m_Layer: 0
+  m_Name: CuttingBoard
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &395172808
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 395172807}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 303366073}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!212 &395172809
+SpriteRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 395172807}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: -99
+  m_Sprite: {fileID: 21300000, guid: 33b8ee81e17254292a20cfb62befc0c3, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 1, y: 1}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_MaskInteraction: 0
+  m_SpriteSortPoint: 0
 --- !u!1 &409780225
 GameObject:
   m_ObjectHideFlags: 0
@@ -2425,7 +2692,9 @@ MonoBehaviour:
   - objectType: 21
     gameObject: {fileID: 154906860}
   - objectType: 16
-    gameObject: {fileID: 1775028992}
+    gameObject: {fileID: 254314104}
+  - objectType: 10
+    gameObject: {fileID: 1714199992}
 --- !u!4 &732303878
 Transform:
   m_ObjectHideFlags: 0
@@ -2548,11 +2817,12 @@ Transform:
   m_GameObject: {fileID: 979674505}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 6.34, y: -2.66, z: 0}
+  m_LocalPosition: {x: -5.8, y: -0.25, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1714199993}
+  - {fileID: 2090385367}
   m_Father: {fileID: 303366073}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!61 &979674507
@@ -2591,7 +2861,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 5.12, y: 5.12}
+    oldSize: {x: 3.41, y: 2.79}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -2641,7 +2911,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: 55ed56298bb34d1479e27fa32430c57c, type: 3}
+  m_Sprite: {fileID: 1649484849, guid: 4ab0110b65e424897a2b7ff5540e38b6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -2666,8 +2936,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   spriteData:
     interactableType: 6
-    defaultSprite: {fileID: 21300000, guid: 55ed56298bb34d1479e27fa32430c57c, type: 3}
-    defaultSpriteOutline: {fileID: 21300000, guid: 727a6a7574c07af4aa2200e10fd17c77, type: 3}
+    defaultSprite: {fileID: 1649484849, guid: 4ab0110b65e424897a2b7ff5540e38b6, type: 3}
+    defaultSpriteOutline: {fileID: 391833198, guid: 377ca6eeae87f418496b47dd0f231f6e, type: 3}
     canCook: 0
     cookedSprite: {fileID: 0}
     cookedSpriteOutline: {fileID: 0}
@@ -2690,8 +2960,10 @@ MonoBehaviour:
     stages: []
   moveOnOpen:
   - {x: 0.82, y: -0.71, z: 0}
+  - {x: 1.45, y: -0.71, z: 0}
   heldIngredients:
   - {fileID: 1714199992}
+  - {fileID: 2090385366}
 --- !u!1 &1035374248
 GameObject:
   m_ObjectHideFlags: 0
@@ -2992,7 +3264,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1756050966768646336, guid: 4cf03d55ccbfc471fa2af7df31d4417d, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -1.69
+      value: 1.99
       objectReference: {fileID: 0}
     - target: {fileID: 1756050966768646336, guid: 4cf03d55ccbfc471fa2af7df31d4417d, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -3498,7 +3770,7 @@ Transform:
   m_GameObject: {fileID: 1440053808}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 2.58, y: -1.37, z: 0}
+  m_LocalPosition: {x: 3.08, y: -3.45, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -3537,18 +3809,18 @@ BoxCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: -0.23604298, y: -0.40890563}
+  m_Offset: {x: 0.114223, y: -0.058639765}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 5.12, y: 5.12}
+    oldSize: {x: 3.44, y: 3.58}
     newSize: {x: 2.57, y: 4.58}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 3.703744, y: 2.8026216}
+  m_Size: {x: 3.7576313, y: 3.5031533}
   m_EdgeRadius: 0
 --- !u!212 &1440053812
 SpriteRenderer:
@@ -3590,8 +3862,8 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: b9632ca353dd1c940bedd460ddfb7468, type: 3}
+  m_SortingOrder: 7
+  m_Sprite: {fileID: -506445703, guid: 4ab0110b65e424897a2b7ff5540e38b6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -3617,8 +3889,8 @@ MonoBehaviour:
   data: {fileID: 11400000, guid: e24e9a5b66f3ef34889ec382d756b33c, type: 2}
   spriteData:
     interactableType: 0
-    defaultSprite: {fileID: 0}
-    defaultSpriteOutline: {fileID: 0}
+    defaultSprite: {fileID: -506445703, guid: 4ab0110b65e424897a2b7ff5540e38b6, type: 3}
+    defaultSpriteOutline: {fileID: -1700006114, guid: 377ca6eeae87f418496b47dd0f231f6e, type: 3}
     canCook: 0
     cookedSprite: {fileID: 0}
     cookedSpriteOutline: {fileID: 0}
@@ -3690,7 +3962,7 @@ SpriteMask:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: b9632ca353dd1c940bedd460ddfb7468, type: 3}
+  m_Sprite: {fileID: 474207319, guid: 38cbc97014d0248579b7536a133c97e2, type: 3}
   m_MaskAlphaCutoff: 0.2
   m_FrontSortingLayerID: 0
   m_BackSortingLayerID: 0
@@ -3726,7 +3998,7 @@ Transform:
   m_GameObject: {fileID: 1541437680}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.2674, y: -2.21, z: 0}
+  m_LocalPosition: {x: 1.02, y: -1.94, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4081,7 +4353,7 @@ Transform:
   m_GameObject: {fileID: 1714199992}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: -0.74, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4123,7 +4395,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 5.12, y: 5.12}
+    oldSize: {x: 2.52, y: 2.6}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -4146,8 +4418,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   sprites:
     interactableType: 4
-    defaultSprite: {fileID: 21300000, guid: 13386bd853fdda84b96e28b3a58c9baa, type: 3}
-    defaultSpriteOutline: {fileID: 21300000, guid: 99160f052ba3b5647b23784464e6ef7d, type: 3}
+    defaultSprite: {fileID: -866361938, guid: 4ab0110b65e424897a2b7ff5540e38b6, type: 3}
+    defaultSpriteOutline: {fileID: 465817572, guid: 377ca6eeae87f418496b47dd0f231f6e, type: 3}
     canCook: 0
     cookedSprite: {fileID: 0}
     cookedSpriteOutline: {fileID: 0}
@@ -4165,7 +4437,7 @@ MonoBehaviour:
     cutSpriteOutline: {fileID: 0}
     emptySprite: {fileID: 0}
     isTool: 0
-    usingToolSprite: {fileID: 21300000, guid: 22f17ae5885c6384db4d262d924e1653, type: 3}
+    usingToolSprite: {fileID: 465817572, guid: 377ca6eeae87f418496b47dd0f231f6e, type: 3}
     isContainer: 0
     stages: []
   toolMotion: {fileID: 11400000, guid: 25abb376290bb3c4b96471182bcb4844, type: 2}
@@ -4211,7 +4483,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: 13386bd853fdda84b96e28b3a58c9baa, type: 3}
+  m_Sprite: {fileID: -866361938, guid: 4ab0110b65e424897a2b7ff5540e38b6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -4222,188 +4494,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!1 &1775028992
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1775028996}
-  - component: {fileID: 1775028995}
-  - component: {fileID: 1775028994}
-  - component: {fileID: 1775028993}
-  m_Layer: 7
-  m_Name: ShakeableCup
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 0
---- !u!114 &1775028993
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1775028992}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f7f45f50e54de4cfda602854c7bea3ed, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  cookingState: 0
-  temperature: 0
-  sprites:
-    interactableType: 1
-    defaultSprite: {fileID: 0}
-    defaultSpriteOutline: {fileID: 0}
-    canCook: 0
-    cookedSprite: {fileID: 0}
-    cookedSpriteOutline: {fileID: 0}
-    burnedSprite: {fileID: 0}
-    burnedSpriteOutline: {fileID: 0}
-    canFlip: 0
-    flippedRawSprite: {fileID: 0}
-    flippedRawSpriteOutline: {fileID: 0}
-    flippedCookedSprite: {fileID: 0}
-    flippedCookedSpriteOutline: {fileID: 0}
-    flippedBurnedSprite: {fileID: 0}
-    flippedBurnedSpriteOutline: {fileID: 0}
-    canOpen: 0
-    cutSprite: {fileID: 0}
-    cutSpriteOutline: {fileID: 0}
-    emptySprite: {fileID: 0}
-    isTool: 0
-    usingToolSprite: {fileID: 0}
-    isContainer: 0
-    stages: []
-  requiredSwipeCount: 6
-  swipeMotions:
-  - {fileID: 11400000, guid: d18b052b09f3c4243a47c17237fa6dbd, type: 2}
-  - {fileID: 11400000, guid: 02f6b7dc32568425cada98840fef2fa1, type: 2}
-  - {fileID: 11400000, guid: d18b052b09f3c4243a47c17237fa6dbd, type: 2}
-  - {fileID: 11400000, guid: 02f6b7dc32568425cada98840fef2fa1, type: 2}
-  - {fileID: 11400000, guid: d18b052b09f3c4243a47c17237fa6dbd, type: 2}
-  - {fileID: 11400000, guid: 02f6b7dc32568425cada98840fef2fa1, type: 2}
-  progressSprites: []
-  completedSprite: {fileID: 21300000, guid: 065a3566166c24b55af34a7e9c46cb4b, type: 3}
-  spriteRenderer: {fileID: 1775028995}
-  ingredient: {fileID: 0}
---- !u!61 &1775028994
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1775028992}
-  m_Enabled: 1
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 99
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_UsedByComposite: 0
-  m_Offset: {x: -0.11518359, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 5.12, y: 5.12}
-    newSize: {x: 5.12, y: 5.12}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  serializedVersion: 2
-  m_Size: {x: 2.8003674, y: 4.58}
-  m_EdgeRadius: 0
---- !u!212 &1775028995
-SpriteRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1775028992}
-  m_Enabled: 1
-  m_CastShadows: 0
-  m_ReceiveShadows: 0
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 0
-  m_RayTraceProcedural: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 0
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: 85296122d2b88ee45b259eb32525f3ab, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 0
-  m_FlipY: 0
-  m_DrawMode: 0
-  m_Size: {x: 5.12, y: 5.12}
-  m_AdaptiveModeThreshold: 0.5
-  m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
-  m_MaskInteraction: 0
-  m_SpriteSortPoint: 0
---- !u!4 &1775028996
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1775028992}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.24, y: 0.13, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 217831314}
-  m_Father: {fileID: 303366073}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1802024236
 GameObject:
   m_ObjectHideFlags: 0
@@ -4498,7 +4588,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1849179728
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5125,6 +5215,175 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!1 &2090385366
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2090385367}
+  - component: {fileID: 2090385370}
+  - component: {fileID: 2090385369}
+  - component: {fileID: 2090385368}
+  m_Layer: 6
+  m_Name: CutLemon (1)
+  m_TagString: Ingredient
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!4 &2090385367
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2090385366}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.9399996, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 979674506}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!61 &2090385368
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2090385366}
+  m_Enabled: 0
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 2.08, y: 2.45}
+    newSize: {x: 1, y: 1}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  serializedVersion: 2
+  m_Size: {x: 3.26, y: 3.14}
+  m_EdgeRadius: 0
+--- !u!114 &2090385369
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2090385366}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b603af9d923147fb9ae2bd307a20595, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  sprites:
+    interactableType: 4
+    defaultSprite: {fileID: 21300000, guid: 13386bd853fdda84b96e28b3a58c9baa, type: 3}
+    defaultSpriteOutline: {fileID: 21300000, guid: 99160f052ba3b5647b23784464e6ef7d, type: 3}
+    canCook: 0
+    cookedSprite: {fileID: 0}
+    cookedSpriteOutline: {fileID: 0}
+    burnedSprite: {fileID: 0}
+    burnedSpriteOutline: {fileID: 0}
+    canFlip: 0
+    flippedRawSprite: {fileID: 0}
+    flippedRawSpriteOutline: {fileID: 0}
+    flippedCookedSprite: {fileID: 0}
+    flippedCookedSpriteOutline: {fileID: 0}
+    flippedBurnedSprite: {fileID: 0}
+    flippedBurnedSpriteOutline: {fileID: 0}
+    canOpen: 0
+    cutSprite: {fileID: 0}
+    cutSpriteOutline: {fileID: 0}
+    emptySprite: {fileID: 0}
+    isTool: 0
+    usingToolSprite: {fileID: 21300000, guid: 22f17ae5885c6384db4d262d924e1653, type: 3}
+    isContainer: 0
+    stages: []
+  toolMotion: {fileID: 11400000, guid: 25abb376290bb3c4b96471182bcb4844, type: 2}
+  toolType: 8
+--- !u!212 &2090385370
+SpriteRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2090385366}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_Sprite: {fileID: -1934510106, guid: 4ab0110b65e424897a2b7ff5540e38b6, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 1, y: 1}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_MaskInteraction: 0
+  m_SpriteSortPoint: 0
 --- !u!1001 &622133520418385402
 PrefabInstance:
   m_ObjectHideFlags: 0

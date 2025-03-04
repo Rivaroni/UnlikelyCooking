@@ -15,8 +15,8 @@ MonoBehaviour:
   ingredientName: CupLid
   sprites:
     interactableType: 0
-    defaultSprite: {fileID: 21300000, guid: e7ac0099930f0414c8caf8c88c29c06a, type: 3}
-    defaultSpriteOutline: {fileID: 21300000, guid: dd5fb84be275b644085184b979b5717a, type: 3}
+    defaultSprite: {fileID: 439588280, guid: 020a05ac2e7d944aa9bf70302790b6fd, type: 3}
+    defaultSpriteOutline: {fileID: 2050676423, guid: 984d0c2832af749c1a35c09d4f310b87, type: 3}
     canCook: 0
     cookedSprite: {fileID: 0}
     cookedSpriteOutline: {fileID: 0}

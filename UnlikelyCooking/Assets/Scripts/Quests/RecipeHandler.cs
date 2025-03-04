@@ -119,6 +119,10 @@ public class RecipeHandler : MonoBehaviour
                 TryCompleteInteraction(interaction.TargetObject, interaction.InteractionType);
             }
 
+            if(interaction.InteractionType == RecipeInteractionType.DisableCollider){
+                TryCompleteInteraction(interaction.TargetObject, interaction.InteractionType);
+            }
+
             if(interaction.TargetObjectType == InteractiveObjectType.StoveKnob)
             {
                 HeatHandler heat = FindObjectOfType<HeatHandler>();
