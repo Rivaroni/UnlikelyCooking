@@ -1856,6 +1856,7 @@ GameObject:
   - component: {fileID: 370963653}
   - component: {fileID: 370963652}
   - component: {fileID: 370963654}
+  - component: {fileID: 370963655}
   m_Layer: 6
   m_Name: Scissors
   m_TagString: Untagged
@@ -2211,6 +2212,21 @@ PolygonCollider2D:
       - {x: -1.645, y: 0.51}
       - {x: -1.655, y: 0.52}
   m_UseDelaunayMesh: 0
+--- !u!114 &370963655
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 370963649}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e00fc3df0292eb4e947640d565361fe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  comeInFromPos: {x: -0.05, y: 12.3, z: 0}
+  comeInDelay: 0.41
+  comeInDuration: 0.35
 --- !u!1 &409780225
 GameObject:
   m_ObjectHideFlags: 0
@@ -2252,6 +2268,7 @@ GameObject:
   m_Component:
   - component: {fileID: 495849865}
   - component: {fileID: 495849864}
+  - component: {fileID: 495849866}
   m_Layer: 6
   m_Name: GarlicContainer
   m_TagString: Untagged
@@ -2327,6 +2344,21 @@ Transform:
   - {fileID: 354514161}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &495849866
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 495849863}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e00fc3df0292eb4e947640d565361fe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  comeInFromPos: {x: -15.02, y: -3.79, z: 0}
+  comeInDelay: 0.24
+  comeInDuration: 0.59
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -8617,6 +8649,7 @@ GameObject:
   - component: {fileID: 1300995795}
   - component: {fileID: 1300995797}
   - component: {fileID: 1300995798}
+  - component: {fileID: 1300995799}
   m_Layer: 6
   m_Name: Tongs
   m_TagString: Untagged
@@ -8774,6 +8807,21 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 1.76, y: 5.28}
   m_EdgeRadius: 0
+--- !u!114 &1300995799
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1300995794}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e00fc3df0292eb4e947640d565361fe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  comeInFromPos: {x: 14.97, y: 0, z: 0}
+  comeInDelay: 0.39
+  comeInDuration: 0.3
 --- !u!1 &1358305536
 GameObject:
   m_ObjectHideFlags: 0
@@ -14470,6 +14518,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1749591561}
   - component: {fileID: 1749591560}
+  - component: {fileID: 1749591562}
   m_Layer: 6
   m_Name: ButterContainer
   m_TagString: Ingredient
@@ -14545,6 +14594,21 @@ Transform:
   - {fileID: 789382654}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1749591562
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1749591559}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e00fc3df0292eb4e947640d565361fe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  comeInFromPos: {x: -15.11, y: -1.52, z: 0}
+  comeInDelay: 0.29
+  comeInDuration: 0.41
 --- !u!1 &1775456578
 GameObject:
   m_ObjectHideFlags: 0
@@ -19939,6 +20003,7 @@ GameObject:
   - component: {fileID: 1936738831}
   - component: {fileID: 1936738830}
   - component: {fileID: 1936738834}
+  - component: {fileID: 1936738835}
   m_Layer: 6
   m_Name: Meat
   m_TagString: Ingredient
@@ -20220,6 +20285,21 @@ PolygonCollider2D:
       - {x: 0, y: -3.0549998}
       - {x: 0.099999994, y: -3.0149999}
   m_UseDelaunayMesh: 0
+--- !u!114 &1936738835
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1936738828}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e00fc3df0292eb4e947640d565361fe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  comeInFromPos: {x: -6.53, y: 12.68, z: 0}
+  comeInDelay: 0.1
+  comeInDuration: 0.4
 --- !u!1 &1966565528
 GameObject:
   m_ObjectHideFlags: 0
@@ -20627,6 +20707,26 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!1 &2084537329 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 410022407844789759, guid: 4cf03d55ccbfc471fa2af7df31d4417d, type: 3}
+  m_PrefabInstance: {fileID: 7827537162794019118}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2084537335
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2084537329}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e00fc3df0292eb4e947640d565361fe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  comeInFromPos: {x: -13.1, y: 16.76, z: 0}
+  comeInDelay: 0.4
+  comeInDuration: 0.35
 --- !u!1 &2144809350
 GameObject:
   m_ObjectHideFlags: 0
@@ -21116,7 +21216,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 410022407844789759, guid: 4cf03d55ccbfc471fa2af7df31d4417d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2084537335}
   m_SourcePrefab: {fileID: 100100000, guid: 4cf03d55ccbfc471fa2af7df31d4417d, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:

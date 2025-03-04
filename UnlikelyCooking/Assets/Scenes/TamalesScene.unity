@@ -2391,6 +2391,7 @@ GameObject:
   m_Component:
   - component: {fileID: 495849865}
   - component: {fileID: 495849864}
+  - component: {fileID: 495849866}
   m_Layer: 6
   m_Name: ChickenBrothContainer
   m_TagString: Untagged
@@ -2466,6 +2467,21 @@ Transform:
   - {fileID: 1775456582}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &495849866
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 495849863}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e00fc3df0292eb4e947640d565361fe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  comeInFromPos: {x: -0.9, y: -7.48, z: 0}
+  comeInDelay: 0.37
+  comeInDuration: 0.35
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -2982,6 +2998,7 @@ GameObject:
   - component: {fileID: 674373598}
   - component: {fileID: 674373597}
   - component: {fileID: 674373599}
+  - component: {fileID: 674373600}
   m_Layer: 7
   m_Name: MixingBowl
   m_TagString: Untagged
@@ -3137,6 +3154,21 @@ MonoBehaviour:
   mixedSpriteObject: {fileID: 1934858754}
   tempSpriteObject: {fileID: 2050191782}
   emptyBowl: {fileID: 1415748695, guid: 4b04396b9eaed4340b86908c4b1bdc1c, type: 3}
+--- !u!114 &674373600
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 674373595}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e00fc3df0292eb4e947640d565361fe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  comeInFromPos: {x: -6.13, y: -9.16, z: 0}
+  comeInDelay: 0.17
+  comeInDuration: 0.35
 --- !u!1 &726068474
 GameObject:
   m_ObjectHideFlags: 0
@@ -3291,12 +3323,96 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2156942812097086369, guid: 4cf03d55ccbfc471fa2af7df31d4417d, type: 3}
   m_PrefabInstance: {fileID: 1300258737}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1300258740}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9158efe4b89c7334593a209fc8fdb8b1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &805092055
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 805092056}
+  - component: {fileID: 805092057}
+  m_Layer: 7
+  m_Name: PotFront
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &805092056
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 805092055}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1642083321}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!212 &805092057
+SpriteRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 805092055}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: -1
+  m_Sprite: {fileID: 21300000, guid: f8ac2e5c09c25c546b48827decae2402, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 10.93, y: 6.06}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_MaskInteraction: 0
+  m_SpriteSortPoint: 0
 --- !u!114 &847162499 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3577829173346369070, guid: a1808a97a2cb149ed9ea43083691c048, type: 3}
@@ -4000,6 +4116,7 @@ MonoBehaviour:
   toolMotion: {fileID: 11400000, guid: f27b05aaafeeba94198b06b01cfe0d34, type: 2}
   toolType: 4
   heldSprite: {fileID: -63940229, guid: b6af3d885f17f47a39b4d62bd53a6316, type: 3}
+  usingParticles: {fileID: 0}
 --- !u!58 &1167082081
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -4589,7 +4706,10 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4227027384874389096, guid: 4cf03d55ccbfc471fa2af7df31d4417d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 417482518}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 410022407844789759, guid: 4cf03d55ccbfc471fa2af7df31d4417d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1300258741}
   m_SourcePrefab: {fileID: 100100000, guid: 4cf03d55ccbfc471fa2af7df31d4417d, type: 3}
 --- !u!224 &1300258738 stripped
 RectTransform:
@@ -4607,6 +4727,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b8f5d46aaf44b64c9d9fe2cbe5bd5e5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &1300258740 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 410022407844789759, guid: 4cf03d55ccbfc471fa2af7df31d4417d, type: 3}
+  m_PrefabInstance: {fileID: 1300258737}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1300258741
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1300258740}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e00fc3df0292eb4e947640d565361fe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  comeInFromPos: {x: 0, y: 12.28, z: 0}
+  comeInDelay: 0.1
+  comeInDuration: 0.41
 --- !u!1 &1300995794
 GameObject:
   m_ObjectHideFlags: 0
@@ -4922,6 +5062,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1360566670}
   - component: {fileID: 1360566671}
+  - component: {fileID: 1360566672}
   m_Layer: 6
   m_Name: ShreddedChickenContainer
   m_TagString: Untagged
@@ -4997,6 +5138,21 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &1360566672
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1360566669}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e00fc3df0292eb4e947640d565361fe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  comeInFromPos: {x: 0, y: 10.32, z: 0}
+  comeInDelay: 0.23
+  comeInDuration: 0.35
 --- !u!1 &1390567179
 GameObject:
   m_ObjectHideFlags: 0
@@ -10216,6 +10372,7 @@ GameObject:
   - component: {fileID: 1642083320}
   - component: {fileID: 1642083319}
   - component: {fileID: 1642083322}
+  - component: {fileID: 1642083323}
   m_Layer: 7
   m_Name: Pot
   m_TagString: Untagged
@@ -10334,7 +10491,8 @@ Transform:
   m_LocalPosition: {x: 8.47, y: 1.37, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 805092056}
   m_Father: {fileID: 303366073}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!58 &1642083322
@@ -10372,6 +10530,21 @@ CircleCollider2D:
   m_Offset: {x: -1.8442144, y: 0.8718107}
   serializedVersion: 2
   m_Radius: 2.3907986
+--- !u!114 &1642083323
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1642083317}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e00fc3df0292eb4e947640d565361fe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  comeInFromPos: {x: 22.8, y: 1.37, z: 0}
+  comeInDelay: 0.1
+  comeInDuration: 0.35
 --- !u!1 &1663895669
 GameObject:
   m_ObjectHideFlags: 0
@@ -10738,6 +10911,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1749591561}
   - component: {fileID: 1749591560}
+  - component: {fileID: 1749591562}
   m_Layer: 6
   m_Name: MasaFlourContainer
   m_TagString: Ingredient
@@ -10813,6 +10987,21 @@ Transform:
   - {fileID: 1451588602}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1749591562
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1749591559}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e00fc3df0292eb4e947640d565361fe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  comeInFromPos: {x: 1.23, y: -8.03, z: 0}
+  comeInDelay: 0.2
+  comeInDuration: 0.47
 --- !u!1 &1775456578
 GameObject:
   m_ObjectHideFlags: 0
@@ -11262,6 +11451,7 @@ MonoBehaviour:
   toolMotion: {fileID: 11400000, guid: f27b05aaafeeba94198b06b01cfe0d34, type: 2}
   toolType: 4
   heldSprite: {fileID: -63940229, guid: b6af3d885f17f47a39b4d62bd53a6316, type: 3}
+  usingParticles: {fileID: 0}
 --- !u!58 &1934858756
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -11377,6 +11567,7 @@ GameObject:
   - component: {fileID: 1936738831}
   - component: {fileID: 1936738830}
   - component: {fileID: 1936738829}
+  - component: {fileID: 1936738834}
   m_Layer: 6
   m_Name: CornHusk
   m_TagString: Ingredient
@@ -11553,6 +11744,21 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: -66.6}
+--- !u!114 &1936738834
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1936738828}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e00fc3df0292eb4e947640d565361fe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  comeInFromPos: {x: -3.4, y: 12.17, z: 0}
+  comeInDelay: 0.2
+  comeInDuration: 0.35
 --- !u!1 &1966565528
 GameObject:
   m_ObjectHideFlags: 0
@@ -11970,6 +12176,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2050191781}
   - component: {fileID: 2050191782}
+  - component: {fileID: 2050191783}
   m_Layer: 6
   m_Name: MasaDoughContainer
   m_TagString: Untagged
@@ -12045,6 +12252,21 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &2050191783
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2050191780}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e00fc3df0292eb4e947640d565361fe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  comeInFromPos: {x: -8.98, y: -12.48, z: 0}
+  comeInDelay: 0.32
+  comeInDuration: 0.44
 --- !u!1 &2144809350
 GameObject:
   m_ObjectHideFlags: 0

@@ -7,7 +7,7 @@ public class ComerIn : MonoBehaviour
 {
     public Vector3 comeInFromPos;
     public float comeInDelay = 0.2f;
-    public float comeInDuration = 1f;
+    public float comeInDuration = 0.35f;
     private Vector3 ogPosition;
 
     private void Start()
