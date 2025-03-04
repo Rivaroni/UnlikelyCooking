@@ -23,4 +23,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/TamalesMemory.unity
     guid: 0063beb5b6fc245949e3c6797d49587e
+  - enabled: 1
+    path: Assets/Scenes/CocktailMemory.unity
+    guid: ad40fd2cc728e4736bd3650667064dac
   m_configObjects: {}

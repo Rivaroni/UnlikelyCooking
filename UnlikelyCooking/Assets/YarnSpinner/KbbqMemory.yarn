@@ -31,10 +31,6 @@ title: TamalesMemory
 tags:
 ---
 <<wait  3>>
-//Alex: Sorry I took so long, my ethics in radioactive botany class went over time
-//Brandon: Why on EARTH are you still attending that class?
-//Alex:I need the GPA boost!
-//Michael:Is everyone finally here? I'm starving!
 Grandma: Make sure the water is boiling and toss in the corn husks and let them soak!
 Grandma: Sweetie can you grab that for me.
 -> Chicken Broth
@@ -55,4 +51,29 @@ Grandma: Where you even listening to me young man?
     <<SetSmudgeResolved "fold" true>>
 <<set_memory_watched>>
 <<changeScene "TamalesScene">>
+===
+
+title: CocktailMemory
+tags:
+---
+<<wait  3>>
+Luke: I brought vodka bro.
+-> Hell yeah
+-> Vodka is gross bro
+Luke: Man just shut up and suck on a lemon after
+<<SetSmudgeResolved "lemon" true>>
+Luke: Bro are you seriously pouring that shot into a cup?
+Player: Uhm yeah? What else would I do
+Luke: Man dont measure that shit just take it straight from the handle.
+-> Measure it
+    <<SetSmudgeResolved "measure" true>>
+    Player: Nah bro you're insane
+-> Straight from the handle
+    Luke: Oh hell yeah thats what im talking about.
+Luke: Have you ever tried an adios motherfucker before?
+Player: What the hell is that?
+Luke: Just give it a good shake and try it out for yourself
+<<SetSmudgeResolved "shake" true>>
+<<set_memory_watched>>
+<<changeScene "CocktailScene">>
 ===
