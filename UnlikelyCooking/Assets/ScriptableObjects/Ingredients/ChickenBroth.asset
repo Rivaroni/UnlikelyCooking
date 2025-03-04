@@ -15,8 +15,8 @@ MonoBehaviour:
   ingredientName: ChickenBroth
   sprites:
     interactableType: 0
-    defaultSprite: {fileID: 164767281, guid: f07f732576110463f875dceff02e3894, type: 3}
-    defaultSpriteOutline: {fileID: 164767281, guid: f07f732576110463f875dceff02e3894, type: 3}
+    defaultSprite: {fileID: -610091652, guid: 4b04396b9eaed4340b86908c4b1bdc1c, type: 3}
+    defaultSpriteOutline: {fileID: 524774799, guid: b6af3d885f17f47a39b4d62bd53a6316, type: 3}
     canCook: 0
     cookedSprite: {fileID: 0}
     cookedSpriteOutline: {fileID: 0}

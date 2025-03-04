@@ -208,7 +208,7 @@ public abstract class InteractableHandler : MonoBehaviour, IInteractable
 
     public void PlayReturnAnimation()
     {
-        if (currentPosTween != null)
+        if (currentPosTween != null)   
         {
             currentPosTween.Kill();
         }
@@ -216,6 +216,22 @@ public abstract class InteractableHandler : MonoBehaviour, IInteractable
         Sequence returnSequence = DOTween.Sequence();
 
         returnSequence.Append(transform.DOMove(originalPosition, 1f).SetEase(Ease.OutQuad));
+
+        returnSequence.OnComplete(OnReturnAnimationComplete);
+
+        currentPosTween = returnSequence;
+    }
+
+    public void PlayReturnAnimation(float duration)
+    {
+        if (currentPosTween != null)   
+        {
+            currentPosTween.Kill();
+        }
+
+        Sequence returnSequence = DOTween.Sequence();
+
+        returnSequence.Append(transform.DOMove(originalPosition, duration).SetEase(Ease.OutQuad));
 
         returnSequence.OnComplete(OnReturnAnimationComplete);
 

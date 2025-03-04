@@ -15,8 +15,8 @@ MonoBehaviour:
   ingredientName: MasaFlour
   sprites:
     interactableType: 0
-    defaultSprite: {fileID: -2053055042, guid: f07f732576110463f875dceff02e3894, type: 3}
-    defaultSpriteOutline: {fileID: -2053055042, guid: f07f732576110463f875dceff02e3894, type: 3}
+    defaultSprite: {fileID: 1557678007, guid: 4b04396b9eaed4340b86908c4b1bdc1c, type: 3}
+    defaultSpriteOutline: {fileID: -1388450238, guid: b6af3d885f17f47a39b4d62bd53a6316, type: 3}
     canCook: 0
     cookedSprite: {fileID: 0}
     cookedSpriteOutline: {fileID: 0}

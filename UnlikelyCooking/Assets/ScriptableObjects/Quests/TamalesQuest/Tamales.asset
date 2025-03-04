@@ -35,6 +35,7 @@ MonoBehaviour:
         disableObject: 0
         changeSpriteColor: 0
         ignoreHover: 0
+        returnToOrigin: 0
       waitingMessage: 
       waitingSound: {fileID: 0}
     isCompleted: 1
@@ -56,7 +57,7 @@ MonoBehaviour:
   - instruction: Wait for corn husk to soak
     validInteractions:
     - targetObjectType: 11
-      interactionType: 6
+      interactionType: 9
       isCompleted: 0
     enforceOrder: 0
     isWaitingStep: 1
@@ -70,6 +71,7 @@ MonoBehaviour:
         disableObject: 0
         changeSpriteColor: 0
         ignoreHover: 0
+        returnToOrigin: 0
       - targetType: 11
         spriteToChangeTo: {fileID: 0}
         soundEffect: {fileID: 0}
@@ -77,34 +79,7 @@ MonoBehaviour:
         disableObject: 0
         changeSpriteColor: 0
         ignoreHover: 1
-      waitingMessage: 
-      waitingSound: {fileID: 0}
-    isCompleted: 1
-    isHidden: 0
-  - instruction: Remove corn husk
-    validInteractions:
-    - targetObjectType: 11
-      interactionType: 6
-      isCompleted: 1
-    enforceOrder: 0
-    isWaitingStep: 0
-    waitStepData:
-      waitTime: 5
-      stateChangesOnComplete:
-      - targetType: 5
-        spriteToChangeTo: {fileID: 1135778188, guid: a1f6c54454ad08d478d21316a6d514a7, type: 3}
-        soundEffect: {fileID: 0}
-        enableObject: 0
-        disableObject: 0
-        changeSpriteColor: 0
-        ignoreHover: 0
-      - targetType: 11
-        spriteToChangeTo: {fileID: 0}
-        soundEffect: {fileID: 0}
-        enableObject: 1
-        disableObject: 0
-        changeSpriteColor: 0
-        ignoreHover: 0
+        returnToOrigin: 1
       waitingMessage: 
       waitingSound: {fileID: 0}
     isCompleted: 1
@@ -115,7 +90,7 @@ MonoBehaviour:
     validInteractions:
     - targetObjectType: 12
       interactionType: 5
-      isCompleted: 1
+      isCompleted: 0
     - targetObjectType: 13
       interactionType: 5
       isCompleted: 1
@@ -131,6 +106,7 @@ MonoBehaviour:
         disableObject: 0
         changeSpriteColor: 0
         ignoreHover: 0
+        returnToOrigin: 0
       - targetType: 11
         spriteToChangeTo: {fileID: 0}
         soundEffect: {fileID: 0}
@@ -138,9 +114,10 @@ MonoBehaviour:
         disableObject: 0
         changeSpriteColor: 0
         ignoreHover: 0
+        returnToOrigin: 0
       waitingMessage: 
       waitingSound: {fileID: 0}
-    isCompleted: 1
+    isCompleted: 0
     isHidden: 0
   - instruction: 'Mix into masa dough
 
@@ -148,10 +125,10 @@ MonoBehaviour:
     validInteractions:
     - targetObjectType: 17
       interactionType: 10
-      isCompleted: 1
+      isCompleted: 0
     - targetObjectType: 17
       interactionType: 20
-      isCompleted: 1
+      isCompleted: 0
     enforceOrder: 0
     isWaitingStep: 0
     waitStepData:
@@ -164,6 +141,7 @@ MonoBehaviour:
         disableObject: 0
         changeSpriteColor: 0
         ignoreHover: 0
+        returnToOrigin: 0
       - targetType: 11
         spriteToChangeTo: {fileID: 0}
         soundEffect: {fileID: 0}
@@ -171,15 +149,16 @@ MonoBehaviour:
         disableObject: 0
         changeSpriteColor: 0
         ignoreHover: 0
+        returnToOrigin: 0
       waitingMessage: 
       waitingSound: {fileID: 0}
-    isCompleted: 1
-    isHidden: 0
+    isCompleted: 0
+    isHidden: 1
   - instruction: Spread Masa on Corn Husk
     validInteractions:
     - targetObjectType: 7
       interactionType: 17
-      isCompleted: 1
+      isCompleted: 0
     enforceOrder: 0
     isWaitingStep: 0
     waitStepData:
@@ -192,6 +171,7 @@ MonoBehaviour:
         disableObject: 0
         changeSpriteColor: 0
         ignoreHover: 0
+        returnToOrigin: 0
       - targetType: 11
         spriteToChangeTo: {fileID: 0}
         soundEffect: {fileID: 0}
@@ -199,10 +179,11 @@ MonoBehaviour:
         disableObject: 0
         changeSpriteColor: 0
         ignoreHover: 0
+        returnToOrigin: 0
       waitingMessage: 
       waitingSound: {fileID: 0}
-    isCompleted: 1
-    isHidden: 0
+    isCompleted: 0
+    isHidden: 1
   - instruction: Wait
     validInteractions:
     - targetObjectType: 7
@@ -220,10 +201,11 @@ MonoBehaviour:
         disableObject: 0
         changeSpriteColor: 0
         ignoreHover: 0
+        returnToOrigin: 0
       waitingMessage: 
       waitingSound: {fileID: 0}
-    isCompleted: 1
-    isHidden: 0
+    isCompleted: 0
+    isHidden: 1
   - instruction: Throw chicken on masa dough
     validInteractions:
     - targetObjectType: 8
@@ -241,10 +223,11 @@ MonoBehaviour:
         disableObject: 0
         changeSpriteColor: 0
         ignoreHover: 0
+        returnToOrigin: 0
       waitingMessage: 
       waitingSound: {fileID: 0}
     isCompleted: 0
-    isHidden: 0
+    isHidden: 1
   - instruction: 'Wait
 
 '
@@ -264,6 +247,7 @@ MonoBehaviour:
         disableObject: 0
         changeSpriteColor: 0
         ignoreHover: 0
+        returnToOrigin: 0
       waitingMessage: 
       waitingSound: {fileID: 0}
     isCompleted: 0
@@ -287,6 +271,7 @@ MonoBehaviour:
         disableObject: 0
         changeSpriteColor: 0
         ignoreHover: 0
+        returnToOrigin: 0
       waitingMessage: 
       waitingSound: {fileID: 0}
     isCompleted: 0

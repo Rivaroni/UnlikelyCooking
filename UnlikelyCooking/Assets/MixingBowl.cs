@@ -20,6 +20,8 @@ public class MixingBowl : Container
     public GameObject mixedSpriteObject;
     public SpriteRenderer tempSpriteObject;
 
+    public Sprite emptyBowl;
+
     protected override void Awake()
     {
         base.Awake();
@@ -73,6 +75,10 @@ public class MixingBowl : Container
             {
                 interactionValidator.ValidateInteraction(ingredient.gameObject, RecipeInteractionType.PlaceInBowl);
             }
+            ingredient.ignoreHover = true;
+            ingredient.spriteRenderers.sprite = emptyBowl;
+            ingredient.PlayReturnAnimation();
+
         }
         
         return added;
@@ -155,16 +161,16 @@ public class MixingBowl : Container
         // Specific sprite change logic
         spriteRenderer.sprite = mixedSprite;
 
-        if (containedIngredients != null)
-        {
-            foreach (Ingredient ingredient in containedIngredients)
-            {
-                if (ingredient != null)
-                {
-                    ingredient.gameObject.SetActive(false);
-                 }
-            }
-        }
+        // if (containedIngredients != null)
+        // {
+        //     foreach (Ingredient ingredient in containedIngredients)
+        //     {
+        //         if (ingredient != null)
+        //         {
+        //             ingredient.gameObject.SetActive(false);
+        //         }
+        //     }
+        // }
         
         
         if (interactionValidator != null)
