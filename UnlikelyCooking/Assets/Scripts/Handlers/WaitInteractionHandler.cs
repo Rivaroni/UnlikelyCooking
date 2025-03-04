@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using DG.Tweening;
 
 [System.Serializable]
 public class WaitRecipeStep
@@ -29,6 +30,11 @@ public class WaitInteractionHandler : MonoBehaviour
         public bool changeSpriteColor = false;
         public bool ignoreHover = false;
         public bool returnToOrigin = false;
+        public bool moveToPoint = false;
+
+        public Vector3 targetPosition;
+        public float moveDuration = 1f;
+        public Ease easeType = Ease.OutQuad;
     }
 
     private RecipeHandler recipeHandler;
@@ -181,6 +187,18 @@ public class WaitInteractionHandler : MonoBehaviour
                             }
                             ingredient.spriteRenderers.enabled = true;
                         }
+                    }
+
+                    if (change.moveToPoint)
+                    {
+                        DOTween.Kill(targetObj.transform);
+                        
+                        targetObj.transform.DOMove(change.targetPosition, change.moveDuration)
+                            .SetEase(change.easeType)
+                            .OnComplete(() => {
+                                Debug.Log($"Object {targetObj.name} moved to {change.targetPosition}");
+                                
+                            });
                     }
 
                     if (change.disableObject)
