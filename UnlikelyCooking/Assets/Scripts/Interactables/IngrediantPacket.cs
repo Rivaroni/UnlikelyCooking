@@ -7,12 +7,13 @@ public class IngrediantPacket : Ingredient
 {
     public bool isOpen;
     private bool isEmpty;
+    public ToolType validToolType = ToolType.Scissors;
 
     public override bool CanInteract(ToolType currentTool)
     {
-        if (isOpen && currentTool == ToolType.Scissors)
+        if (isOpen && currentTool == validToolType)
             return false;
-        else if (!isOpen && currentTool == ToolType.Scissors)
+        else if (!isOpen && currentTool == validToolType)
             return true;
 
         return base.CanInteract(currentTool);
@@ -27,7 +28,7 @@ public class IngrediantPacket : Ingredient
                 OnHandInteraction();
                 break;
             case ToolType.Knife:
-                OnKnifeInteraction();
+                OnScissorsInteraction();
                 break;
             case ToolType.Scissors:
                 OnScissorsInteraction();

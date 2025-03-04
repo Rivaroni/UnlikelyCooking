@@ -32,4 +32,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/CocktailMemory.unity
     guid: ad40fd2cc728e4736bd3650667064dac
+  - enabled: 1
+    path: Assets/Scenes/FancyRamenScene.unity
+    guid: 364eda7dda0484be1a108ecc38a49487
   m_configObjects: {}

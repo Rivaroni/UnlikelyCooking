@@ -25,12 +25,19 @@ title: Lvl3Player
 tags:
 ---
 <<wait  2>>
-    Player:Hmmm, how did grandma use to make these...
+    Player: Hmmm, how did grandma use to make these...
 ===
 
 title: Lvl4Player
 tags:
 ---
 <<wait  2>>
-    Player:I could use a drink...
+    Player: I could use a drink...
+===
+
+title: Lvl5Player
+tags:
+---
+<<wait  2>>
+    Player: Let's try something a little more fancy.
 ===

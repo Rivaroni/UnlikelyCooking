@@ -58,6 +58,10 @@ public enum InteractiveObjectType
     CupLid,
     Alc,
     MeasuringCup,
+    SoySauce,
+    Honey,
+    Egg,
+    Veggies,
     // Add all potential objects here
 }
 

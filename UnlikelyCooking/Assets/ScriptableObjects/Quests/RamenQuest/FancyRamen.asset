@@ -1,0 +1,185 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d45225f6988e4129bc21209adc9b160, type: 3}
+  m_Name: FancyRamen
+  m_EditorClassIdentifier: 
+  recipeID: fancyramen
+  recipeTitleText: Fancy Ramen Instructions
+  description: 'Cooking fancy ramen
+
+'
+  steps:
+  - instruction: Boil water
+    validInteractions:
+    - targetObjectType: 6
+      interactionType: 0
+      isCompleted: 1
+    enforceOrder: 0
+    isWaitingStep: 0
+    waitStepData:
+      waitTime: 0
+      stateChangesOnComplete: []
+      waitingMessage: 
+      waitingSound: {fileID: 0}
+    isCompleted: 1
+    isHidden: 0
+  - instruction: Toss soy sauce
+    validInteractions:
+    - targetObjectType: 23
+      interactionType: 4
+      isCompleted: 1
+    enforceOrder: 0
+    isWaitingStep: 0
+    waitStepData:
+      waitTime: 0
+      stateChangesOnComplete: []
+      waitingMessage: 
+      waitingSound: {fileID: 0}
+    isCompleted: 1
+    isHidden: 0
+  - instruction: 'Toss Honey
+
+'
+    validInteractions:
+    - targetObjectType: 24
+      interactionType: 4
+      isCompleted: 1
+    enforceOrder: 0
+    isWaitingStep: 0
+    waitStepData:
+      waitTime: 0
+      stateChangesOnComplete: []
+      waitingMessage: 
+      waitingSound: {fileID: 0}
+    isCompleted: 1
+    isHidden: 0
+  - instruction: Toss seasoning
+    validInteractions:
+    - targetObjectType: 3
+      interactionType: 4
+      isCompleted: 1
+    enforceOrder: 0
+    isWaitingStep: 0
+    waitStepData:
+      waitTime: 0
+      stateChangesOnComplete: []
+      waitingMessage: 
+      waitingSound: {fileID: 0}
+    isCompleted: 1
+    isHidden: 0
+  - instruction: 'Toss noodles in
+
+'
+    validInteractions:
+    - targetObjectType: 4
+      interactionType: 4
+      isCompleted: 1
+    enforceOrder: 0
+    isWaitingStep: 0
+    waitStepData:
+      waitTime: 5
+      stateChangesOnComplete:
+      - targetType: 5
+        spriteToChangeTo: {fileID: -1193683383, guid: 234f14cd5096a9b41a76e54808121e55, type: 3}
+        soundEffect: {fileID: 0}
+        enableObject: 0
+        disableObject: 0
+        changeSpriteColor: 0
+        ignoreHover: 0
+        returnToOrigin: 0
+      waitingMessage: 
+      waitingSound: {fileID: 0}
+    isCompleted: 1
+    isHidden: 0
+  - instruction: 'Wait for noodles to cook
+
+'
+    validInteractions:
+    - targetObjectType: 4
+      interactionType: 9
+      isCompleted: 0
+    enforceOrder: 0
+    isWaitingStep: 1
+    waitStepData:
+      waitTime: 5
+      stateChangesOnComplete:
+      - targetType: 5
+        spriteToChangeTo: {fileID: 1320942209, guid: 855445c7c1d3d7a41945b6133db41b65, type: 3}
+        soundEffect: {fileID: 0}
+        enableObject: 0
+        disableObject: 0
+        changeSpriteColor: 0
+        ignoreHover: 0
+        returnToOrigin: 0
+      - targetType: 17
+        spriteToChangeTo: {fileID: -1193683383, guid: 234f14cd5096a9b41a76e54808121e55, type: 3}
+        soundEffect: {fileID: 0}
+        enableObject: 0
+        disableObject: 0
+        changeSpriteColor: 0
+        ignoreHover: 0
+        returnToOrigin: 0
+      waitingMessage: 
+      waitingSound: {fileID: 0}
+    isCompleted: 1
+    isHidden: 0
+  - instruction: Place cut egg and veggies into bowl
+    validInteractions:
+    - targetObjectType: 25
+      interactionType: 5
+      isCompleted: 1
+    - targetObjectType: 26
+      interactionType: 5
+      isCompleted: 1
+    enforceOrder: 0
+    isWaitingStep: 0
+    waitStepData:
+      waitTime: 5
+      stateChangesOnComplete:
+      - targetType: 5
+        spriteToChangeTo: {fileID: -1193683383, guid: 234f14cd5096a9b41a76e54808121e55, type: 3}
+        soundEffect: {fileID: 0}
+        enableObject: 0
+        disableObject: 0
+        changeSpriteColor: 0
+        ignoreHover: 0
+        returnToOrigin: 0
+      waitingMessage: 
+      waitingSound: {fileID: 0}
+    isCompleted: 1
+    isHidden: 0
+  - instruction: Toss everything together
+    validInteractions:
+    - targetObjectType: 17
+      interactionType: 10
+      isCompleted: 1
+    - targetObjectType: 17
+      interactionType: 20
+      isCompleted: 1
+    enforceOrder: 0
+    isWaitingStep: 0
+    waitStepData:
+      waitTime: 5
+      stateChangesOnComplete:
+      - targetType: 5
+        spriteToChangeTo: {fileID: -1193683383, guid: 234f14cd5096a9b41a76e54808121e55, type: 3}
+        soundEffect: {fileID: 0}
+        enableObject: 0
+        disableObject: 0
+        changeSpriteColor: 0
+        ignoreHover: 0
+        returnToOrigin: 0
+      waitingMessage: 
+      waitingSound: {fileID: 0}
+    isCompleted: 1
+    isHidden: 0
+  completionEventID: credits
