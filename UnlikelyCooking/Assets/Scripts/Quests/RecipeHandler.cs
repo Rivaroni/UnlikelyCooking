@@ -142,6 +142,12 @@ public bool TryCompleteInteraction(GameObject targetObject, RecipeInteractionTyp
                         continue;
                     }
 
+                    if(currentStep.validInteractions[i].InteractionType == RecipeInteractionType.DisableCollider)
+                    {
+                        targetObject.GetComponent<Collider2D>().enabled = false;
+                        continue;
+                    }
+
 
                     if (!currentStep.validInteractions[i].isCompleted)
                     {
@@ -166,6 +172,12 @@ public bool TryCompleteInteraction(GameObject targetObject, RecipeInteractionTyp
             if(interaction.InteractionType == RecipeInteractionType.EnableCollider)
             {
                 targetObject.GetComponent<Collider2D>().enabled = true;
+                continue;
+            }
+
+             if(interaction.InteractionType == RecipeInteractionType.DisableCollider)
+            {
+                targetObject.GetComponent<Collider2D>().enabled = false;
                 continue;
             }
 

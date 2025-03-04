@@ -89,4 +89,5 @@ public enum RecipeInteractionType
     MeasuringCupFilledLem,
     MeasuringCupFilledAlc,
     EnableCollider,
+    DisableCollider,
 }

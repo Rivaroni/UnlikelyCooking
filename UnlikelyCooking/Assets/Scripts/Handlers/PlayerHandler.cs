@@ -24,6 +24,10 @@ public class PlayerHandler : MonoBehaviour
     private MixingBowl currentMixingBowl;
     private bool isPerformingMixing = false;
 
+    // Added for SwipeHandler
+    private SwipeHandler currentSwipeHandler;
+    private bool isPerformingFolding = false;
+
     private void Start()
     {
         if (mainCamera == null)
@@ -75,6 +79,16 @@ public class PlayerHandler : MonoBehaviour
                 return;
             }
 
+            // Added for SwipeHandler
+            if (isPerformingFolding && currentSwipeHandler != null)
+            {
+                if (Input.GetMouseButtonUp(0))
+                {
+                    EndFolding();
+                }
+                return;
+            }
+
             if (Input.GetMouseButtonDown(0))
             {
                 HandleInteraction(mouseWorldPos);
@@ -122,6 +136,18 @@ private void HandleToolMotionInteraction(Vector3 position)
         if (container != null && heldTool != null && heldTool is SpreadedIngredient spreadTool && motionDetector.IsMotionDetected())
         {
             spreadTool.OnSpread(container.gameObject);
+            return;
+        }
+        
+        // Added check for SwipeHandler
+        SwipeHandler swipeHandler = containerHit.collider.GetComponent<SwipeHandler>();
+        if (swipeHandler != null && !swipeHandler.IsComplete() && motionDetector.IsMotionDetected())
+        {
+            // Let the motion detection happen in SwipeHandler's update loop
+            if (!swipeHandler.IsActive())
+            {
+                swipeHandler.StartFolding(currentTool);
+            }
             return;
         }
     }
@@ -206,6 +232,8 @@ private void HandleToolMotionInteraction(Vector3 position)
         if (currentTool == ToolType.Hand)
         {
             CheckForMixingBowl(position);
+            // Added check for SwipeHandler
+            CheckForSwipeHandler(position);
         }
 
         HandInteractCheck(position);
@@ -236,6 +264,31 @@ private void HandleToolMotionInteraction(Vector3 position)
         }
     }
 
+    // New method for SwipeHandler detection
+    private void CheckForSwipeHandler(Vector3 position)
+    {
+        RaycastHit2D hit = Physics2D.Raycast(position, Vector2.zero, 0.1f, containerLayer);
+        if (hit.collider != null)
+        {
+            SwipeHandler swipeHandler = hit.collider.GetComponent<SwipeHandler>();
+            if (swipeHandler != null && !swipeHandler.IsComplete())
+            {
+                // Player clicked on a foldable object with the hand tool
+                currentSwipeHandler = swipeHandler;
+                isPerformingFolding = true;
+                
+                // Start the folding process
+                swipeHandler.StartFolding(currentTool);
+                
+                // Configure motion detector with the swipe motion
+                motionDetector.motionShape = swipeHandler.GetCurrentMotionShape();
+                motionDetector.BeginDetection();
+                
+                Debug.Log("Started folding detection");
+            }
+        }
+    }
+
     private void EndMixing()
     {
         if (currentMixingBowl != null)
@@ -247,6 +300,20 @@ private void HandleToolMotionInteraction(Vector3 position)
         
         currentMixingBowl = null;
         isPerformingMixing = false;
+    }
+
+    // New method for ending folding interaction
+    private void EndFolding()
+    {
+        if (currentSwipeHandler != null)
+        {
+            currentSwipeHandler.EndFolding();
+            motionDetector.EndDetection();
+            Debug.Log("Ended folding");
+        }
+        
+        currentSwipeHandler = null;
+        isPerformingFolding = false;
     }
 
     private void HandInteractCheck(Vector3 position)

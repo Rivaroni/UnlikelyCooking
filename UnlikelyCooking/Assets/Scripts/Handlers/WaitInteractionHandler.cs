@@ -169,9 +169,10 @@ public class WaitInteractionHandler : MonoBehaviour
 
                             if(change.returnToOrigin)
                             {
-                                ingredient.spriteRenderers.sortingOrder -= 5;
+                                
                                 ingredient.PlayReturnAnimation(2f);
                                 ingredient.EnableInteractions(false);
+                                ingredient.spriteRenderers.sortingOrder = 2;
                             }
 
                             if (change.changeSpriteColor)

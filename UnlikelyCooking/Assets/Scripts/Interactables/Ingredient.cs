@@ -152,7 +152,7 @@ public class Ingredient : InteractableHandler
                 col.enabled = true;
                 isBeingDropped = true;
                 PlayDropAnimation();
-                spriteRenderer.sortingOrder -= 5;
+                spriteRenderer.sortingOrder -= 6;
                 break;
             case ToolType.Knife:
                 break;

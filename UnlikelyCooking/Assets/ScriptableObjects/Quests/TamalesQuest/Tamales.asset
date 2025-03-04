@@ -84,6 +84,28 @@ MonoBehaviour:
       waitingSound: {fileID: 0}
     isCompleted: 1
     isHidden: 0
+  - instruction: Enable collider on spreader
+    validInteractions:
+    - targetObjectType: 10
+      interactionType: 25
+      isCompleted: 1
+    enforceOrder: 0
+    isWaitingStep: 0
+    waitStepData:
+      waitTime: 2
+      stateChangesOnComplete:
+      - targetType: 11
+        spriteToChangeTo: {fileID: 618886118, guid: 201452dcdcc904672a86f0a79f67f596, type: 3}
+        soundEffect: {fileID: 0}
+        enableObject: 0
+        disableObject: 0
+        changeSpriteColor: 0
+        ignoreHover: 0
+        returnToOrigin: 0
+      waitingMessage: 
+      waitingSound: {fileID: 0}
+    isCompleted: 1
+    isHidden: 0
   - instruction: 'Add chicken broth and masa flour into mixing bowl
 
 '
@@ -272,6 +294,14 @@ MonoBehaviour:
         changeSpriteColor: 0
         ignoreHover: 0
         returnToOrigin: 0
+      - targetType: 10
+        spriteToChangeTo: {fileID: 0}
+        soundEffect: {fileID: 0}
+        enableObject: 0
+        disableObject: 1
+        changeSpriteColor: 0
+        ignoreHover: 0
+        returnToOrigin: 0
       waitingMessage: 
       waitingSound: {fileID: 0}
     isCompleted: 1
@@ -282,7 +312,7 @@ MonoBehaviour:
     validInteractions:
     - targetObjectType: 16
       interactionType: 19
-      isCompleted: 0
+      isCompleted: 1
     enforceOrder: 0
     isWaitingStep: 0
     waitStepData:
@@ -298,6 +328,54 @@ MonoBehaviour:
         returnToOrigin: 0
       waitingMessage: 
       waitingSound: {fileID: 0}
-    isCompleted: 0
+    isCompleted: 1
+    isHidden: 0
+  - instruction: 'Place in pot
+
+'
+    validInteractions:
+    - targetObjectType: 11
+      interactionType: 4
+      isCompleted: 1
+    enforceOrder: 0
+    isWaitingStep: 0
+    waitStepData:
+      waitTime: 2
+      stateChangesOnComplete:
+      - targetType: 11
+        spriteToChangeTo: {fileID: 618886118, guid: 201452dcdcc904672a86f0a79f67f596, type: 3}
+        soundEffect: {fileID: 0}
+        enableObject: 0
+        disableObject: 0
+        changeSpriteColor: 0
+        ignoreHover: 0
+        returnToOrigin: 0
+      waitingMessage: 
+      waitingSound: {fileID: 0}
+    isCompleted: 1
+    isHidden: 0
+  - instruction: 'Place in pot
+
+'
+    validInteractions:
+    - targetObjectType: 11
+      interactionType: 9
+      isCompleted: 0
+    enforceOrder: 0
+    isWaitingStep: 1
+    waitStepData:
+      waitTime: 0.01
+      stateChangesOnComplete:
+      - targetType: 5
+        spriteToChangeTo: {fileID: 21300000, guid: aa5d654831ab44720a9c6073aae3198c, type: 3}
+        soundEffect: {fileID: 0}
+        enableObject: 0
+        disableObject: 0
+        changeSpriteColor: 0
+        ignoreHover: 0
+        returnToOrigin: 0
+      waitingMessage: 
+      waitingSound: {fileID: 0}
+    isCompleted: 1
     isHidden: 0
   completionEventID: CocktailScene
