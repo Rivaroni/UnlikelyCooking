@@ -13,6 +13,7 @@ public enum FlipMode
 }
 [ExecuteInEditMode]
 public class Book : MonoBehaviour {
+    public UnityEvent onFinishedFlipping;
     public Canvas canvas;
     [SerializeField]
     RectTransform BookPanel;

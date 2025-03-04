@@ -5,6 +5,8 @@ using UnityEngine;
 public class RandomItems : Ingredient
 {
     private LayerMask interactionLayer;
+    public bool doEvent;
+    public UnityEngine.Events.UnityEvent eventToDo;
 
     protected override void Start()
     {
@@ -17,6 +19,13 @@ public class RandomItems : Ingredient
 
     public override void OnHandInteraction()
     {
+        if(doEvent)
+        {
+            eventToDo.Invoke();
+            canInteract = false;
+            return;
+        }
+
         //        Debug.Log("Ingredient picked up");
         col.enabled = false;
         KillTween();

@@ -72,5 +72,11 @@ public class CookbookManager : MonoBehaviour
         }
         isIn = !isIn;
 
+        if(cantReturn)
+        {
+            FindObjectOfType<PlayerHandler>().canInteractWithStuff = false;
+            GetComponent<Canvas>().sortingOrder = 1000;
+            GetComponentInChildren<Book>().GetComponent<CanvasGroup>().blocksRaycasts = true;
+        }
     }
 }
