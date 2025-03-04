@@ -200,6 +200,11 @@ public class InteractionValidator : MonoBehaviour
             if (interaction.TargetObjectType == targetType && 
                 interaction.InteractionType == RecipeInteractionType.FreePlacement)
             {
+                Ingredient ingredient = targetObject.GetComponent<Ingredient>();
+                if(ingredient != null)
+                {
+                    ingredient.EnableInteractions(true);
+                }
                 return true;
             }
         }

@@ -72,13 +72,17 @@ public class GameHandler : MonoBehaviour
         }
     }
 
-
+    public void ResetMemoryRequirement()
+    {
+        RecipeHandler.Instance.requiresMemoryBeforeStart = false;
+    }
 
     private void ChangedActiveScene(Scene current, Scene next)
     {
         playerHandler = FindObjectOfType<PlayerHandler>();
         FindDialogueRunner();
         dialogueRunner.AddCommandHandler<string>("changeScene", ChangeSceneFromString);
+        dialogueRunner.AddCommandHandler("resetMemory", ResetMemoryRequirement);
     }
 
     private void FindDialogueRunner()
@@ -114,6 +118,7 @@ public void ChangeSceneFromString(string scene)
 
 private IEnumerator FadeAndChangeScene(string scene)
 {
+    fadeOverlay = FindObjectOfType<FadeOverlay>();
     if (fadeOverlay != null)
     {
         yield return fadeOverlay.FadeIn(2f);

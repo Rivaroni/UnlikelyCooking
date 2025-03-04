@@ -4,18 +4,14 @@ using UnityEngine;
 
 public class SwipeHandler : Container
 {
-    [Header("Swipe Settings")]
     [SerializeField] private int requiredSwipeCount = 3;
     [SerializeField] private MotionShape[] swipeMotions;
     
-    [Header("Sprites")]
     [SerializeField] private Sprite[] progressSprites;
     [SerializeField] private Sprite completedSprite;
     
-    // Added missing reference
     [SerializeField] private SpriteRenderer spriteRenderer;
     
-    // Added missing references
     private InteractionValidator interactionValidator;
     private RecipeHandler recipeHandler;
     
@@ -30,32 +26,17 @@ public class SwipeHandler : Container
     protected override void Awake()
     {
         base.Awake();
-        Debug.Log("SwipeHandler Awake");
-        // Initialize the spriteRenderer if not set in inspector
         if (spriteRenderer == null)
         {
             spriteRenderer = GetComponent<SpriteRenderer>();
         }
         
-        // Initialize the interactionValidator
         interactionValidator = FindObjectOfType<InteractionValidator>();
         if (interactionValidator == null)
-        {
-            Debug.LogWarning("InteractionValidator component not found in scene");
-        }
         
-        // Initialize the recipeHandler
         recipeHandler = FindObjectOfType<RecipeHandler>();
-        if (recipeHandler == null)
-        {
-            Debug.LogWarning("RecipeHandler component not found in scene");
-        }
         
         motionRecognition = FindObjectOfType<MotionRecognition>();
-        if (motionRecognition == null)
-        {
-            Debug.LogError("MotionRecognition component not found in scene");
-        }
     }
 
     private void Update()
@@ -137,7 +118,6 @@ public class SwipeHandler : Container
         
         UpdateVisual();
         
-        // This is the only place we call the validator - when the folding is complete
         if (interactionValidator != null)
         {
             interactionValidator.ValidateInteraction(gameObject, RecipeInteractionType.Fold);
@@ -154,7 +134,6 @@ public class SwipeHandler : Container
             return;
         }
         
-        // Check if current recipe step expects a Fold interaction for this object
         if (!IsFoldInteractionExpected())
         {
             Debug.Log("Fold interaction not expected in current recipe step");
@@ -215,12 +194,11 @@ public class SwipeHandler : Container
         Debug.Log("Fold interaction not expected");
         return false;
     }
-    // Override to handle the case when a player tries to place an ingredient on this
+
     public override bool AddIngredient(Ingredient ingredient)
     {
-        // We don't actually add ingredients to this container
         Debug.Log("SwipeHandler: Ingredient placement attempted");
-        return false; // Return false so the ingredient stays where it is
+        return false;
     }
 
     public MotionShape GetCurrentMotionShape()

@@ -17,4 +17,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/KbbqMemory.unity
     guid: da6773b55b5294aa0b726c6daf1f7fb0
+  - enabled: 1
+    path: Assets/Scenes/CocktailScene.unity
+    guid: 75dde7d495fd5f0498c2b802ee141220
   m_configObjects: {}

@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using System;
+using UnityEngine.SceneManagement;
 
 public class RecipeHandler : MonoBehaviour
 {
@@ -11,16 +12,17 @@ public class RecipeHandler : MonoBehaviour
 
     private int currentStepIndex = 0;
 
-    //[SerializeField] private string questID;
-    // Memory logic
     [SerializeField] public bool requiresMemoryBeforeStart = false;
-
+    
     private bool memoryWatched = false;
     public bool MemoryWatched 
     { 
         get { return memoryWatched; } 
         set { memoryWatched = value; }
     }
+    
+    private string firstSceneName;
+    [SerializeField] private HashSet<string> visitedScenes = new HashSet<string>();
 
     public event Action<Recipe> OnRecipeStarted;
     public event Action<RecipeStep> OnStepStarted;
@@ -38,18 +40,46 @@ public class RecipeHandler : MonoBehaviour
         {
             Instance = this;
             DontDestroyOnLoad(gameObject);
+            
+            firstSceneName = SceneManager.GetActiveScene().name;
+            visitedScenes.Add(firstSceneName);
+            
+            SceneManager.sceneLoaded += OnSceneLoaded;
         }
         else
         {
             Destroy(gameObject);
         }
     }
+    
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        string currentSceneName = scene.name;
+        
+        bool isFirstTimeInThisScene = !visitedScenes.Contains(currentSceneName);
+        
+        if (currentSceneName != firstSceneName && isFirstTimeInThisScene)
+        {
+            requiresMemoryBeforeStart = true;
+        }
+        else
+        {
+            requiresMemoryBeforeStart = false;
+        }
+        
+        visitedScenes.Add(currentSceneName);
+        
+        Debug.Log($"Scene loaded: {currentSceneName}, First scene: {firstSceneName}, requiresMemoryBeforeStart: {requiresMemoryBeforeStart}");
+    }
+    
+    private void OnDestroy()
+    {
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+    }
 
     void Start()
     {
         waitHandler = WaitInteractionHandler.Instance;
-
-        //StartRecipe(questID);
     }
 
     public void StartRecipe(string recipeID)
@@ -86,124 +116,138 @@ public class RecipeHandler : MonoBehaviour
             if(interaction.InteractionType == RecipeInteractionType.EnableCollider){
                 TryCompleteInteraction(interaction.TargetObject, interaction.InteractionType);
             }
+
+            if(interaction.TargetObjectType == InteractiveObjectType.StoveKnob)
+            {
+                HeatHandler heat = FindObjectOfType<HeatHandler>();
+                if(heat != null)
+                {
+                    float temp = heat.container.GetTemperature();
+                    if(temp > 0)
+                    {
+                        CompleteCurrentStep();
+                    }
+                }
+
+            }
         }
     }
 
-public bool TryCompleteInteraction(GameObject targetObject, RecipeInteractionType interactionType)
-{
-    if (activeRecipe == null || currentStepIndex >= activeRecipe.steps.Count)
+    public bool TryCompleteInteraction(GameObject targetObject, RecipeInteractionType interactionType)
     {
-        return false;
-    }
-
-    RecipeStep currentStep = activeRecipe.steps[currentStepIndex];
-    Debug.Log($"Current step: {currentStep.instruction}");
-    InteractiveObjectType targetType = GetObjectType(targetObject);
-
-    if (targetType == InteractiveObjectType.None)
-    {
-        return false;
-    }
-
-    if (interactionType == RecipeInteractionType.Wait && currentStep.isWaitingStep)
-    {
-        CompleteCurrentStep();
-        return true;
-    }
-
-    if (interactionType == RecipeInteractionType.FreePlacement)
-    {
-        return true;
-    }
-
-    StepInteraction matchingInteraction = currentStep.validInteractions.Find(i =>
-        i.TargetObjectType == targetType &&
-        i.InteractionType == interactionType &&
-        !i.isCompleted);
-
-    if (matchingInteraction != null)
-    {
-        if (currentStep.enforceOrder)
+        if (activeRecipe == null || currentStepIndex >= activeRecipe.steps.Count)
         {
-            int interactionIndex = currentStep.validInteractions.IndexOf(matchingInteraction);
+            return false;
+        }
 
-            if (interactionIndex > 0)
+        RecipeStep currentStep = activeRecipe.steps[currentStepIndex];
+        Debug.Log($"Current step: {currentStep.instruction}");
+        InteractiveObjectType targetType = GetObjectType(targetObject);
+
+        if (targetType == InteractiveObjectType.None)
+        {
+            return false;
+        }
+
+        if (interactionType == RecipeInteractionType.Wait && currentStep.isWaitingStep)
+        {
+            CompleteCurrentStep();
+            return true;
+        }
+
+        if (interactionType == RecipeInteractionType.FreePlacement)
+        {
+            return true;
+        }
+
+        StepInteraction matchingInteraction = currentStep.validInteractions.Find(i =>
+            i.TargetObjectType == targetType &&
+            i.InteractionType == interactionType &&
+            !i.isCompleted);
+
+        if (matchingInteraction != null)
+        {
+            if (currentStep.enforceOrder)
             {
-                for (int i = 0; i < interactionIndex; i++)
+                int interactionIndex = currentStep.validInteractions.IndexOf(matchingInteraction);
+
+                if (interactionIndex > 0)
                 {
-                    if (currentStep.validInteractions[i].InteractionType == RecipeInteractionType.FreePlacement)
+                    for (int i = 0; i < interactionIndex; i++)
                     {
-                        continue;
-                    }
+                        if (currentStep.validInteractions[i].InteractionType == RecipeInteractionType.FreePlacement)
+                        {
+                            continue;
+                        }
 
-                    if(currentStep.validInteractions[i].InteractionType == RecipeInteractionType.EnableCollider)
-                    {
-                        targetObject.GetComponent<Collider2D>().enabled = true;
-                        continue;
-                    }
+                        if(currentStep.validInteractions[i].InteractionType == RecipeInteractionType.EnableCollider)
+                        {
+                            targetObject.GetComponent<Collider2D>().enabled = true;
+                            continue;
+                        }
 
-                    if(currentStep.validInteractions[i].InteractionType == RecipeInteractionType.DisableCollider)
-                    {
-                        targetObject.GetComponent<Collider2D>().enabled = false;
-                        continue;
-                    }
+                        if(currentStep.validInteractions[i].InteractionType == RecipeInteractionType.DisableCollider)
+                        {
+                            targetObject.GetComponent<Collider2D>().enabled = false;
+                            continue;
+                        }
 
 
-                    if (!currentStep.validInteractions[i].isCompleted)
-                    {
-                        Debug.Log($"Interaction order enforced! Need to complete previous interactions first.");
-                        return false;
+                        if (!currentStep.validInteractions[i].isCompleted)
+                        {
+                            Debug.Log($"Interaction order enforced! Need to complete previous interactions first.");
+                            return false;
+                        }
                     }
                 }
             }
-        }
 
-        matchingInteraction.isCompleted = true;
-        OnInteractionCompleted?.Invoke(currentStep, matchingInteraction);
+            matchingInteraction.isCompleted = true;
+            OnInteractionCompleted?.Invoke(currentStep, matchingInteraction);
 
-        bool allInteractionsCompleted = true;
-        foreach (var interaction in currentStep.validInteractions)
-        {
-            if (interaction.InteractionType == RecipeInteractionType.FreePlacement)
+            bool allInteractionsCompleted = true;
+            foreach (var interaction in currentStep.validInteractions)
             {
-                continue;
+                if (interaction.InteractionType == RecipeInteractionType.FreePlacement)
+                {
+                    continue;
+                }
+
+                if(interaction.InteractionType == RecipeInteractionType.EnableCollider)
+                {
+                    targetObject.GetComponent<Collider2D>().enabled = true;
+                    continue;
+                }
+
+                if(interaction.InteractionType == RecipeInteractionType.DisableCollider)
+                {
+                    targetObject.GetComponent<Collider2D>().enabled = false;
+                    continue;
+                }
+
+                if (!interaction.isCompleted)
+                {
+                    allInteractionsCompleted = false;
+                    break;
+                }
             }
 
-            if(interaction.InteractionType == RecipeInteractionType.EnableCollider)
+            if (allInteractionsCompleted)
             {
-                targetObject.GetComponent<Collider2D>().enabled = true;
-                continue;
+                CompleteCurrentStep();
+            }
+            else
+            {
+                Debug.Log("Not yet complete. Some interactions still pending.");
             }
 
-             if(interaction.InteractionType == RecipeInteractionType.DisableCollider)
-            {
-                targetObject.GetComponent<Collider2D>().enabled = false;
-                continue;
-            }
-
-            if (!interaction.isCompleted)
-            {
-                allInteractionsCompleted = false;
-                break;
-            }
-        }
-
-        if (allInteractionsCompleted)
-        {
-            CompleteCurrentStep();
+            return true;
         }
         else
         {
-            Debug.Log("Not yet complete. Some interactions still pending.");
+            return false;
         }
-
-        return true;
     }
-    else
-    {
-        return false;
-    }
-}
 
     private void CompleteCurrentStep()
     {
@@ -341,5 +385,10 @@ public bool TryCompleteInteraction(GameObject targetObject, RecipeInteractionTyp
         {
             recipe.steps[i].isHidden = (i > 0);
         }
+    }
+    
+    public void ResetMemoryRequirement()
+    {
+        requiresMemoryBeforeStart = false;
     }
 }

@@ -116,6 +116,9 @@ public class DialogueManager : MonoBehaviour
 
         if (!dialogueRunner.IsDialogueRunning)
         {
+            if(objectType == InteractiveObjectType.StoveKnob)
+                return;
+
             string nodeName = GetErrorDialogueNode(interactionType, objectType);
             if (!string.IsNullOrEmpty(nodeName))
             {

@@ -3988,7 +3988,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &1272002955
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9922,6 +9922,10 @@ PrefabInstance:
     - target: {fileID: 9118656152190266152, guid: d719c193656f14f98afb92db7bfcfe8d, type: 3}
       propertyPath: fadeOutTime
       value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 9118656152190266152, guid: d719c193656f14f98afb92db7bfcfe8d, type: 3}
+      propertyPath: typewriterEffectSpeed
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 9118656152190266154, guid: d719c193656f14f98afb92db7bfcfe8d, type: 3}
       propertyPath: m_ChildControlWidth

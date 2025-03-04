@@ -1661,6 +1661,7 @@ MonoBehaviour:
     isContainer: 0
     stages: []
   spriteRenderers: {fileID: 0}
+  ignoreHover: 0
 --- !u!212 &345458132
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -2358,6 +2359,7 @@ MonoBehaviour:
     isContainer: 0
     stages: []
   spriteRenderers: {fileID: 0}
+  ignoreHover: 0
   isOpen: 0
 --- !u!212 &595771352
 SpriteRenderer:
@@ -2922,6 +2924,7 @@ MonoBehaviour:
     isContainer: 0
     stages: []
   spriteRenderers: {fileID: 0}
+  ignoreHover: 0
   butterData: {fileID: 11400000, guid: ffc2c384cf0c805438d152e2ed7c69fa, type: 2}
   garlicData: {fileID: 11400000, guid: eb5af93897f79b24d99e4ce3d85b9592, type: 2}
   cookingContainer: {fileID: 0}
@@ -9059,6 +9062,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5370564089333920674, guid: d719c193656f14f98afb92db7bfcfe8d, type: 3}
+      propertyPath: playEveryNthCharacter
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 9118656151778607257, guid: d719c193656f14f98afb92db7bfcfe8d, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -9459,6 +9466,7 @@ MonoBehaviour:
     isContainer: 0
     stages: []
   spriteRenderers: {fileID: 0}
+  ignoreHover: 0
 --- !u!114 &1736497142
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10259,6 +10267,7 @@ MonoBehaviour:
     isContainer: 0
     stages: []
   spriteRenderers: {fileID: 0}
+  ignoreHover: 0
 --- !u!212 &1936738832
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -10893,6 +10902,7 @@ MonoBehaviour:
     isContainer: 0
     stages: []
   spriteRenderers: {fileID: 0}
+  ignoreHover: 0
   isOpen: 0
 --- !u!114 &2144809356
 MonoBehaviour:

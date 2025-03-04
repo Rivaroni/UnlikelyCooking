@@ -1677,6 +1677,7 @@ MonoBehaviour:
     isContainer: 0
     stages: []
   spriteRenderers: {fileID: 0}
+  ignoreHover: 0
 --- !u!212 &345458132
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -1898,7 +1899,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 2
   m_Sprite: {fileID: 1308310038, guid: 9a5e89ff4ab131f4c860cdd3b444d7dd, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -2241,7 +2242,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_Sprite: {fileID: -1068415745, guid: 5ff651dccda6d4d7b809fdf0d5f6e56d, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -2583,6 +2584,7 @@ MonoBehaviour:
     isContainer: 0
     stages: []
   spriteRenderers: {fileID: 0}
+  ignoreHover: 0
   isOpen: 0
 --- !u!212 &595771352
 SpriteRenderer:
@@ -3040,6 +3042,7 @@ MonoBehaviour:
     isContainer: 0
     stages: []
   spriteRenderers: {fileID: 0}
+  ignoreHover: 0
   butterData: {fileID: 11400000, guid: ffc2c384cf0c805438d152e2ed7c69fa, type: 2}
   garlicData: {fileID: 11400000, guid: eb5af93897f79b24d99e4ce3d85b9592, type: 2}
   cookingContainer: {fileID: 0}
@@ -3684,7 +3687,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 2
   m_Sprite: {fileID: 1170292124, guid: 5ff651dccda6d4d7b809fdf0d5f6e56d, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -9106,6 +9109,10 @@ PrefabInstance:
       propertyPath: fadeOutTime
       value: 0.5
       objectReference: {fileID: 0}
+    - target: {fileID: 9118656152190266152, guid: d719c193656f14f98afb92db7bfcfe8d, type: 3}
+      propertyPath: typewriterEffectSpeed
+      value: 30
+      objectReference: {fileID: 0}
     - target: {fileID: 9118656152190266154, guid: d719c193656f14f98afb92db7bfcfe8d, type: 3}
       propertyPath: m_ChildControlWidth
       value: 1
@@ -9561,6 +9568,7 @@ MonoBehaviour:
     isContainer: 0
     stages: []
   spriteRenderers: {fileID: 0}
+  ignoreHover: 0
 --- !u!114 &1736497142
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9681,7 +9689,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_Sprite: {fileID: -1068415745, guid: 5ff651dccda6d4d7b809fdf0d5f6e56d, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -10436,6 +10444,7 @@ MonoBehaviour:
     isContainer: 0
     stages: []
   spriteRenderers: {fileID: 0}
+  ignoreHover: 0
 --- !u!212 &1936738832
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -10476,7 +10485,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_Sprite: {fileID: 417989407, guid: 201452dcdcc904672a86f0a79f67f596, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -11070,6 +11079,7 @@ MonoBehaviour:
     isContainer: 0
     stages: []
   spriteRenderers: {fileID: 0}
+  ignoreHover: 0
   isOpen: 0
 --- !u!114 &2144809356
 MonoBehaviour:
@@ -11484,6 +11494,10 @@ PrefabInstance:
     - target: {fileID: 6026656064750724803, guid: 4cf03d55ccbfc471fa2af7df31d4417d, type: 3}
       propertyPath: m_fontStyle
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7025831865982958353, guid: 4cf03d55ccbfc471fa2af7df31d4417d, type: 3}
+      propertyPath: m_SortingOrder
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 7080735258577094723, guid: 4cf03d55ccbfc471fa2af7df31d4417d, type: 3}
       propertyPath: m_PresetInfoIsWorld

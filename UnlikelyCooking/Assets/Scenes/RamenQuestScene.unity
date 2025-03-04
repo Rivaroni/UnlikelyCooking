@@ -1499,6 +1499,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 3a3714c0f50b34a798b82b8f3b62ee31, type: 2}
   - {fileID: 11400000, guid: 38bb2a820ea784ec9b9b664691e19d0b, type: 2}
   - {fileID: 11400000, guid: b640915a058694b429c4a3d262ce11e6, type: 2}
+  - {fileID: 11400000, guid: fe0a702339a0e4d4ebaa530b83fb82cc, type: 2}
   activeRecipe: {fileID: 0}
   requiresMemoryBeforeStart: 0
 --- !u!4 &323639066
@@ -2200,6 +2201,7 @@ MonoBehaviour:
     isContainer: 0
     stages: []
   spriteRenderers: {fileID: 0}
+  ignoreHover: 0
   isOpen: 0
 --- !u!212 &595771352
 SpriteRenderer:
@@ -3504,6 +3506,10 @@ PrefabInstance:
     - target: {fileID: 7780083014402656888, guid: a1808a97a2cb149ed9ea43083691c048, type: 3}
       propertyPath: m_ChildControlHeight
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7780083014402656890, guid: a1808a97a2cb149ed9ea43083691c048, type: 3}
+      propertyPath: fadeOutTime
+      value: 0.3
       objectReference: {fileID: 0}
     - target: {fileID: 7780083014402656895, guid: a1808a97a2cb149ed9ea43083691c048, type: 3}
       propertyPath: m_SizeDelta.y
@@ -9163,6 +9169,7 @@ MonoBehaviour:
     isContainer: 0
     stages: []
   spriteRenderers: {fileID: 0}
+  ignoreHover: 0
 --- !u!114 &1736497142
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10643,6 +10650,7 @@ MonoBehaviour:
     isContainer: 0
     stages: []
   spriteRenderers: {fileID: 0}
+  ignoreHover: 0
   isOpen: 0
 --- !u!114 &2144809356
 MonoBehaviour:
@@ -11739,6 +11747,7 @@ MonoBehaviour:
   startRot: {x: 0, y: 0, z: 43.78}
   endPos: {x: 0, y: 0, z: 0}
   endRot: {x: 0, y: 0, z: 0}
+  cameBackFromMemory: 0
   tweenDuration: 1
   photobookImageManager: {fileID: 0}
 --- !u!1 &1971008005126466005
@@ -13175,6 +13184,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b8f5d46aaf44b64c9d9fe2cbe5bd5e5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  cookbookManager: {fileID: 0}
   memory: 1
   photoCanvas: {fileID: 2391302044403749972}
   bookCanvas: {fileID: 0}
@@ -14600,7 +14610,7 @@ Canvas:
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 5
+  m_SortingOrder: 20
   m_TargetDisplay: 0
 --- !u!224 &7510895452651847372
 RectTransform:
