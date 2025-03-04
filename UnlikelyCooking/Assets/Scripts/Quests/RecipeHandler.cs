@@ -61,10 +61,12 @@ public class RecipeHandler : MonoBehaviour
         if (currentSceneName != firstSceneName && isFirstTimeInThisScene)
         {
             requiresMemoryBeforeStart = true;
+            memoryWatched = false;
         }
         else
         {
             requiresMemoryBeforeStart = false;
+            memoryWatched = true;
         }
         
         visitedScenes.Add(currentSceneName);

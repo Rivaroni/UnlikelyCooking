@@ -101,7 +101,7 @@ public class InteractionValidator : MonoBehaviour
         {
             bool skipErrorDialog = false;
             
-            if (interactionType == RecipeInteractionType.PlaceInBowl)
+            if (interactionType == RecipeInteractionType.PlaceInBowl || interactionType == RecipeInteractionType.MeasuringCupFilledAlc || interactionType == RecipeInteractionType.MeasuringCupFilledLem)
             {
                 skipErrorDialog = true;
             }

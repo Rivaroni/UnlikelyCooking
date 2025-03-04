@@ -3407,7 +3407,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3037784d7ee02b342a4970af59cd3865, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  data: {fileID: 11400000, guid: e6fcb9f4fbfe95443a749676f4ec07c3, type: 2}
+  data: {fileID: 11400000, guid: e24e9a5b66f3ef34889ec382d756b33c, type: 2}
   spriteData:
     interactableType: 0
     defaultSprite: {fileID: 0}
@@ -3436,7 +3436,7 @@ MonoBehaviour:
   ignoreHover: 0
   fillSprite: {fileID: 1541437682}
   minMaxLemon: {x: 2, y: 4}
-  minMaxAlchohol: {x: 2, y: 4}
+  minMaxAlcohol: {x: 2, y: 4}
   currentlyFilledWith: 0
   lemon: {fileID: 11400000, guid: e24e9a5b66f3ef34889ec382d756b33c, type: 2}
   alcohol: {fileID: 11400000, guid: e6fcb9f4fbfe95443a749676f4ec07c3, type: 2}

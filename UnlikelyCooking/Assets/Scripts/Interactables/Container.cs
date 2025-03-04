@@ -116,6 +116,7 @@ public class Container : MonoBehaviour
             RemoveIngredient(ingredient);
             SpecialContainer container = ingredient.GetComponent<SpecialContainer>();
             container.ResetMeasuringCupFill();
+            return false;
         }
 
         //TODO: add specifal thing if ingredient.name is measuringcup
@@ -148,6 +149,14 @@ public class Container : MonoBehaviour
             RecipeInteractionType interactionType = isMixingBowl ? 
                 RecipeInteractionType.RemoveFromBowl : 
                 RecipeInteractionType.RemoveFromContainer;
+
+            SpecialContainer container = ingredient.gameObject.GetComponent<SpecialContainer>();
+            if(container != null)
+            {
+                container.ResetMeasuringCupFill();
+                return;
+            }
+                
                 
             interactionValidator.ValidateInteraction(ingredient.gameObject, interactionType);
         }

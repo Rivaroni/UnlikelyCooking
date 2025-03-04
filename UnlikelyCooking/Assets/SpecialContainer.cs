@@ -5,28 +5,55 @@ using UnityEngine;
 public class SpecialContainer : Ingredient
 {
     public SpriteRenderer fillSprite;
-    public Vector2 minMaxLemon, minMaxAlchohol; //The min and max amount of alcohol needed to use for the drink, if over max maybe we restart level
+    public Vector2 minMaxLemon, minMaxAlcohol; //The min and max amount of alcohol needed to use for the drink, if over max maybe we restart level
     public ToolType currentlyFilledWith;
     public IngredientData lemon, alcohol;
 
     private float baseFillSpriteY;
     public float currentLemon, currentAlcohol;
 
-    public override bool CanInteract(ToolType currentTool)
+ public override bool CanInteract(ToolType currentTool)
     {
+        if (!IsPartOfActiveRecipe())
+        {
+            return false;
+        }
+
+        RecipeHandler recipeHandler = RecipeHandler.Instance;
+        RecipeStep currentStep = recipeHandler.GetCurrentStep();
+
+
+        bool isValidInteraction = false;
+        RecipeInteractionType expectedInteractionType = RecipeInteractionType.MeasuringCupFilledLem;
+
+        if (currentTool == ToolType.Alcohol)
+        {
+            expectedInteractionType = RecipeInteractionType.MeasuringCupFilledAlc;
+        }
+        else if (currentTool == ToolType.Lemon)
+        {
+            expectedInteractionType = RecipeInteractionType.MeasuringCupFilledLem;
+        }
+
+        foreach (var interaction in currentStep.validInteractions)
+        {
+            if (interaction.TargetObjectType == InteractiveObjectType.MeasuringCup &&
+                interaction.TargetObject == gameObject &&
+                interaction.InteractionType == expectedInteractionType)
+            {
+                isValidInteraction = true;
+                break;
+            }
+        }
+
         bool canPour = currentTool == currentlyFilledWith || currentlyFilledWith == ToolType.Hand;
 
-        if(currentTool == ToolType.Alcohol && canPour)
+        if ((currentTool == ToolType.Alcohol || currentTool == ToolType.Lemon) && canPour && isValidInteraction)
         {
             return true;
         }
 
-        if(currentTool == ToolType.Lemon && canPour)
-        {
-            return true;
-        }
-
-        if(currentTool == ToolType.Hand)
+        if (currentTool == ToolType.Hand)
         {
             return true;
         }
@@ -34,85 +61,135 @@ public class SpecialContainer : Ingredient
         return false;
     }
 
-    public override void OnInteract(ToolType toolUsed)
+    private bool IsPartOfActiveRecipe()
     {
-        if (toolUsed == ToolType.Lemon)
+        RecipeHandler recipeHandler = RecipeHandler.Instance;
+        if (recipeHandler == null)
+            return false;
+
+        Recipe activeRecipe = recipeHandler.GetActiveRecipe();
+        if (activeRecipe == null)
+            return false;
+
+        RecipeStep currentStep = recipeHandler.GetCurrentStep();
+        if (currentStep == null)
+            return false;
+
+        foreach (var interaction in currentStep.validInteractions)
         {
-            currentlyFilledWith = ToolType.Lemon;
-            currentLemon += Time.deltaTime;
-            if(currentLemon > minMaxLemon.x)
+            if (interaction.TargetObjectType == InteractiveObjectType.MeasuringCup &&
+                interaction.TargetObject == gameObject)
             {
-                if (interactionValidator != null)
-                {
-                    interactionValidator.ValidateInteraction(gameObject, RecipeInteractionType.MeasuringCupFilledLem);
-                }
-                Debug.Log("lemon filled measuring cup to min");
+                return true;
             }
-            fillSprite.color = Color.yellow;
-            fillSprite.size = fillSprite.size + Vector2.up * Time.deltaTime;
         }
 
-        if (toolUsed == ToolType.Alcohol)
-        {
-            currentlyFilledWith = ToolType.Alcohol;
-            currentLemon += Time.deltaTime;
-            if(currentLemon > minMaxLemon.x)
-            {
-                if (interactionValidator != null)
-                {
-                    interactionValidator.ValidateInteraction(gameObject, RecipeInteractionType.MeasuringCupFilledAlc);
-                }
-                Debug.Log("alc filled measuring cup to min");
-            }
-            fillSprite.color = Color.red;
-            fillSprite.size = fillSprite.size + Vector2.up * Time.deltaTime;
-        }
-
-        if (toolUsed == ToolType.Hand)
-        {
-            base.OnHandInteraction();
-        }
+        return false;
     }
+
+   public override void OnInteract(ToolType toolUsed)
+{
+    if (!IsPartOfActiveRecipe())
+        return;
+
+    if (toolUsed == ToolType.Lemon)
+    {
+        currentlyFilledWith = ToolType.Lemon;
+        currentLemon += Time.deltaTime;
+        
+        if (currentLemon >= minMaxLemon.x && currentLemon <= minMaxLemon.y)
+        {
+            if (Mathf.Approximately(currentLemon, minMaxLemon.x + Time.deltaTime))
+            {
+                Debug.Log("lemon reached minimum amount");
+            }
+        }
+        else if (currentLemon > minMaxLemon.y)
+        {
+            Debug.Log("lemon exceeded maximum amount!");
+        }
+        
+        fillSprite.color = Color.yellow;
+        fillSprite.size = fillSprite.size + Vector2.up * Time.deltaTime;
+    }
+
+    if (toolUsed == ToolType.Alcohol)
+    {
+        currentlyFilledWith = ToolType.Alcohol;
+        currentAlcohol += Time.deltaTime;
+        
+        if (currentAlcohol >= minMaxAlcohol.x && currentAlcohol <= minMaxAlcohol.y)
+        {
+            if (Mathf.Approximately(currentAlcohol, minMaxAlcohol.x + Time.deltaTime))
+            {
+                Debug.Log("alcohol reached minimum amount");
+            }
+            
+        }
+        else if (currentAlcohol > minMaxAlcohol.y)
+        {
+            Debug.Log("alcohol exceeded maximum amount!");
+        }
+        
+        fillSprite.color = Color.red;
+        fillSprite.size = fillSprite.size + Vector2.up * Time.deltaTime;
+    }
+
+    if (toolUsed == ToolType.Hand)
+    {
+        base.OnHandInteraction();
+    }
+}
+
+public override bool CanSetContainer()
+{
+    if (!IsPartOfActiveRecipe())
+        return false;
+        
+    if (currentlyFilledWith == ToolType.Hand)
+        return false;
+
+    if (currentlyFilledWith == ToolType.Alcohol)
+    {
+        if (currentAlcohol >= minMaxAlcohol.x && currentAlcohol <= minMaxAlcohol.y)
+        {
+            if (interactionValidator != null)
+            {
+                interactionValidator.ValidateInteraction(gameObject, RecipeInteractionType.MeasuringCupFilledAlc);
+            }
+            
+            data = alcohol;
+            currentAlcohol = 0;
+            return true;
+        }
+        return false;
+    }
+
+    if (currentlyFilledWith == ToolType.Lemon)
+    {
+        if (currentLemon >= minMaxLemon.x && currentLemon <= minMaxLemon.y)
+        {
+            if (interactionValidator != null)
+            {
+                interactionValidator.ValidateInteraction(gameObject, RecipeInteractionType.MeasuringCupFilledLem);
+            }
+            
+            data = lemon;
+            currentLemon = 0;
+            return true;
+        }
+        return false;
+    }
+
+    return false;
+}
 
     public void ResetMeasuringCupFill()
     {
         fillSprite.size = new Vector2(fillSprite.size.x, baseFillSpriteY);
         currentLemon = 0f;
+        currentAlcohol = 0f;
         currentlyFilledWith = ToolType.Hand;
-    }
-
-    public override bool CanSetContainer()
-    {
-        // Should return container empty but have added ingrediant to container
-
-        if (currentlyFilledWith == ToolType.Hand)
-            return false;
-
-        if(currentlyFilledWith == ToolType.Alcohol)
-        {
-            if(currentAlcohol > minMaxAlchohol.x && currentAlcohol < minMaxAlchohol.y)
-            {
-                // I don't know what you do here tbh
-                Debug.Log("s");
-                data = alcohol;
-                currentAlcohol = 0;
-                return true;
-            }
-        }
-
-        if (currentlyFilledWith == ToolType.Lemon)
-        {
-            if (currentLemon > minMaxLemon.x && currentLemon < minMaxLemon.y)
-            {
-                // I don't know what you do here tbh
-
-                data = lemon;
-                currentLemon = 0;
-                return true;
-            }
-        }
-
-        return false;
     }
 
     public override void UpdateSprite(bool doHover = false)
