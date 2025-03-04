@@ -62,6 +62,8 @@ public enum InteractiveObjectType
     Honey,
     Egg,
     Veggies,
+    FancyGlass,
+    FancyLemon,
     // Add all potential objects here
 }
 

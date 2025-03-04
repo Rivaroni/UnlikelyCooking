@@ -222,6 +222,22 @@ public abstract class InteractableHandler : MonoBehaviour, IInteractable
         currentPosTween = returnSequence;
     }
 
+    public void PlayReturnAnimationWithPos(Vector3 targetPos)
+    {
+        if (currentPosTween != null)   
+        {
+            currentPosTween.Kill();
+        }
+
+        Sequence returnSequence = DOTween.Sequence();
+
+        returnSequence.Append(transform.DOMove(targetPos, 1f).SetEase(Ease.OutQuad));
+
+        returnSequence.OnComplete(OnReturnAnimationComplete);
+
+        currentPosTween = returnSequence;
+    }
+
     public void PlayReturnAnimation(float duration)
     {
         if (currentPosTween != null)   

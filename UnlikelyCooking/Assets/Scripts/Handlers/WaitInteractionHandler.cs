@@ -189,6 +189,14 @@ public class WaitInteractionHandler : MonoBehaviour
                         }
                     }
 
+                     Ingredient ingredient1 = targetObj.GetComponent<Ingredient>();
+                        if (ingredient1 != null)
+                        {
+                            if (change.ignoreHover)
+                            {
+                                ingredient1.ignoreHover = true;
+                            }
+                        }
                     if (change.moveToPoint)
                     {
                         DOTween.Kill(targetObj.transform);

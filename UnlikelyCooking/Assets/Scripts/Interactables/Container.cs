@@ -111,12 +111,13 @@ public class Container : MonoBehaviour
 
         Debug.Log($"Successfully added {ingredient.name} to container");
 
-        if(ingredient.name == "MeasuringCup")
+        if(ingredient.name == "MeasuringCup" || ingredient.name == "ShakenFullCup")
         {
             Debug.Log("Measuring cup added to container do special logic");
             RemoveIngredient(ingredient);
             SpecialContainer container = ingredient.GetComponent<SpecialContainer>();
-            container.ResetMeasuringCupFill();
+            if(container != null)
+                container.ResetMeasuringCupFill();
             return false;
         }
 

@@ -18,6 +18,9 @@ public class Ingredient : InteractableHandler
     protected bool isReturning; // So you can't flip or interact with a moving object
     public bool ignoreHover = false;
 
+    public bool useTargetPos = false;
+    public Vector3 optionalTargetPos;
+
     public override InteractableType Type
     {
         get { return InteractableType.Ingredient; }
@@ -176,7 +179,10 @@ public class Ingredient : InteractableHandler
         if (currentContainer == null)
         {
             isReturning = true;
-            PlayReturnAnimation();
+            if(useTargetPos)
+                PlayReturnAnimationWithPos(optionalTargetPos);
+            else
+                PlayReturnAnimation();
         }
     }
 

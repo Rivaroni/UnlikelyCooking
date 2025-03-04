@@ -114,7 +114,7 @@ MonoBehaviour:
     validInteractions:
     - targetObjectType: 22
       interactionType: 24
-      isCompleted: 0
+      isCompleted: 1
     enforceOrder: 0
     isWaitingStep: 0
     waitStepData:
@@ -122,13 +122,13 @@ MonoBehaviour:
       stateChangesOnComplete: []
       waitingMessage: 
       waitingSound: {fileID: 0}
-    isCompleted: 0
+    isCompleted: 1
     isHidden: 0
   - instruction: Pour into shaker cup
     validInteractions:
     - targetObjectType: 22
       interactionType: 4
-      isCompleted: 0
+      isCompleted: 1
     enforceOrder: 0
     isWaitingStep: 0
     waitStepData:
@@ -136,8 +136,8 @@ MonoBehaviour:
       stateChangesOnComplete: []
       waitingMessage: 
       waitingSound: {fileID: 0}
-    isCompleted: 0
-    isHidden: 1
+    isCompleted: 1
+    isHidden: 0
   - instruction: Change cup sprite to full
     validInteractions:
     - targetObjectType: 19
@@ -162,8 +162,8 @@ MonoBehaviour:
         easeType: 6
       waitingMessage: 
       waitingSound: {fileID: 0}
-    isCompleted: 0
-    isHidden: 1
+    isCompleted: 1
+    isHidden: 0
   - instruction: 'Remove alc collider
 
 '
@@ -190,8 +190,8 @@ MonoBehaviour:
         easeType: 6
       waitingMessage: 
       waitingSound: {fileID: 0}
-    isCompleted: 0
-    isHidden: 1
+    isCompleted: 1
+    isHidden: 0
   - instruction: Wait for measuring cup
     validInteractions:
     - targetObjectType: 22
@@ -214,15 +214,39 @@ MonoBehaviour:
         targetPosition: {x: 2.27, y: -8.41, z: 0}
         moveDuration: 1
         easeType: 6
+      - targetType: 27
+        spriteToChangeTo: {fileID: 0}
+        soundEffect: {fileID: 0}
+        enableObject: 0
+        disableObject: 0
+        changeSpriteColor: 0
+        ignoreHover: 0
+        returnToOrigin: 0
+        moveToPoint: 1
+        targetPosition: {x: 6.43, y: -2.7, z: 0}
+        moveDuration: 1.5
+        easeType: 6
+      - targetType: 28
+        spriteToChangeTo: {fileID: 0}
+        soundEffect: {fileID: 0}
+        enableObject: 0
+        disableObject: 0
+        changeSpriteColor: 0
+        ignoreHover: 0
+        returnToOrigin: 0
+        moveToPoint: 1
+        targetPosition: {x: -4.94, y: -0.54, z: 0}
+        moveDuration: 1.25
+        easeType: 6
       waitingMessage: 
       waitingSound: {fileID: 0}
-    isCompleted: 0
-    isHidden: 1
+    isCompleted: 1
+    isHidden: 0
   - instruction: Put cup lid on
     validInteractions:
     - targetObjectType: 20
       interactionType: 4
-      isCompleted: 0
+      isCompleted: 1
     enforceOrder: 0
     isWaitingStep: 0
     waitStepData:
@@ -230,8 +254,8 @@ MonoBehaviour:
       stateChangesOnComplete: []
       waitingMessage: 
       waitingSound: {fileID: 0}
-    isCompleted: 0
-    isHidden: 1
+    isCompleted: 1
+    isHidden: 0
   - instruction: 'Wait
 
 '
@@ -282,13 +306,13 @@ MonoBehaviour:
         easeType: 6
       waitingMessage: 
       waitingSound: {fileID: 0}
-    isCompleted: 0
-    isHidden: 1
+    isCompleted: 1
+    isHidden: 0
   - instruction: Shake cup
     validInteractions:
     - targetObjectType: 16
       interactionType: 19
-      isCompleted: 0
+      isCompleted: 1
     enforceOrder: 0
     isWaitingStep: 0
     waitStepData:
@@ -332,8 +356,8 @@ MonoBehaviour:
         easeType: 6
       waitingMessage: 
       waitingSound: {fileID: 0}
-    isCompleted: 0
-    isHidden: 1
+    isCompleted: 1
+    isHidden: 0
   - instruction: 'Wait
 
 '
@@ -384,13 +408,108 @@ MonoBehaviour:
         easeType: 6
       waitingMessage: 
       waitingSound: {fileID: 0}
-    isCompleted: 0
-    isHidden: 1
+    isCompleted: 1
+    isHidden: 0
   - instruction: 'Pour shaker into glass
 
 '
     validInteractions:
     - targetObjectType: 2
+      interactionType: 4
+      isCompleted: 1
+    enforceOrder: 0
+    isWaitingStep: 0
+    waitStepData:
+      waitTime: 0.05
+      stateChangesOnComplete:
+      - targetType: 2
+        spriteToChangeTo: {fileID: 0}
+        soundEffect: {fileID: 0}
+        enableObject: 0
+        disableObject: 1
+        changeSpriteColor: 0
+        ignoreHover: 0
+        returnToOrigin: 0
+        moveToPoint: 0
+        targetPosition: {x: 0, y: 0, z: 0}
+        moveDuration: 1
+        easeType: 6
+      waitingMessage: 
+      waitingSound: {fileID: 0}
+    isCompleted: 1
+    isHidden: 0
+  - instruction: Update shaker sprite
+    validInteractions:
+    - targetObjectType: 2
+      interactionType: 6
+      isCompleted: 1
+    - targetObjectType: 2
+      interactionType: 9
+      isCompleted: 0
+    enforceOrder: 0
+    isWaitingStep: 1
+    waitStepData:
+      waitTime: 0.05
+      stateChangesOnComplete:
+      - targetType: 2
+        spriteToChangeTo: {fileID: -1462055230, guid: 020a05ac2e7d944aa9bf70302790b6fd, type: 3}
+        soundEffect: {fileID: 0}
+        enableObject: 0
+        disableObject: 0
+        changeSpriteColor: 0
+        ignoreHover: 1
+        returnToOrigin: 1
+        moveToPoint: 0
+        targetPosition: {x: 0, y: 0, z: 0}
+        moveDuration: 1
+        easeType: 6
+      waitingMessage: 
+      waitingSound: {fileID: 0}
+    isCompleted: 1
+    isHidden: 0
+  - instruction: 'update sprite
+
+'
+    validInteractions:
+    - targetObjectType: 2
+      interactionType: 9
+      isCompleted: 0
+    enforceOrder: 0
+    isWaitingStep: 1
+    waitStepData:
+      waitTime: 0.05
+      stateChangesOnComplete:
+      - targetType: 2
+        spriteToChangeTo: {fileID: -1462055230, guid: 020a05ac2e7d944aa9bf70302790b6fd, type: 3}
+        soundEffect: {fileID: 0}
+        enableObject: 0
+        disableObject: 0
+        changeSpriteColor: 0
+        ignoreHover: 1
+        returnToOrigin: 0
+        moveToPoint: 0
+        targetPosition: {x: 0, y: 0, z: 0}
+        moveDuration: 1
+        easeType: 6
+      - targetType: 27
+        spriteToChangeTo: {fileID: 1619344573, guid: 2fb03ffc555fb40749762febdba7abe4, type: 3}
+        soundEffect: {fileID: 0}
+        enableObject: 0
+        disableObject: 0
+        changeSpriteColor: 0
+        ignoreHover: 1
+        returnToOrigin: 0
+        moveToPoint: 0
+        targetPosition: {x: 0, y: 0, z: 0}
+        moveDuration: 1
+        easeType: 6
+      waitingMessage: 
+      waitingSound: {fileID: 0}
+    isCompleted: 1
+    isHidden: 0
+  - instruction: Put lemon on glass
+    validInteractions:
+    - targetObjectType: 28
       interactionType: 4
       isCompleted: 0
     enforceOrder: 0
@@ -413,5 +532,5 @@ MonoBehaviour:
       waitingMessage: 
       waitingSound: {fileID: 0}
     isCompleted: 0
-    isHidden: 1
+    isHidden: 0
   completionEventID: Done
