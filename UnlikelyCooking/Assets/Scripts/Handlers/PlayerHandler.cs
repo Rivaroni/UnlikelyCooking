@@ -126,6 +126,39 @@ public class PlayerHandler : MonoBehaviour
         dropTimer -= Time.deltaTime;
     }
 
+    public void StopInteractions()
+    {
+        canInteractWithStuff = false;
+        if (heldIngredient != null)
+        {
+            if (heldIngredient.GetContainer() != null)
+            {
+                heldIngredient.transform.SetParent(null);
+            }
+            heldIngredient.OnInteractionEnd(currentTool);
+            heldIngredient = null;
+
+            return;
+        }
+
+        // Can check here if we hit an ingredient and then see if the ingredient cant be cut or whatever
+        if (heldTool != null)
+        {
+            Debug.Log("Dropped tool current tool: " + currentTool);
+            heldTool.OnInteractionEnd(currentTool);
+            heldTool = null;
+            motionDetector.EndDetection();
+            currentTool = ToolType.Hand;
+
+            return;
+        }
+
+        if (currentHoveredObject != null)
+        {
+            currentHoveredObject.OnHoverExit();
+        }
+    }
+
 private void HandleToolMotionInteraction(Vector3 position)
 {
     RaycastHit2D containerHit = Physics2D.Raycast(position, Vector2.zero, 0.1f, containerLayer);

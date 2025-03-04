@@ -6,6 +6,7 @@ using DG.Tweening;
 public class FireSpriteHandler : MonoBehaviour
 {
     public AnimationCurve customEase;
+    public bool selfUpdate;
 
     public Vector2 scaleLerpBetween;
     public float framesPerSecond;
@@ -19,6 +20,14 @@ public class FireSpriteHandler : MonoBehaviour
     private void Awake()
     {
         transform.localScale = Vector3.zero;
+    }
+
+    private void Update()
+    {
+        if(selfUpdate)
+        {
+            UpdateFire(1);
+        }
     }
 
     public void UpdateFire(float value)
