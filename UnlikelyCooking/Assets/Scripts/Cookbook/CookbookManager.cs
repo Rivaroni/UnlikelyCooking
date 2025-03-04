@@ -14,6 +14,7 @@ public class CookbookManager : MonoBehaviour
     public bool cameBackFromMemory;
 
     public float tweenDuration;
+    public bool cantReturn;
 
     private bool isIn;
 
@@ -56,6 +57,9 @@ public class CookbookManager : MonoBehaviour
 
     public void ToggleInOut()
     {
+        if (isIn && cantReturn)
+            return;
+
         transform.DOKill();
         if(isIn)
         {
@@ -68,5 +72,11 @@ public class CookbookManager : MonoBehaviour
         }
         isIn = !isIn;
 
+        if(cantReturn)
+        {
+            FindObjectOfType<PlayerHandler>().canInteractWithStuff = false;
+            GetComponent<Canvas>().sortingOrder = 1000;
+            GetComponentInChildren<Book>().GetComponent<CanvasGroup>().blocksRaycasts = true;
+        }
     }
 }

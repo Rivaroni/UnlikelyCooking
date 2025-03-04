@@ -15,6 +15,8 @@ public class GameHandler : MonoBehaviour
         MainMenu,
         Level1, 
         Memory1,
+        Eating1,
+        CookbookFound,
         Level2,
         Level3,
         GameOver,
@@ -28,6 +30,8 @@ public class GameHandler : MonoBehaviour
     {
         { GameScene.MainMenu, "MainMenu" },
         { GameScene.Level1, "RamenQuestScene" },
+        { GameScene.Eating1, "RamenEatingScene"},
+        { GameScene.CookbookFound, "FindCookbookScene" },
         { GameScene.Memory1, "KbbqMemory"},
         { GameScene.Level2, "KbbqScene" },
         { GameScene.Level3, "TamalesScene" },
@@ -89,6 +93,7 @@ public class GameHandler : MonoBehaviour
         FindDialogueRunner();
         dialogueRunner.AddCommandHandler<string>("changeScene", ChangeSceneFromString);
         dialogueRunner.AddCommandHandler("resetMemory", ResetMemoryRequirement);
+        CurrentScene = GetCurrentSceneAsEnum();
     }
 
     private void FindDialogueRunner()
@@ -121,6 +126,11 @@ public void ChangeSceneFromString(string scene)
 {
     StartCoroutine(FadeAndChangeScene(scene));
 }
+
+    private void FadeAndChangeSceneEnum(GameScene scene)
+    {
+        StartCoroutine(FadeAndChangeScene(sceneNames[scene]));
+    }
 
 private IEnumerator FadeAndChangeScene(string scene)
 {
@@ -267,13 +277,20 @@ private IEnumerator FadeAndChangeScene(string scene)
         switch (CurrentScene)
         {
             case GameScene.Level1:
-                ChangeScene(GameScene.Level2);
+                FadeAndChangeSceneEnum(GameScene.Eating1);
                 break;
+            case GameScene.Eating1:
+                FadeAndChangeSceneEnum(GameScene.CookbookFound);
+                break;
+            case GameScene.CookbookFound:
+                FadeAndChangeSceneEnum(GameScene.Level2);
+                break;
+
             case GameScene.Level2:
-                ChangeScene(GameScene.Level3);
+                FadeAndChangeSceneEnum(GameScene.Level3);
                 break;
             case GameScene.Level3:
-                ChangeScene(GameScene.Credits);
+                FadeAndChangeSceneEnum(GameScene.Credits);
                 break;
             default:
                 Debug.LogWarning("No next level defined for current scene!");

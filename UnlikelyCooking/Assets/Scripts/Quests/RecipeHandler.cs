@@ -282,7 +282,8 @@ public class RecipeHandler : MonoBehaviour
             if (!string.IsNullOrEmpty(activeRecipe.completionEventID))
             {
                 Debug.Log("Quest Completed");
-                GameHandler.Instance.ChangeSceneFromString(activeRecipe.completionEventID);
+                //GameHandler.Instance.ChangeSceneFromString(activeRecipe.completionEventID);
+                GameHandler.Instance.GoToNextLevel();
                // StartRecipe(activeRecipe.completionEventID);
             }
         }

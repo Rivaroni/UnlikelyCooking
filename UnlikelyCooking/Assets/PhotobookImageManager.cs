@@ -23,7 +23,7 @@ public class PhotobookImageManager : MonoBehaviour
         cam = Camera.main;
         isZooming = false;
 
-        if(cookbookManager.cameBackFromMemory)
+        if(cookbookManager != null && cookbookManager.cameBackFromMemory)
         {
             FlipPhoto();
         }

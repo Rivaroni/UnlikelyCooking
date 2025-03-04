@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
+using DG.Tweening;
 
 public enum CookingState
 {
@@ -212,6 +213,7 @@ public class Container : MonoBehaviour
                 if (mapping.containerSprite != null)
                 {
                     spriteRenderer.sprite = mapping.containerSprite;
+                    //transform.DOPunchScale(Vector3.one * 0.025f, 0.3f);
                 }
                 
                 if (mapping.hideIngredient)

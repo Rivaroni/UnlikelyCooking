@@ -346,10 +346,12 @@ private void HandleToolMotionInteraction(Vector3 position)
 
     private IInteractable DetectInteractable(Vector3 position)
     {
-        RaycastHit2D hit = Physics2D.Raycast(position, Vector2.zero, 0.1f, interactableLayer);
-        if (hit.collider != null)
+        RaycastHit2D[] hit = Physics2D.RaycastAll(position, Vector2.zero, 0.1f, interactableLayer);
+        if (hit.Length > 0)
         {
-            IInteractable interactable = hit.collider.GetComponent<IInteractable>();
+            Transform highestPointTransform = hit[0].transform;
+
+            IInteractable interactable = highestPointTransform.GetComponent<IInteractable>();
             return interactable;
         }
 
