@@ -1759,6 +1759,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!225 &521958331 stripped
+CanvasGroup:
+  m_CorrespondingSourceObject: {fileID: 2827328599042266525, guid: 4cf03d55ccbfc471fa2af7df31d4417d, type: 3}
+  m_PrefabInstance: {fileID: 1256949122}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &577735440
 GameObject:
   m_ObjectHideFlags: 0
@@ -2855,6 +2860,10 @@ PrefabInstance:
       propertyPath: m_BlocksRaycasts
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4038406789428344255, guid: 4cf03d55ccbfc471fa2af7df31d4417d, type: 3}
+      propertyPath: m_RaycastTarget
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4113147153242583754, guid: 4cf03d55ccbfc471fa2af7df31d4417d, type: 3}
       propertyPath: m_AnchoredPosition.x
       value: -4.500001
@@ -2886,6 +2895,90 @@ PrefabInstance:
     - target: {fileID: 8553267647462714294, guid: 4cf03d55ccbfc471fa2af7df31d4417d, type: 3}
       propertyPath: interactable
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8553267647462714294, guid: 4cf03d55ccbfc471fa2af7df31d4417d, type: 3}
+      propertyPath: onFinishedFlipping.m_PersistentCalls.m_Calls.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8553267647462714294, guid: 4cf03d55ccbfc471fa2af7df31d4417d, type: 3}
+      propertyPath: onFinishedFlipping.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 8553267647462714294, guid: 4cf03d55ccbfc471fa2af7df31d4417d, type: 3}
+      propertyPath: onFinishedFlipping.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8553267647462714294, guid: 4cf03d55ccbfc471fa2af7df31d4417d, type: 3}
+      propertyPath: onFinishedFlipping.m_PersistentCalls.m_Calls.Array.data[2].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8553267647462714294, guid: 4cf03d55ccbfc471fa2af7df31d4417d, type: 3}
+      propertyPath: onFinishedFlipping.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 521958331}
+    - target: {fileID: 8553267647462714294, guid: 4cf03d55ccbfc471fa2af7df31d4417d, type: 3}
+      propertyPath: onFinishedFlipping.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 847162499}
+    - target: {fileID: 8553267647462714294, guid: 4cf03d55ccbfc471fa2af7df31d4417d, type: 3}
+      propertyPath: onFinishedFlipping.m_PersistentCalls.m_Calls.Array.data[2].m_Target
+      value: 
+      objectReference: {fileID: 1693331958}
+    - target: {fileID: 8553267647462714294, guid: 4cf03d55ccbfc471fa2af7df31d4417d, type: 3}
+      propertyPath: onFinishedFlipping.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8553267647462714294, guid: 4cf03d55ccbfc471fa2af7df31d4417d, type: 3}
+      propertyPath: onFinishedFlipping.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8553267647462714294, guid: 4cf03d55ccbfc471fa2af7df31d4417d, type: 3}
+      propertyPath: onFinishedFlipping.m_PersistentCalls.m_Calls.Array.data[2].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8553267647462714294, guid: 4cf03d55ccbfc471fa2af7df31d4417d, type: 3}
+      propertyPath: onFinishedFlipping.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: set_interactable
+      objectReference: {fileID: 0}
+    - target: {fileID: 8553267647462714294, guid: 4cf03d55ccbfc471fa2af7df31d4417d, type: 3}
+      propertyPath: onFinishedFlipping.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: StartDialogue
+      objectReference: {fileID: 0}
+    - target: {fileID: 8553267647462714294, guid: 4cf03d55ccbfc471fa2af7df31d4417d, type: 3}
+      propertyPath: onFinishedFlipping.m_PersistentCalls.m_Calls.Array.data[2].m_MethodName
+      value: GoToNextLevel
+      objectReference: {fileID: 0}
+    - target: {fileID: 8553267647462714294, guid: 4cf03d55ccbfc471fa2af7df31d4417d, type: 3}
+      propertyPath: onFinishedFlipping.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: UnityEngine.CanvasGroup, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 8553267647462714294, guid: 4cf03d55ccbfc471fa2af7df31d4417d, type: 3}
+      propertyPath: onFinishedFlipping.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: Yarn.Unity.DialogueRunner, YarnSpinner.Unity
+      objectReference: {fileID: 0}
+    - target: {fileID: 8553267647462714294, guid: 4cf03d55ccbfc471fa2af7df31d4417d, type: 3}
+      propertyPath: onFinishedFlipping.m_PersistentCalls.m_Calls.Array.data[2].m_TargetAssemblyTypeName
+      value: GameHandler, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 8553267647462714294, guid: 4cf03d55ccbfc471fa2af7df31d4417d, type: 3}
+      propertyPath: onFinishedFlipping.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_StringArgument
+      value: finishedFlippingThroughCookbook
+      objectReference: {fileID: 0}
+    - target: {fileID: 8553267647462714294, guid: 4cf03d55ccbfc471fa2af7df31d4417d, type: 3}
+      propertyPath: onFinishedFlipping.m_PersistentCalls.m_Calls.Array.data[2].m_Arguments.m_StringArgument
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8553267647462714294, guid: 4cf03d55ccbfc471fa2af7df31d4417d, type: 3}
+      propertyPath: onFinishedFlipping.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 8553267647462714294, guid: 4cf03d55ccbfc471fa2af7df31d4417d, type: 3}
+      propertyPath: onFinishedFlipping.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 8553267647462714294, guid: 4cf03d55ccbfc471fa2af7df31d4417d, type: 3}
+      propertyPath: onFinishedFlipping.m_PersistentCalls.m_Calls.Array.data[2].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 8725809977104093186, guid: 4cf03d55ccbfc471fa2af7df31d4417d, type: 3}
       propertyPath: m_AnchoredPosition.x

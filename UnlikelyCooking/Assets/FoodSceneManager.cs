@@ -24,5 +24,6 @@ public class FoodSceneManager : MonoBehaviour
     private void FinishedThing()
     {
         timedFinishedEvent.Invoke();
+        GameHandler.Instance.GoToNextLevel();
     }
 }

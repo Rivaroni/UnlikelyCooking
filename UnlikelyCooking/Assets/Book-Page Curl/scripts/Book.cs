@@ -428,11 +428,28 @@ public class Book : MonoBehaviour {
         UpdateSprites();
         UpdatePanels(false);
 
+        if (currentPage >= bookPages.Length - 2)
+        {
+            Debug.Log(currentPage + " " + bookPages.Length);
+            if(onFinishedFlipping != null)
+            {
+                onFinishedFlipping.Invoke();
+                Invoke("FinishedFlippingEvent", 1);
+
+            }
+        }
+
         Shadow.gameObject.SetActive(false);
         ShadowLTR.gameObject.SetActive(false);
         if (OnFlip != null)
             OnFlip.Invoke();
     }
+
+    private void FinishedFlippingEvent()
+    {
+        GameHandler.Instance.GoToNextLevel();
+    }
+
     public void TweenBack()
     {
         if (mode == FlipMode.RightToLeft)

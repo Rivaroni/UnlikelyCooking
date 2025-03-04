@@ -8,6 +8,7 @@ using Yarn.Unity;
 
 public class PhoneInteruptions : MonoBehaviour
 {
+    public int maxTexts;
     public string[] textMessages;
     public Vector2 spacing;
     public Vector2 interuptionsMinMax;
@@ -57,6 +58,13 @@ public class PhoneInteruptions : MonoBehaviour
             currentTextMessage++;
             if (currentTextMessage >= textMessages.Length)
                 currentTextMessage = 0;
+
+            if(pushedTexts.Count >= maxTexts)
+            {
+                pushedTexts[0].GetComponent<CanvasGroup>().DOFade(0, 0.2f);
+                Destroy(pushedTexts[0].gameObject, 0.25f);
+                pushedTexts.RemoveAt(0);
+            }
 
             yield return new WaitForSeconds(Random.Range(interuptionsMinMax.x, interuptionsMinMax.y));
         }

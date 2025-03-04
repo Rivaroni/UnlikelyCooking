@@ -12,6 +12,12 @@ EditorBuildSettings:
     path: Assets/Scenes/KbbqScene.unity
     guid: 8cba0947d562541deb22e9948c8b3e8e
   - enabled: 1
+    path: Assets/Scenes/RamenEatingScene.unity
+    guid: 0bbf999f218963e4c8fff36968c11587
+  - enabled: 1
+    path: Assets/Scenes/FindCookbookScene.unity
+    guid: d99bdaf48761f0741a6723f0a3c06dcf
+  - enabled: 1
     path: Assets/Scenes/TamalesScene.unity
     guid: c6331c074d7df46a6963c70d3c781cc9
   - enabled: 1

@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class Food : MonoBehaviour
 {
+    public float waitForTime;
     public FoodSceneManager foodSceneManager;
     public Sprite[] sprites;
     public float[] foodBiteSizes;
@@ -33,7 +34,7 @@ public class Food : MonoBehaviour
     {
         if (finished || waitFor > 0)
             return;
-        waitFor = 1;
+        waitFor = waitForTime;
         spriteR.sprite = sprites[currentBite];
         foodSceneManager.TookBite(foodBiteSizes[currentBite]);
         currentBite++;
