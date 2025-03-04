@@ -4112,6 +4112,7 @@ GameObject:
   - component: {fileID: 1782967843}
   - component: {fileID: 1782967842}
   - component: {fileID: 1782967844}
+  - component: {fileID: 1782967845}
   m_Layer: 7
   m_Name: FoodRamen
   m_TagString: Untagged
@@ -4246,6 +4247,21 @@ MonoBehaviour:
   - 0.1
   - 0.1
   - -0.25
+--- !u!114 &1782967845
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1782967837}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e00fc3df0292eb4e947640d565361fe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  comeInFromPos: {x: 18.7, y: 0.03, z: 0}
+  comeInDelay: 0.2
+  comeInDuration: 0.5
 --- !u!1 &1802024236
 GameObject:
   m_ObjectHideFlags: 0
@@ -4495,7 +4511,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e2f8e031a69a8a941bd43f0f31cbcf48, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  timer: 3
+  timer: 6
   finishEvent:
     m_PersistentCalls:
       m_Calls:
@@ -5200,6 +5216,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2105784480}
   - component: {fileID: 2105784481}
+  - component: {fileID: 2105784482}
   m_Layer: 0
   m_Name: Phone_0
   m_TagString: Untagged
@@ -5274,6 +5291,21 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &2105784482
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2105784479}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e00fc3df0292eb4e947640d565361fe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  comeInFromPos: {x: -14.29, y: -1.15, z: 0}
+  comeInDelay: 0.2
+  comeInDuration: 0.7
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

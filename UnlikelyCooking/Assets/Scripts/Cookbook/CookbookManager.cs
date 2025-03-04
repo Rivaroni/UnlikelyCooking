@@ -22,28 +22,28 @@ public class CookbookManager : MonoBehaviour
 
     private void Awake()
     {
-        //Check if coming back from memory
-    }
-
-    private void Start()
-    {
-        if(overrideStartPos)
+        if (overrideStartPos)
         {
             startPos = transform.position;
             startRot = transform.rotation.eulerAngles;
-        }else
+        }
+        else
         {
-            if(!cameBackFromMemory)
+            if (!cameBackFromMemory)
             {
                 transform.position = startPos;
                 transform.rotation = Quaternion.Euler(startRot);
-            }else
+            }
+            else
             {
                 transform.position = endPos;
                 transform.rotation = Quaternion.Euler(endRot);
             }
         }
+    }
 
+    private void Start()
+    {
         photobookImageManager = FindObjectOfType<PhotobookImageManager>();
     }
 

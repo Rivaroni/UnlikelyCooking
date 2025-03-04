@@ -22,6 +22,10 @@ public class FadeOverlay : MonoBehaviour
 
     public IEnumerator FadeOut(float time)
     {
+        if (startFadeOut)
+        {
+            GameHandler.Instance.TriggerEverythingComeIn(0.35f);
+        }
         yield return StartCoroutine(Fade(1, 0, time));
     }
 

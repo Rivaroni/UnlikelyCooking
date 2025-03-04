@@ -10,6 +10,7 @@ title: Lvl1Player
 tags:
 ---
 <<wait 8>>
+<<comeIn 0.35>>
 <<fadeOut 3>>
 <<wait 1>>
     Player:Maybe I should try something new one of these days.

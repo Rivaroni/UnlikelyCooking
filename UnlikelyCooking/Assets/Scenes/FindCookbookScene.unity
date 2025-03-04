@@ -822,6 +822,7 @@ MonoBehaviour:
     isContainer: 0
     stages: []
   spriteRenderers: {fileID: 0}
+  ignoreHover: 0
   doEvent: 0
   eventToDo:
     m_PersistentCalls:
@@ -1951,6 +1952,7 @@ MonoBehaviour:
     isContainer: 0
     stages: []
   spriteRenderers: {fileID: 0}
+  ignoreHover: 0
   doEvent: 1
   eventToDo:
     m_PersistentCalls:
@@ -2578,6 +2580,7 @@ MonoBehaviour:
     isContainer: 0
     stages: []
   spriteRenderers: {fileID: 0}
+  ignoreHover: 0
   doEvent: 0
   eventToDo:
     m_PersistentCalls:
@@ -2898,7 +2901,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8553267647462714294, guid: 4cf03d55ccbfc471fa2af7df31d4417d, type: 3}
       propertyPath: onFinishedFlipping.m_PersistentCalls.m_Calls.Array.size
-      value: 2
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 8553267647462714294, guid: 4cf03d55ccbfc471fa2af7df31d4417d, type: 3}
       propertyPath: onFinishedFlipping.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
@@ -2906,11 +2909,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8553267647462714294, guid: 4cf03d55ccbfc471fa2af7df31d4417d, type: 3}
       propertyPath: onFinishedFlipping.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
-      value: 5
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8553267647462714294, guid: 4cf03d55ccbfc471fa2af7df31d4417d, type: 3}
       propertyPath: onFinishedFlipping.m_PersistentCalls.m_Calls.Array.data[2].m_Mode
-      value: 1
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 8553267647462714294, guid: 4cf03d55ccbfc471fa2af7df31d4417d, type: 3}
       propertyPath: onFinishedFlipping.m_PersistentCalls.m_Calls.Array.data[0].m_Target
@@ -2923,7 +2926,7 @@ PrefabInstance:
     - target: {fileID: 8553267647462714294, guid: 4cf03d55ccbfc471fa2af7df31d4417d, type: 3}
       propertyPath: onFinishedFlipping.m_PersistentCalls.m_Calls.Array.data[2].m_Target
       value: 
-      objectReference: {fileID: 1693331958}
+      objectReference: {fileID: 847162499}
     - target: {fileID: 8553267647462714294, guid: 4cf03d55ccbfc471fa2af7df31d4417d, type: 3}
       propertyPath: onFinishedFlipping.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
@@ -2942,11 +2945,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8553267647462714294, guid: 4cf03d55ccbfc471fa2af7df31d4417d, type: 3}
       propertyPath: onFinishedFlipping.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
-      value: StartDialogue
+      value: Stop
       objectReference: {fileID: 0}
     - target: {fileID: 8553267647462714294, guid: 4cf03d55ccbfc471fa2af7df31d4417d, type: 3}
       propertyPath: onFinishedFlipping.m_PersistentCalls.m_Calls.Array.data[2].m_MethodName
-      value: GoToNextLevel
+      value: StartDialogue
       objectReference: {fileID: 0}
     - target: {fileID: 8553267647462714294, guid: 4cf03d55ccbfc471fa2af7df31d4417d, type: 3}
       propertyPath: onFinishedFlipping.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
@@ -2958,7 +2961,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8553267647462714294, guid: 4cf03d55ccbfc471fa2af7df31d4417d, type: 3}
       propertyPath: onFinishedFlipping.m_PersistentCalls.m_Calls.Array.data[2].m_TargetAssemblyTypeName
-      value: GameHandler, Assembly-CSharp
+      value: Yarn.Unity.DialogueRunner, YarnSpinner.Unity
       objectReference: {fileID: 0}
     - target: {fileID: 8553267647462714294, guid: 4cf03d55ccbfc471fa2af7df31d4417d, type: 3}
       propertyPath: onFinishedFlipping.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_StringArgument
@@ -2966,7 +2969,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8553267647462714294, guid: 4cf03d55ccbfc471fa2af7df31d4417d, type: 3}
       propertyPath: onFinishedFlipping.m_PersistentCalls.m_Calls.Array.data[2].m_Arguments.m_StringArgument
-      value: 
+      value: finishedFlippingThroughCookbook
       objectReference: {fileID: 0}
     - target: {fileID: 8553267647462714294, guid: 4cf03d55ccbfc471fa2af7df31d4417d, type: 3}
       propertyPath: onFinishedFlipping.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
@@ -3649,6 +3652,7 @@ MonoBehaviour:
     isContainer: 0
     stages: []
   spriteRenderers: {fileID: 0}
+  ignoreHover: 0
   doEvent: 0
   eventToDo:
     m_PersistentCalls:

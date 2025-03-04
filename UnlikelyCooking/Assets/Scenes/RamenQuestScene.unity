@@ -134,6 +134,7 @@ GameObject:
   - component: {fileID: 52446895}
   - component: {fileID: 52446894}
   - component: {fileID: 52446893}
+  - component: {fileID: 52446897}
   m_Layer: 6
   m_Name: RamenPacket
   m_TagString: Untagged
@@ -290,6 +291,21 @@ Transform:
   - {fileID: 595771348}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &52446897
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 52446892}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e00fc3df0292eb4e947640d565361fe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  comeInFromPos: {x: -8.18, y: 9.28, z: 0}
+  comeInDelay: 0.2
+  comeInDuration: 0.6
 --- !u!1 &56807683
 GameObject:
   m_ObjectHideFlags: 0
@@ -1190,7 +1206,6 @@ Transform:
   - {fileID: 1035374249}
   - {fileID: 726068475}
   - {fileID: 1782967838}
-  - {fileID: 1360040184}
   - {fileID: 982491445}
   - {fileID: 1407993590}
   - {fileID: 625059873}
@@ -1688,6 +1703,7 @@ GameObject:
   - component: {fileID: 580660669}
   - component: {fileID: 580660667}
   - component: {fileID: 580660670}
+  - component: {fileID: 580660671}
   m_Layer: 6
   m_Name: Sisscors
   m_TagString: Untagged
@@ -2043,6 +2059,21 @@ PolygonCollider2D:
       - {x: -1.645, y: 0.51}
       - {x: -1.655, y: 0.52}
   m_UseDelaunayMesh: 0
+--- !u!114 &580660671
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 580660665}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e00fc3df0292eb4e947640d565361fe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  comeInFromPos: {x: -11.26, y: 8.03, z: 0}
+  comeInDelay: 0.3
+  comeInDuration: 0.3
 --- !u!1 &594827128
 GameObject:
   m_ObjectHideFlags: 0
@@ -3720,6 +3751,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1325129880}
   - component: {fileID: 1325129879}
+  - component: {fileID: 1325129881}
   m_Layer: 0
   m_Name: Phone_0
   m_TagString: Untagged
@@ -3794,6 +3826,21 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1325129881
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1325129878}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e00fc3df0292eb4e947640d565361fe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  comeInFromPos: {x: 0, y: 8.79, z: 0}
+  comeInDelay: 0.1
+  comeInDuration: 0.5
 --- !u!1 &1358305536
 GameObject:
   m_ObjectHideFlags: 0
@@ -3955,12 +4002,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1360040183}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 6.36, y: 1.84, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 303366073}
+  m_Father: {fileID: 1782967838}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &1360040185
 SpriteRenderer:
@@ -9245,6 +9292,7 @@ GameObject:
   - component: {fileID: 1782967843}
   - component: {fileID: 1782967841}
   - component: {fileID: 1782967842}
+  - component: {fileID: 1782967844}
   m_Layer: 7
   m_Name: Pot
   m_TagString: Untagged
@@ -9264,7 +9312,8 @@ Transform:
   m_LocalPosition: {x: 6.36, y: 1.84, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1360040184}
   m_Father: {fileID: 303366073}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1782967841
@@ -9401,6 +9450,21 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &1782967844
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1782967837}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e00fc3df0292eb4e947640d565361fe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  comeInFromPos: {x: 19, y: 1.84, z: 0}
+  comeInDelay: 0
+  comeInDuration: 0.4
 --- !u!1 &1802024236
 GameObject:
   m_ObjectHideFlags: 0
@@ -10748,6 +10812,7 @@ GameObject:
   - component: {fileID: 7318814384062652429}
   - component: {fileID: 3207019038719419648}
   - component: {fileID: 1890797003582057455}
+  - component: {fileID: 7373150220366386016}
   m_Layer: 10
   m_Name: BookCanvas
   m_TagString: Untagged
@@ -11749,6 +11814,7 @@ MonoBehaviour:
   endRot: {x: 0, y: 0, z: 0}
   cameBackFromMemory: 0
   tweenDuration: 1
+  cantReturn: 0
   photobookImageManager: {fileID: 0}
 --- !u!1 &1971008005126466005
 GameObject:
@@ -14612,6 +14678,21 @@ Canvas:
   m_SortingLayerID: 0
   m_SortingOrder: 20
   m_TargetDisplay: 0
+--- !u!114 &7373150220366386016
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 171916207489373617}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e00fc3df0292eb4e947640d565361fe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  comeInFromPos: {x: 0, y: 14.56, z: 0}
+  comeInDelay: 0.4
+  comeInDuration: 0.2
 --- !u!224 &7510895452651847372
 RectTransform:
   m_ObjectHideFlags: 0
@@ -14826,6 +14907,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4446b7192d8bf914ebaf797b64fe8b86, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  onFinishedFlipping:
+    m_PersistentCalls:
+      m_Calls: []
   canvas: {fileID: 7373150220366386015}
   BookPanel: {fileID: 9215212898145832818}
   fps: 12

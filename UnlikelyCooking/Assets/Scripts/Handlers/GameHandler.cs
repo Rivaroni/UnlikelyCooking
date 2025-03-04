@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -6,6 +7,7 @@ using Yarn.Unity;
 
 public class GameHandler : MonoBehaviour
 {
+    public event Action<float> OnSpecialEvent;
     public DialogueRunner dialogueRunner;
     public PlayerHandler playerHandler;
     public static GameHandler Instance { get; private set; }
@@ -73,6 +75,7 @@ public class GameHandler : MonoBehaviour
             dialogueRunner.AddCommandHandler<string>("change_scene", ChangeSceneFromString);
             dialogueRunner.AddCommandHandler<float>("fadeIn", FadeIn);
             dialogueRunner.AddCommandHandler<float>("fadeOut", FadeOut);
+            dialogueRunner.AddCommandHandler<float>("comeIn", TriggerEverythingComeIn);
   
             SceneManager.activeSceneChanged += ChangedActiveScene;
         }
@@ -310,5 +313,17 @@ private IEnumerator FadeAndChangeScene(string scene)
         if(playerHandler != null)
             playerHandler.canInteractWithStuff = true;
         return StartCoroutine(fadeOverlay.FadeOut(duration));
+    }
+
+    public void TriggerEverythingComeIn(float delay)
+    {
+        StartCoroutine(triggerEverything(delay));
+    }
+
+    IEnumerator triggerEverything(float delay)
+    {
+        yield return new WaitForSeconds(delay);
+
+        OnSpecialEvent?.Invoke(0);
     }
 }
