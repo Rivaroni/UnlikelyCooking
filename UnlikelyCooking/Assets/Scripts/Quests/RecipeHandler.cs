@@ -393,5 +393,6 @@ public class RecipeHandler : MonoBehaviour
     public void ResetMemoryRequirement()
     {
         requiresMemoryBeforeStart = false;
+        memoryWatched = true;
     }
 }

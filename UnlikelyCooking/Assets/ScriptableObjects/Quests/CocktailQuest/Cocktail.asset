@@ -180,4 +180,4 @@ MonoBehaviour:
       waitingSound: {fileID: 0}
     isCompleted: 1
     isHidden: 0
-  completionEventID: 
+  completionEventID: Done

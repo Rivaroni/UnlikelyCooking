@@ -5,7 +5,7 @@ using UnityEngine;
 public class FadeOverlay : MonoBehaviour
 {
     private CanvasGroup canvasGroup;
-    [SerializeField] private bool startFadeOut = false;
+    [SerializeField] public bool startFadeOut = false;
 
     void Awake()
     {

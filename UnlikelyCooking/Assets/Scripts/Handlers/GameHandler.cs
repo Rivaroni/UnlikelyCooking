@@ -26,6 +26,7 @@ public class GameHandler : MonoBehaviour
         Memory2,
         Memory3,
         Level4,
+        Level5,
     }
 
     private readonly Dictionary<GameScene, string> sceneNames = new Dictionary<GameScene, string>()
@@ -42,6 +43,7 @@ public class GameHandler : MonoBehaviour
         { GameScene.Memory2, "TamalesMemory" },
         { GameScene.Level4, "CocktailScene" },
         { GameScene.Memory3, "CocktailMemory" },
+        { GameScene.Level5, "FancyRamenScene" },
     };
 
     public enum GameState
@@ -154,13 +156,6 @@ private IEnumerator FadeAndChangeScene(string scene)
     }
 
     yield return null;
-
-    fadeOverlay = FindObjectOfType<FadeOverlay>();
-
-    if (fadeOverlay != null)
-    {
-        yield return fadeOverlay.FadeOut(2f);
-    }
 }
 
     public void ChangeScene(GameScene targetScene)
@@ -293,7 +288,10 @@ private IEnumerator FadeAndChangeScene(string scene)
                 FadeAndChangeSceneEnum(GameScene.Level3);
                 break;
             case GameScene.Level3:
-                FadeAndChangeSceneEnum(GameScene.Credits);
+                FadeAndChangeSceneEnum(GameScene.Level4);
+                break;
+            case GameScene.Level4:
+                FadeAndChangeSceneEnum(GameScene.Level5);
                 break;
             default:
                 Debug.LogWarning("No next level defined for current scene!");

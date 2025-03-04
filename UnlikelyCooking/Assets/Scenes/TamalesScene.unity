@@ -4633,7 +4633,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5004789203340349509, guid: 4cf03d55ccbfc471fa2af7df31d4417d, type: 3}
       propertyPath: memory
-      value: 7
+      value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 5004789203340349509, guid: 4cf03d55ccbfc471fa2af7df31d4417d, type: 3}
       propertyPath: cookbookManager
@@ -11654,7 +11654,7 @@ MonoBehaviour:
   spriteData:
     interactableType: 0
     defaultSprite: {fileID: -2013948171, guid: f273cf0e176bc41de9b7c8bca01ed40b, type: 3}
-    defaultSpriteOutline: {fileID: -2013948171, guid: f273cf0e176bc41de9b7c8bca01ed40b, type: 3}
+    defaultSpriteOutline: {fileID: -600431280, guid: 70d09d301398042bba88f26d45b7bfea, type: 3}
     canCook: 0
     cookedSprite: {fileID: 0}
     cookedSpriteOutline: {fileID: 0}

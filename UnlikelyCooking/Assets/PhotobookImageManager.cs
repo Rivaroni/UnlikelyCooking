@@ -39,6 +39,11 @@ public class PhotobookImageManager : MonoBehaviour
         OnFlipStart(true);
     }
 
+    public void ResetMemoryRequirement()
+    {
+        RecipeHandler.Instance.ResetMemoryRequirement();
+    }
+
     private void ZoomIntoPhoto()
     {
         isZooming = true;

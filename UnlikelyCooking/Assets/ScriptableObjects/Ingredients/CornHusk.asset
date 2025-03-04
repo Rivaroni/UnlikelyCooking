@@ -16,7 +16,7 @@ MonoBehaviour:
   sprites:
     interactableType: 0
     defaultSprite: {fileID: -2013948171, guid: f273cf0e176bc41de9b7c8bca01ed40b, type: 3}
-    defaultSpriteOutline: {fileID: -2013948171, guid: f273cf0e176bc41de9b7c8bca01ed40b, type: 3}
+    defaultSpriteOutline: {fileID: -600431280, guid: 70d09d301398042bba88f26d45b7bfea, type: 3}
     canCook: 0
     cookedSprite: {fileID: 0}
     cookedSpriteOutline: {fileID: 0}
