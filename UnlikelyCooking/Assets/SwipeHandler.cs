@@ -32,7 +32,6 @@ public class SwipeHandler : Container
         }
         
         interactionValidator = FindObjectOfType<InteractionValidator>();
-        if (interactionValidator == null)
         
         recipeHandler = FindObjectOfType<RecipeHandler>();
         
@@ -80,7 +79,6 @@ public class SwipeHandler : Container
             int motionIndex = currentSwipeCount % swipeMotions.Length;
             motionRecognition.motionShape = swipeMotions[motionIndex];
             
-            Debug.Log($"Next swipe motion set: {motionIndex}");
         }
     }
 
@@ -88,7 +86,6 @@ public class SwipeHandler : Container
     {
         if (spriteRenderer == null)
         {
-            Debug.LogWarning("SpriteRenderer is missing. Cannot update visual.");
             return;
         }
         
@@ -97,6 +94,9 @@ public class SwipeHandler : Container
             spriteRenderer.sprite = completedSprite;
             return;
         }
+
+        if(progressSprites == null || progressSprites.Length == 0)
+            return;
 
         int spriteIndex = Mathf.Min(currentSwipeCount, progressSprites.Length - 1);
         
@@ -122,21 +122,31 @@ public class SwipeHandler : Container
         {
             interactionValidator.ValidateInteraction(gameObject, RecipeInteractionType.Fold);
         }
+
+        if(ingredient != null)
+        {
+            ingredient.EnableInteractions(true);
+        }
+
         
-        ingredient.EnableInteractions(true);
         Debug.Log("Swipe sequence complete!");
     }
 
     public void StartFolding(ToolType toolType)
     {
-        if (isActive || isComplete)
+
+        if (isActive)
+        {
+            return;
+        }
+        
+        if (isComplete)
         {
             return;
         }
         
         if (!IsFoldInteractionExpected())
         {
-            Debug.Log("Fold interaction not expected in current recipe step");
             return;
         }
         
@@ -147,6 +157,7 @@ public class SwipeHandler : Container
             motionRecognition.motionShape = swipeMotions[currentSwipeCount % swipeMotions.Length];
             motionRecognition.BeginDetection();
         }
+
         
         Debug.Log("Started folding detection");
     }
@@ -170,34 +181,42 @@ public class SwipeHandler : Container
 
     private bool IsFoldInteractionExpected()
     {
+        
         if (recipeHandler == null)
+        {
             return false;
+        }
             
         RecipeStep currentStep = recipeHandler.GetCurrentStep();
         if (currentStep == null)
+        {
             return false;
-            
+        }
+        
+
         InteractiveObjectType objectType = InteractiveObjectHandler.Instance?.GetObjectType(gameObject) ?? InteractiveObjectType.None;
         if (objectType == InteractiveObjectType.None)
+        {
             return false;
+        }
             
         foreach (var interaction in currentStep.validInteractions)
         {
+            
             if (interaction.TargetObjectType == objectType && 
                 interaction.InteractionType == RecipeInteractionType.Fold &&
                 !interaction.isCompleted)
             {
-                Debug.Log("Fold interaction expected");
                 return true;
             }
         }
+        
         Debug.Log("Fold interaction not expected");
         return false;
     }
 
     public override bool AddIngredient(Ingredient ingredient)
     {
-        Debug.Log("SwipeHandler: Ingredient placement attempted");
         return false;
     }
 

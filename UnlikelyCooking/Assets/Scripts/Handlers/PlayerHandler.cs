@@ -232,14 +232,12 @@ private void HandleToolMotionInteraction(Vector3 position)
         if (currentTool == ToolType.Hand)
         {
             CheckForMixingBowl(position);
-            // Added check for SwipeHandler
             CheckForSwipeHandler(position);
         }
 
         HandInteractCheck(position);
     }
 
-    // New method for mixing bowl detection
     private void CheckForMixingBowl(Vector3 position)
     {
         RaycastHit2D hit = Physics2D.Raycast(position, Vector2.zero, 0.1f, containerLayer);
@@ -248,14 +246,11 @@ private void HandleToolMotionInteraction(Vector3 position)
             MixingBowl mixingBowl = hit.collider.GetComponent<MixingBowl>();
             if (mixingBowl != null && mixingBowl.CanMixNow())
             {
-                // Player clicked on a ready-to-mix bowl with the hand tool
                 currentMixingBowl = mixingBowl;
                 isPerformingMixing = true;
                 
-                // Start the mixing process
                 mixingBowl.StartMixing();
-                
-                // Configure motion detector with the bowl's motion
+
                 motionDetector.motionShape = mixingBowl.GetMixingMotion();
                 motionDetector.BeginDetection();
                 
@@ -264,7 +259,6 @@ private void HandleToolMotionInteraction(Vector3 position)
         }
     }
 
-    // New method for SwipeHandler detection
     private void CheckForSwipeHandler(Vector3 position)
     {
         RaycastHit2D hit = Physics2D.Raycast(position, Vector2.zero, 0.1f, containerLayer);
@@ -273,14 +267,11 @@ private void HandleToolMotionInteraction(Vector3 position)
             SwipeHandler swipeHandler = hit.collider.GetComponent<SwipeHandler>();
             if (swipeHandler != null && !swipeHandler.IsComplete())
             {
-                // Player clicked on a foldable object with the hand tool
                 currentSwipeHandler = swipeHandler;
                 isPerformingFolding = true;
                 
-                // Start the folding process
                 swipeHandler.StartFolding(currentTool);
                 
-                // Configure motion detector with the swipe motion
                 motionDetector.motionShape = swipeHandler.GetCurrentMotionShape();
                 motionDetector.BeginDetection();
                 
@@ -302,7 +293,6 @@ private void HandleToolMotionInteraction(Vector3 position)
         isPerformingMixing = false;
     }
 
-    // New method for ending folding interaction
     private void EndFolding()
     {
         if (currentSwipeHandler != null)
