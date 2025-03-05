@@ -164,6 +164,58 @@ MonoBehaviour:
       waitingSound: {fileID: 0}
     isCompleted: 1
     isHidden: 0
+  - instruction: Remove alc collider
+    validInteractions:
+    - targetObjectType: 21
+      interactionType: 26
+      isCompleted: 1
+    enforceOrder: 0
+    isWaitingStep: 0
+    waitStepData:
+      waitTime: 0.05
+      stateChangesOnComplete:
+      - targetType: 1
+        spriteToChangeTo: {fileID: 0}
+        soundEffect: {fileID: 0}
+        enableObject: 0
+        disableObject: 1
+        changeSpriteColor: 0
+        ignoreHover: 0
+        returnToOrigin: 0
+        moveToPoint: 0
+        targetPosition: {x: 0, y: 0, z: 0}
+        moveDuration: 1
+        easeType: 6
+      waitingMessage: 
+      waitingSound: {fileID: 0}
+    isCompleted: 1
+    isHidden: 0
+  - instruction: Remove measuring cup collider
+    validInteractions:
+    - targetObjectType: 22
+      interactionType: 26
+      isCompleted: 1
+    enforceOrder: 0
+    isWaitingStep: 0
+    waitStepData:
+      waitTime: 0.05
+      stateChangesOnComplete:
+      - targetType: 1
+        spriteToChangeTo: {fileID: 0}
+        soundEffect: {fileID: 0}
+        enableObject: 0
+        disableObject: 1
+        changeSpriteColor: 0
+        ignoreHover: 0
+        returnToOrigin: 0
+        moveToPoint: 0
+        targetPosition: {x: 0, y: 0, z: 0}
+        moveDuration: 1
+        easeType: 6
+      waitingMessage: 
+      waitingSound: {fileID: 0}
+    isCompleted: 1
+    isHidden: 0
   - instruction: 'Remove alc collider
 
 '
@@ -511,7 +563,7 @@ MonoBehaviour:
     validInteractions:
     - targetObjectType: 28
       interactionType: 4
-      isCompleted: 0
+      isCompleted: 1
     enforceOrder: 0
     isWaitingStep: 0
     waitStepData:
@@ -531,6 +583,6 @@ MonoBehaviour:
         easeType: 6
       waitingMessage: 
       waitingSound: {fileID: 0}
-    isCompleted: 0
+    isCompleted: 1
     isHidden: 0
   completionEventID: Done
