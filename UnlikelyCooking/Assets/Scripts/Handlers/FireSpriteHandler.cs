@@ -53,6 +53,24 @@ public class FireSpriteHandler : MonoBehaviour
         }
     }
 
+public void ResetFire()
+{
+    transform.DOKill();
+    
+    fireEnabled = false;
+    
+    transform.DOScale(0, 0.15f).SetEase(customEase);
+    
+    currentFrame = 0;
+    
+    if (fireSprites != null && fireSprites.Length > 0 && sprite != null)
+    {
+        sprite.sprite = fireSprites[0];
+    }
+    
+    timeTillNextFrame = 1 / framesPerSecond;
+}
+
     static float GetClosestNumber(float value, float step)
     {
         // Get the absolute values of our arguments

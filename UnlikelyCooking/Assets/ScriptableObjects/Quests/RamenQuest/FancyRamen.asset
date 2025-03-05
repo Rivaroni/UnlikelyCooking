@@ -56,6 +56,7 @@ MonoBehaviour:
         targetPosition: {x: 0, y: 0, z: 0}
         moveDuration: 1
         easeType: 6
+        moveBackOnceDone: 0
       waitingMessage: 
       waitingSound: {fileID: 0}
     isCompleted: 1
@@ -87,6 +88,7 @@ MonoBehaviour:
         targetPosition: {x: 0, y: 0, z: 0}
         moveDuration: 1
         easeType: 6
+        moveBackOnceDone: 0
       - targetType: 5
         spriteToChangeTo: {fileID: 1135778188, guid: a1f6c54454ad08d478d21316a6d514a7, type: 3}
         soundEffect: {fileID: 0}
@@ -99,6 +101,7 @@ MonoBehaviour:
         targetPosition: {x: 0, y: 0, z: 0}
         moveDuration: 1
         easeType: 6
+        moveBackOnceDone: 0
       waitingMessage: 
       waitingSound: {fileID: 0}
     isCompleted: 1
@@ -142,6 +145,7 @@ MonoBehaviour:
         targetPosition: {x: -12.73, y: -5.85, z: 0}
         moveDuration: 2
         easeType: 6
+        moveBackOnceDone: 0
       - targetType: 5
         spriteToChangeTo: {fileID: 643568673, guid: 50fa5e8015c503247a7fcecb9efca964, type: 3}
         soundEffect: {fileID: 0}
@@ -154,6 +158,7 @@ MonoBehaviour:
         targetPosition: {x: -12.73, y: -5.85, z: 0}
         moveDuration: 2
         easeType: 6
+        moveBackOnceDone: 0
       waitingMessage: 
       waitingSound: {fileID: 0}
     isCompleted: 1
@@ -201,6 +206,7 @@ MonoBehaviour:
         targetPosition: {x: -12.73, y: -5.85, z: 0}
         moveDuration: 2
         easeType: 6
+        moveBackOnceDone: 0
       - targetType: 5
         spriteToChangeTo: {fileID: -941227394, guid: 3d8d711e05729cc47937f0c28a64d7dc, type: 3}
         soundEffect: {fileID: 0}
@@ -213,6 +219,7 @@ MonoBehaviour:
         targetPosition: {x: -12.73, y: -5.85, z: 0}
         moveDuration: 2
         easeType: 6
+        moveBackOnceDone: 0
       waitingMessage: 
       waitingSound: {fileID: 0}
     isCompleted: 1
@@ -257,6 +264,7 @@ MonoBehaviour:
         targetPosition: {x: -12.05, y: -0.5, z: 0}
         moveDuration: 1.25
         easeType: 6
+        moveBackOnceDone: 0
       - targetType: 23
         spriteToChangeTo: {fileID: 0}
         soundEffect: {fileID: 0}
@@ -269,6 +277,7 @@ MonoBehaviour:
         targetPosition: {x: -11.96, y: -7.18, z: 0}
         moveDuration: 1.5
         easeType: 6
+        moveBackOnceDone: 0
       - targetType: 4
         spriteToChangeTo: {fileID: 0}
         soundEffect: {fileID: 0}
@@ -281,6 +290,7 @@ MonoBehaviour:
         targetPosition: {x: -5, y: -8.02, z: 0.5}
         moveDuration: 1
         easeType: 6
+        moveBackOnceDone: 0
       - targetType: 7
         spriteToChangeTo: {fileID: 0}
         soundEffect: {fileID: 0}
@@ -293,6 +303,7 @@ MonoBehaviour:
         targetPosition: {x: -0.31, y: -7.64, z: 0}
         moveDuration: 1.4
         easeType: 6
+        moveBackOnceDone: 0
       waitingMessage: 
       waitingSound: {fileID: 0}
     isCompleted: 1
@@ -321,6 +332,7 @@ MonoBehaviour:
         targetPosition: {x: 0, y: 0, z: 0}
         moveDuration: 1
         easeType: 6
+        moveBackOnceDone: 0
       waitingMessage: 
       waitingSound: {fileID: 0}
     isCompleted: 1
@@ -349,6 +361,7 @@ MonoBehaviour:
         targetPosition: {x: 0, y: 1.2, z: 0}
         moveDuration: 1
         easeType: 6
+        moveBackOnceDone: 0
       - targetType: 25
         spriteToChangeTo: {fileID: 0}
         soundEffect: {fileID: 0}
@@ -361,6 +374,7 @@ MonoBehaviour:
         targetPosition: {x: -4.1, y: -0.2, z: 0}
         moveDuration: 1.25
         easeType: 6
+        moveBackOnceDone: 0
       - targetType: 26
         spriteToChangeTo: {fileID: 0}
         soundEffect: {fileID: 0}
@@ -373,6 +387,7 @@ MonoBehaviour:
         targetPosition: {x: -5.9, y: 1.3, z: 0}
         moveDuration: 1.35
         easeType: 6
+        moveBackOnceDone: 0
       - targetType: 31
         spriteToChangeTo: {fileID: 0}
         soundEffect: {fileID: 0}
@@ -385,6 +400,7 @@ MonoBehaviour:
         targetPosition: {x: -8.06, y: 3.17, z: 0}
         moveDuration: 1.6
         easeType: 6
+        moveBackOnceDone: 0
       - targetType: 30
         spriteToChangeTo: {fileID: 0}
         soundEffect: {fileID: 0}
@@ -395,8 +411,90 @@ MonoBehaviour:
         returnToOrigin: 0
         moveToPoint: 1
         targetPosition: {x: 0, y: -3.5, z: 0}
-        moveDuration: 1.2
+        moveDuration: 4
         easeType: 6
+        moveBackOnceDone: 0
+      waitingMessage: 
+      waitingSound: {fileID: 0}
+    isCompleted: 1
+    isHidden: 0
+  - instruction: 'Pot Moves to bowl
+
+'
+    validInteractions:
+    - targetObjectType: 5
+      interactionType: 9
+      isCompleted: 0
+    - targetObjectType: 6
+      interactionType: 27
+      isCompleted: 0
+    enforceOrder: 0
+    isWaitingStep: 1
+    waitStepData:
+      waitTime: 0.1
+      stateChangesOnComplete:
+      - targetType: 5
+        spriteToChangeTo: {fileID: 1320942209, guid: 855445c7c1d3d7a41945b6133db41b65, type: 3}
+        soundEffect: {fileID: 0}
+        enableObject: 0
+        disableObject: 0
+        changeSpriteColor: 0
+        ignoreHover: 0
+        returnToOrigin: 0
+        moveToPoint: 1
+        targetPosition: {x: 21.29, y: -3.37, z: 0}
+        moveDuration: 1.25
+        easeType: 6
+        moveBackOnceDone: 1
+      waitingMessage: 
+      waitingSound: {fileID: 0}
+    isCompleted: 1
+    isHidden: 0
+  - instruction: Disable pot collider
+    validInteractions:
+    - targetObjectType: 5
+      interactionType: 26
+      isCompleted: 1
+    - targetObjectType: 5
+      interactionType: 9
+      isCompleted: 0
+    enforceOrder: 0
+    isWaitingStep: 1
+    waitStepData:
+      waitTime: 200
+      stateChangesOnComplete: []
+      waitingMessage: 
+      waitingSound: {fileID: 0}
+    isCompleted: 1
+    isHidden: 0
+  - instruction: 'Add Egg and Onion
+
+'
+    validInteractions:
+    - targetObjectType: 32
+      interactionType: 4
+      isCompleted: 1
+    - targetObjectType: 33
+      interactionType: 4
+      isCompleted: 1
+    enforceOrder: 1
+    isWaitingStep: 0
+    waitStepData:
+      waitTime: 0.1
+      stateChangesOnComplete:
+      - targetType: 30
+        spriteToChangeTo: {fileID: -64153254, guid: 809ea563495db4bffb057bab538aa2e2, type: 3}
+        soundEffect: {fileID: 0}
+        enableObject: 0
+        disableObject: 0
+        changeSpriteColor: 0
+        ignoreHover: 0
+        returnToOrigin: 0
+        moveToPoint: 0
+        targetPosition: {x: 2.35, y: -3.78, z: 0}
+        moveDuration: 1
+        easeType: 6
+        moveBackOnceDone: 0
       waitingMessage: 
       waitingSound: {fileID: 0}
     isCompleted: 1

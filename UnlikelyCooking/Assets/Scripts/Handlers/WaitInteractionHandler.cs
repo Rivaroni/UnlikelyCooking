@@ -35,6 +35,7 @@ public class WaitInteractionHandler : MonoBehaviour
         public Vector3 targetPosition;
         public float moveDuration = 1f;
         public Ease easeType = Ease.OutQuad;
+        public bool moveBackOnceDone = false;
     }
 
     private RecipeHandler recipeHandler;
@@ -136,7 +137,7 @@ public class WaitInteractionHandler : MonoBehaviour
 
                 if (targetObj != null)
                 {
-                    if (change.spriteToChangeTo != null)
+                    if (change.spriteToChangeTo != null && !change.moveBackOnceDone)
                     {
                         SpriteRenderer renderer = targetObj.GetComponent<SpriteRenderer>();
                         if (renderer != null)
@@ -201,13 +202,36 @@ public class WaitInteractionHandler : MonoBehaviour
                     {
                         DOTween.Kill(targetObj.transform);
                         
+                        Vector3 originalPosition = targetObj.transform.position;
+                        
                         targetObj.transform.DOMove(change.targetPosition, change.moveDuration)
                             .SetEase(change.easeType)
                             .OnComplete(() => {
                                 Debug.Log($"Object {targetObj.name} moved to {change.targetPosition}");
                                 
+                            if (change.spriteToChangeTo != null)
+                            {
+                                SpriteRenderer renderer = targetObj.GetComponent<SpriteRenderer>();
+                                if (renderer != null)
+                                {
+                                    renderer.sprite = change.spriteToChangeTo;
+                                }
+                            }
+
+                                if (change.moveBackOnceDone)
+                                {
+                                    
+
+                                    Debug.Log($"Moving {targetObj.name} back to original position: {originalPosition}");
+                                    targetObj.transform.DOMove(originalPosition, change.moveDuration)
+                                        .SetEase(change.easeType)
+                                        .OnComplete(() => {
+                                            Debug.Log($"Object {targetObj.name} returned to original position");
+                                            
+                                        });
+                                }
                             });
-                    }
+}
 
                     if (change.disableObject)
                     {

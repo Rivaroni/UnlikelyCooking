@@ -25,6 +25,7 @@ public class HeatHandler : InteractableHandler
     private bool isHovered;
 
     private Camera cam;
+    private bool forceShutOff = false;
 
     public override InteractableType Type
     {
@@ -43,6 +44,8 @@ public class HeatHandler : InteractableHandler
 
     private void Update()
     {
+        if(forceShutOff)
+            return;
         if(isInteractedWith)
         {
             Vector3 mousePos = Input.mousePosition;
@@ -155,4 +158,32 @@ public class HeatHandler : InteractableHandler
         var result = absValue - low < high - absValue ? low : high;
         return result * Mathf.Sign(value);
     }
+
+public void ResetHeat()
+{
+    Debug.Log("Reset heat turning off stove");
+    forceShutOff = true;
+    angle = -40;
+    
+    transform.rotation = Quaternion.Euler(new Vector3(0, 0, angle));
+    
+    boilingTime = -1f;
+    
+    sprite.sprite = normalSprite;
+    
+    isInteractedWith = false;
+    
+    fire.ResetFire();
+    
+    if (boilingPS != null && boilingPS.isPlaying)
+    {
+        boilingPS.Stop(true);
+        var emission = boilingPS.emission;
+        emission.rateOverTime = 0;
+    }
+    if (container != null)
+    {
+        container.SetTemperature(0);
+    }
+}
 }

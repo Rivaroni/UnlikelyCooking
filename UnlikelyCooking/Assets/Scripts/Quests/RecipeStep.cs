@@ -101,4 +101,6 @@ public enum RecipeInteractionType
     MeasuringCupFilledAlc,
     EnableCollider,
     DisableCollider,
+    TurnOffHeat,
+    ChangeSprite,
 }

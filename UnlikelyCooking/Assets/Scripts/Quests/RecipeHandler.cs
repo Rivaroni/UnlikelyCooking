@@ -133,6 +133,12 @@ public class RecipeHandler : MonoBehaviour
                     {
                         CompleteCurrentStep();
                     }
+
+                    if(interaction.InteractionType == RecipeInteractionType.TurnOffHeat)
+                    {
+                        heat.ResetHeat();
+                        CompleteCurrentStep();
+                    }
                 }
 
             }
