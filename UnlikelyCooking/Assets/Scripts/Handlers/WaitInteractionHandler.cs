@@ -207,7 +207,7 @@ public class WaitInteractionHandler : MonoBehaviour
                         targetObj.transform.DOMove(change.targetPosition, change.moveDuration)
                             .SetEase(change.easeType)
                             .OnComplete(() => {
-                                Debug.Log($"Object {targetObj.name} moved to {change.targetPosition}");
+
                                 
                             if (change.spriteToChangeTo != null)
                             {
@@ -222,11 +222,10 @@ public class WaitInteractionHandler : MonoBehaviour
                                 {
                                     
 
-                                    Debug.Log($"Moving {targetObj.name} back to original position: {originalPosition}");
                                     targetObj.transform.DOMove(originalPosition, change.moveDuration)
                                         .SetEase(change.easeType)
                                         .OnComplete(() => {
-                                            Debug.Log($"Object {targetObj.name} returned to original position");
+
                                             
                                         });
                                 }

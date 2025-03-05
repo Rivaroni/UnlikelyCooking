@@ -1515,6 +1515,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 38bb2a820ea784ec9b9b664691e19d0b, type: 2}
   - {fileID: 11400000, guid: b640915a058694b429c4a3d262ce11e6, type: 2}
   - {fileID: 11400000, guid: fe0a702339a0e4d4ebaa530b83fb82cc, type: 2}
+  - {fileID: 11400000, guid: 51c7481826d6a45de84ac85c936c31ef, type: 2}
   activeRecipe: {fileID: 0}
   requiresMemoryBeforeStart: 0
 --- !u!4 &323639066
@@ -1764,6 +1765,8 @@ MonoBehaviour:
     stages: []
   toolMotion: {fileID: 11400000, guid: ccf755ff31210334cb41d966c6fe10bf, type: 2}
   toolType: 2
+  useTargetPos: 0
+  optionalTargetPos: {x: 0, y: 0, z: 0}
 --- !u!212 &580660669
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -2233,7 +2236,10 @@ MonoBehaviour:
     stages: []
   spriteRenderers: {fileID: 0}
   ignoreHover: 0
+  useTargetPos: 0
+  optionalTargetPos: {x: 0, y: 0, z: 0}
   isOpen: 0
+  validToolType: 2
 --- !u!212 &595771352
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -9217,6 +9223,8 @@ MonoBehaviour:
     stages: []
   spriteRenderers: {fileID: 0}
   ignoreHover: 0
+  useTargetPos: 0
+  optionalTargetPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1736497142
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10715,7 +10723,10 @@ MonoBehaviour:
     stages: []
   spriteRenderers: {fileID: 0}
   ignoreHover: 0
+  useTargetPos: 0
+  optionalTargetPos: {x: 0, y: 0, z: 0}
   isOpen: 0
+  validToolType: 2
 --- !u!114 &2144809356
 MonoBehaviour:
   m_ObjectHideFlags: 0
