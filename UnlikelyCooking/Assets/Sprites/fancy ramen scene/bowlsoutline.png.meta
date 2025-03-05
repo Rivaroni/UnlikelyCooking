@@ -43,7 +43,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 1
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -134,7 +134,133 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
-    sprites: []
+    sprites:
+    - serializedVersion: 2
+      name: bowlsoutline_0
+      rect:
+        serializedVersion: 2
+        x: 103
+        y: 667
+        width: 577
+        height: 350
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3f86f834d88094b4480dfb7ef29f754e
+      internalID: -824881103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bowlsoutline_1
+      rect:
+        serializedVersion: 2
+        x: 1242
+        y: 575
+        width: 577
+        height: 444
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 852887a1255e8487ba062349121c8e49
+      internalID: -296705708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bowlsoutline_2
+      rect:
+        serializedVersion: 2
+        x: 1352
+        y: 958
+        width: 123
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 61b058a3dabd147d299c2f285ae5ea76
+      internalID: 262042468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bowlsoutline_3
+      rect:
+        serializedVersion: 2
+        x: 1706
+        y: 757
+        width: 199
+        height: 254
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ee87a01462d78470f9f372e023114e06
+      internalID: 735731345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bowlsoutline_4
+      rect:
+        serializedVersion: 2
+        x: 585
+        y: 145
+        width: 607
+        height: 437
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 40f580bf80e4747afb82dc4f2a89b842
+      internalID: 360721717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bowlsoutline_5
+      rect:
+        serializedVersion: 2
+        x: 1198
+        y: 548
+        width: 705
+        height: 480
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3acdca5fdf63d4e7a91bed76d7d345f9
+      internalID: -743830987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     physicsShape: []
     bones: []
@@ -145,7 +271,13 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      bowlsoutline_0: -824881103
+      bowlsoutline_1: -296705708
+      bowlsoutline_2: 262042468
+      bowlsoutline_3: 735731345
+      bowlsoutline_4: 360721717
+      bowlsoutline_5: -743830987
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

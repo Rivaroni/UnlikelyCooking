@@ -43,7 +43,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 1
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -134,7 +134,679 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
-    sprites: []
+    sprites:
+    - serializedVersion: 2
+      name: ingredientsouline_0
+      rect:
+        serializedVersion: 2
+        x: 1025
+        y: 801
+        width: 66
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4f831b8fbf8904ac4af06fe4ca31b352
+      internalID: -699026457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ingredientsouline_1
+      rect:
+        serializedVersion: 2
+        x: 1139
+        y: 836
+        width: 26
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a666130f3d5114cdbbbda74b74540974
+      internalID: -1111395255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ingredientsouline_2
+      rect:
+        serializedVersion: 2
+        x: 1181
+        y: 801
+        width: 70
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 25a2faa3ac6b749ac9948bd1f7de894d
+      internalID: 60351667
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ingredientsouline_3
+      rect:
+        serializedVersion: 2
+        x: 1061
+        y: 788
+        width: 64
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 19857668b83e548a9836e500e347c70c
+      internalID: -2024211371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ingredientsouline_4
+      rect:
+        serializedVersion: 2
+        x: 1144
+        y: 796
+        width: 17
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3bb5d38db49ee46e881db8bc43ba87f6
+      internalID: -1951368608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ingredientsouline_5
+      rect:
+        serializedVersion: 2
+        x: 1259
+        y: 767
+        width: 39
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 738ed9a90397844e3ae5f34d8ed7420d
+      internalID: 850934404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ingredientsouline_6
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 443
+        width: 354
+        height: 328
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bb281364d737f40499f355669e3b9519
+      internalID: -1529362098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ingredientsouline_7
+      rect:
+        serializedVersion: 2
+        x: 1029
+        y: 760
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5608527cb143a4fefb55742885523c12
+      internalID: 233452465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ingredientsouline_8
+      rect:
+        serializedVersion: 2
+        x: 1134
+        y: 739
+        width: 63
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c6d00eef5c0fb459f85315c68b593061
+      internalID: 1526703834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ingredientsouline_9
+      rect:
+        serializedVersion: 2
+        x: 1229
+        y: 757
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e33ea8ef9eaf948578b551b24c25aeb5
+      internalID: -982389904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ingredientsouline_10
+      rect:
+        serializedVersion: 2
+        x: 1048
+        y: 717
+        width: 62
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d2209f88e461b4a6b86edb3557a7e19b
+      internalID: 365877477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ingredientsouline_11
+      rect:
+        serializedVersion: 2
+        x: 1186
+        y: 710
+        width: 22
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a071edf9449cf4a63b25614ad133bce5
+      internalID: 1204825604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ingredientsouline_12
+      rect:
+        serializedVersion: 2
+        x: 1728
+        y: 699
+        width: 102
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ec56c3d9e1e804787b452efdc7d319b1
+      internalID: 1283731215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ingredientsouline_13
+      rect:
+        serializedVersion: 2
+        x: 1078
+        y: 683
+        width: 20
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ac03eaf2be811445fb6233162bd5d2ac
+      internalID: 535672080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ingredientsouline_14
+      rect:
+        serializedVersion: 2
+        x: 1127
+        y: 684
+        width: 19
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4aec47c0a76a84e1bb95eb551f3de534
+      internalID: 1755718776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ingredientsouline_15
+      rect:
+        serializedVersion: 2
+        x: 1191
+        y: 676
+        width: 63
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dd2d63f4698784190a03992e071a1351
+      internalID: -1226844521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ingredientsouline_16
+      rect:
+        serializedVersion: 2
+        x: 1368
+        y: 53
+        width: 462
+        height: 695
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cd31e0e8160bc49ad874d84b66e2d3e4
+      internalID: 1753365490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ingredientsouline_17
+      rect:
+        serializedVersion: 2
+        x: 1367
+        y: 52
+        width: 244
+        height: 620
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9d4498452f461477db0111fd911d0d3b
+      internalID: -1123439961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ingredientsouline_18
+      rect:
+        serializedVersion: 2
+        x: 1739
+        y: 628
+        width: 65
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f56224e5f194a44599841a5bf0e960ae
+      internalID: -103538162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ingredientsouline_19
+      rect:
+        serializedVersion: 2
+        x: 244
+        y: 561
+        width: 56
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6b6fa1593516c419f9715555fc3f8894
+      internalID: -1369924015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ingredientsouline_20
+      rect:
+        serializedVersion: 2
+        x: 818
+        y: 580
+        width: 39
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 57878d53d22974df19cc277023423343
+      internalID: -1812528213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ingredientsouline_21
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 325
+        width: 134
+        height: 245
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7b775db69de7147718d7b996e2d124d0
+      internalID: -567400767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ingredientsouline_22
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 82
+        width: 327
+        height: 521
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2c309d0d73643440e9b029ea82144764
+      internalID: 1416557443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ingredientsouline_23
+      rect:
+        serializedVersion: 2
+        x: 269
+        y: 539
+        width: 23
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 13799c71a14f9416b873b8d0dc31697f
+      internalID: 1401309245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ingredientsouline_24
+      rect:
+        serializedVersion: 2
+        x: 325
+        y: 410
+        width: 40
+        height: 86
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c64c8704409d4119ace0ca67ce1de1f
+      internalID: 682048406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ingredientsouline_25
+      rect:
+        serializedVersion: 2
+        x: 859
+        y: 103
+        width: 367
+        height: 396
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b57ff221f7db74c03b3a7ae87eeed82e
+      internalID: 278081616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ingredientsouline_26
+      rect:
+        serializedVersion: 2
+        x: 860
+        y: 100
+        width: 433
+        height: 399
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2ccc988091baf4cb0aaaf70270459ddf
+      internalID: -651734116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ingredientsouline_27
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 86
+        width: 192
+        height: 199
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 61366f501ac7a4505b5ea3bae594d351
+      internalID: 983954064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ingredientsouline_28
+      rect:
+        serializedVersion: 2
+        x: 501
+        y: 87
+        width: 115
+        height: 284
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4826ca86831f64dbfbe6a75ebf61160d
+      internalID: 352626748
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ingredientsouline_29
+      rect:
+        serializedVersion: 2
+        x: 501
+        y: 88
+        width: 292
+        height: 294
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3e15f817949da47cb8538ccc36ee6f39
+      internalID: 143231162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ingredientsouline_30
+      rect:
+        serializedVersion: 2
+        x: 736
+        y: 260
+        width: 60
+        height: 86
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 97efbf49748044f1c93246847e760bbf
+      internalID: -420408503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ingredientsouline_31
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 671
+        width: 273
+        height: 196
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 71295da8a79864f4c98574bbf0a47a2e
+      internalID: -1488838142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     physicsShape: []
     bones: []
@@ -145,7 +817,39 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      ingredientsouline_0: -699026457
+      ingredientsouline_1: -1111395255
+      ingredientsouline_10: 365877477
+      ingredientsouline_11: 1204825604
+      ingredientsouline_12: 1283731215
+      ingredientsouline_13: 535672080
+      ingredientsouline_14: 1755718776
+      ingredientsouline_15: -1226844521
+      ingredientsouline_16: 1753365490
+      ingredientsouline_17: -1123439961
+      ingredientsouline_18: -103538162
+      ingredientsouline_19: -1369924015
+      ingredientsouline_2: 60351667
+      ingredientsouline_20: -1812528213
+      ingredientsouline_21: -567400767
+      ingredientsouline_22: 1416557443
+      ingredientsouline_23: 1401309245
+      ingredientsouline_24: 682048406
+      ingredientsouline_25: 278081616
+      ingredientsouline_26: -651734116
+      ingredientsouline_27: 983954064
+      ingredientsouline_28: 352626748
+      ingredientsouline_29: 143231162
+      ingredientsouline_3: -2024211371
+      ingredientsouline_30: -420408503
+      ingredientsouline_31: -1488838142
+      ingredientsouline_4: -1951368608
+      ingredientsouline_5: 850934404
+      ingredientsouline_6: -1529362098
+      ingredientsouline_7: 233452465
+      ingredientsouline_8: 1526703834
+      ingredientsouline_9: -982389904
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -111,7 +111,7 @@ public class Container : MonoBehaviour
 
         Debug.Log($"Successfully added {ingredient.name} to container");
 
-        if(ingredient.name == "MeasuringCup" || ingredient.name == "ShakenFullCup")
+        if(ingredient.name == "MeasuringCup" || ingredient.name == "ShakenFullCup" || ingredient.name == "RamenBowl" || ingredient.name == "SoySauce" || ingredient.name == "Honey")
         {
             Debug.Log("Measuring cup added to container do special logic");
             RemoveIngredient(ingredient);

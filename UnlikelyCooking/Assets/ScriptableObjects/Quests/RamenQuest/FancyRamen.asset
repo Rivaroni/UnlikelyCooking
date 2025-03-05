@@ -32,50 +32,6 @@ MonoBehaviour:
       waitingSound: {fileID: 0}
     isCompleted: 1
     isHidden: 0
-  - instruction: Toss soy sauce
-    validInteractions:
-    - targetObjectType: 23
-      interactionType: 4
-      isCompleted: 1
-    enforceOrder: 0
-    isWaitingStep: 0
-    waitStepData:
-      waitTime: 0
-      stateChangesOnComplete: []
-      waitingMessage: 
-      waitingSound: {fileID: 0}
-    isCompleted: 1
-    isHidden: 0
-  - instruction: 'Toss Honey
-
-'
-    validInteractions:
-    - targetObjectType: 24
-      interactionType: 4
-      isCompleted: 1
-    enforceOrder: 0
-    isWaitingStep: 0
-    waitStepData:
-      waitTime: 0
-      stateChangesOnComplete: []
-      waitingMessage: 
-      waitingSound: {fileID: 0}
-    isCompleted: 1
-    isHidden: 0
-  - instruction: Toss seasoning
-    validInteractions:
-    - targetObjectType: 3
-      interactionType: 4
-      isCompleted: 1
-    enforceOrder: 0
-    isWaitingStep: 0
-    waitStepData:
-      waitTime: 0
-      stateChangesOnComplete: []
-      waitingMessage: 
-      waitingSound: {fileID: 0}
-    isCompleted: 1
-    isHidden: 0
   - instruction: 'Toss noodles in
 
 '
@@ -96,6 +52,183 @@ MonoBehaviour:
         changeSpriteColor: 0
         ignoreHover: 0
         returnToOrigin: 0
+        moveToPoint: 0
+        targetPosition: {x: 0, y: 0, z: 0}
+        moveDuration: 1
+        easeType: 6
+      waitingMessage: 
+      waitingSound: {fileID: 0}
+    isCompleted: 1
+    isHidden: 0
+  - instruction: 'Update ramen sprite
+
+'
+    validInteractions:
+    - targetObjectType: 4
+      interactionType: 9
+      isCompleted: 0
+    - targetObjectType: 4
+      interactionType: 6
+      isCompleted: 1
+    enforceOrder: 0
+    isWaitingStep: 1
+    waitStepData:
+      waitTime: 0.01
+      stateChangesOnComplete:
+      - targetType: 4
+        spriteToChangeTo: {fileID: -1115191808, guid: c1b61bbfc9ecb45f28659224c4bf75e5, type: 3}
+        soundEffect: {fileID: 0}
+        enableObject: 0
+        disableObject: 0
+        changeSpriteColor: 0
+        ignoreHover: 1
+        returnToOrigin: 1
+        moveToPoint: 0
+        targetPosition: {x: 0, y: 0, z: 0}
+        moveDuration: 1
+        easeType: 6
+      - targetType: 5
+        spriteToChangeTo: {fileID: 1135778188, guid: a1f6c54454ad08d478d21316a6d514a7, type: 3}
+        soundEffect: {fileID: 0}
+        enableObject: 0
+        disableObject: 0
+        changeSpriteColor: 0
+        ignoreHover: 1
+        returnToOrigin: 1
+        moveToPoint: 0
+        targetPosition: {x: 0, y: 0, z: 0}
+        moveDuration: 1
+        easeType: 6
+      waitingMessage: 
+      waitingSound: {fileID: 0}
+    isCompleted: 1
+    isHidden: 0
+  - instruction: Toss soy sauce
+    validInteractions:
+    - targetObjectType: 23
+      interactionType: 4
+      isCompleted: 1
+    enforceOrder: 0
+    isWaitingStep: 0
+    waitStepData:
+      waitTime: 0
+      stateChangesOnComplete: []
+      waitingMessage: 
+      waitingSound: {fileID: 0}
+    isCompleted: 1
+    isHidden: 0
+  - instruction: Update soy sauce
+    validInteractions:
+    - targetObjectType: 23
+      interactionType: 6
+      isCompleted: 1
+    - targetObjectType: 23
+      interactionType: 9
+      isCompleted: 0
+    enforceOrder: 0
+    isWaitingStep: 1
+    waitStepData:
+      waitTime: 0.01
+      stateChangesOnComplete:
+      - targetType: 23
+        spriteToChangeTo: {fileID: -1412866124, guid: 3ae10153f30f445b49c01450d9fdb2f0, type: 3}
+        soundEffect: {fileID: 0}
+        enableObject: 0
+        disableObject: 0
+        changeSpriteColor: 0
+        ignoreHover: 1
+        returnToOrigin: 1
+        moveToPoint: 0
+        targetPosition: {x: -12.73, y: -5.85, z: 0}
+        moveDuration: 2
+        easeType: 6
+      - targetType: 5
+        spriteToChangeTo: {fileID: 643568673, guid: 50fa5e8015c503247a7fcecb9efca964, type: 3}
+        soundEffect: {fileID: 0}
+        enableObject: 0
+        disableObject: 0
+        changeSpriteColor: 0
+        ignoreHover: 0
+        returnToOrigin: 0
+        moveToPoint: 0
+        targetPosition: {x: -12.73, y: -5.85, z: 0}
+        moveDuration: 2
+        easeType: 6
+      waitingMessage: 
+      waitingSound: {fileID: 0}
+    isCompleted: 1
+    isHidden: 0
+  - instruction: 'Toss Honey
+
+'
+    validInteractions:
+    - targetObjectType: 24
+      interactionType: 4
+      isCompleted: 1
+    enforceOrder: 1
+    isWaitingStep: 0
+    waitStepData:
+      waitTime: 0
+      stateChangesOnComplete: []
+      waitingMessage: 
+      waitingSound: {fileID: 0}
+    isCompleted: 1
+    isHidden: 0
+  - instruction: 'Update Honey
+
+'
+    validInteractions:
+    - targetObjectType: 24
+      interactionType: 6
+      isCompleted: 1
+    - targetObjectType: 24
+      interactionType: 9
+      isCompleted: 0
+    enforceOrder: 0
+    isWaitingStep: 1
+    waitStepData:
+      waitTime: 0.01
+      stateChangesOnComplete:
+      - targetType: 24
+        spriteToChangeTo: {fileID: 427042076, guid: 3ae10153f30f445b49c01450d9fdb2f0, type: 3}
+        soundEffect: {fileID: 0}
+        enableObject: 0
+        disableObject: 0
+        changeSpriteColor: 0
+        ignoreHover: 1
+        returnToOrigin: 1
+        moveToPoint: 0
+        targetPosition: {x: -12.73, y: -5.85, z: 0}
+        moveDuration: 2
+        easeType: 6
+      - targetType: 5
+        spriteToChangeTo: {fileID: -941227394, guid: 3d8d711e05729cc47937f0c28a64d7dc, type: 3}
+        soundEffect: {fileID: 0}
+        enableObject: 0
+        disableObject: 0
+        changeSpriteColor: 0
+        ignoreHover: 0
+        returnToOrigin: 0
+        moveToPoint: 0
+        targetPosition: {x: -12.73, y: -5.85, z: 0}
+        moveDuration: 2
+        easeType: 6
+      waitingMessage: 
+      waitingSound: {fileID: 0}
+    isCompleted: 1
+    isHidden: 0
+  - instruction: 'Toss Garlic
+
+'
+    validInteractions:
+    - targetObjectType: 8
+      interactionType: 4
+      isCompleted: 1
+    enforceOrder: 0
+    isWaitingStep: 0
+    waitStepData:
+      waitTime: 0
+      stateChangesOnComplete: []
       waitingMessage: 
       waitingSound: {fileID: 0}
     isCompleted: 1
@@ -113,14 +246,6 @@ MonoBehaviour:
       waitTime: 5
       stateChangesOnComplete:
       - targetType: 5
-        spriteToChangeTo: {fileID: 1320942209, guid: 855445c7c1d3d7a41945b6133db41b65, type: 3}
-        soundEffect: {fileID: 0}
-        enableObject: 0
-        disableObject: 0
-        changeSpriteColor: 0
-        ignoreHover: 0
-        returnToOrigin: 0
-      - targetType: 17
         spriteToChangeTo: {fileID: -1193683383, guid: 234f14cd5096a9b41a76e54808121e55, type: 3}
         soundEffect: {fileID: 0}
         enableObject: 0
@@ -128,6 +253,58 @@ MonoBehaviour:
         changeSpriteColor: 0
         ignoreHover: 0
         returnToOrigin: 0
+        moveToPoint: 0
+        targetPosition: {x: 0, y: 0, z: 0}
+        moveDuration: 1
+        easeType: 6
+      - targetType: 24
+        spriteToChangeTo: {fileID: 0}
+        soundEffect: {fileID: 0}
+        enableObject: 0
+        disableObject: 0
+        changeSpriteColor: 0
+        ignoreHover: 0
+        returnToOrigin: 0
+        moveToPoint: 1
+        targetPosition: {x: -12.05, y: -0.5, z: 0}
+        moveDuration: 1.25
+        easeType: 6
+      - targetType: 23
+        spriteToChangeTo: {fileID: 0}
+        soundEffect: {fileID: 0}
+        enableObject: 0
+        disableObject: 0
+        changeSpriteColor: 0
+        ignoreHover: 0
+        returnToOrigin: 0
+        moveToPoint: 1
+        targetPosition: {x: -11.96, y: -7.18, z: 0}
+        moveDuration: 1.5
+        easeType: 6
+      - targetType: 4
+        spriteToChangeTo: {fileID: 0}
+        soundEffect: {fileID: 0}
+        enableObject: 0
+        disableObject: 0
+        changeSpriteColor: 0
+        ignoreHover: 0
+        returnToOrigin: 0
+        moveToPoint: 1
+        targetPosition: {x: -5, y: -8.02, z: 0.5}
+        moveDuration: 1
+        easeType: 6
+      - targetType: 7
+        spriteToChangeTo: {fileID: 0}
+        soundEffect: {fileID: 0}
+        enableObject: 0
+        disableObject: 0
+        changeSpriteColor: 0
+        ignoreHover: 0
+        returnToOrigin: 0
+        moveToPoint: 1
+        targetPosition: {x: -0.31, y: -7.64, z: 0}
+        moveDuration: 1.4
+        easeType: 6
       waitingMessage: 
       waitingSound: {fileID: 0}
     isCompleted: 1
@@ -136,10 +313,10 @@ MonoBehaviour:
     validInteractions:
     - targetObjectType: 25
       interactionType: 5
-      isCompleted: 1
+      isCompleted: 0
     - targetObjectType: 26
       interactionType: 5
-      isCompleted: 1
+      isCompleted: 0
     enforceOrder: 0
     isWaitingStep: 0
     waitStepData:
@@ -153,18 +330,22 @@ MonoBehaviour:
         changeSpriteColor: 0
         ignoreHover: 0
         returnToOrigin: 0
+        moveToPoint: 0
+        targetPosition: {x: 0, y: 0, z: 0}
+        moveDuration: 1
+        easeType: 6
       waitingMessage: 
       waitingSound: {fileID: 0}
-    isCompleted: 1
+    isCompleted: 0
     isHidden: 0
   - instruction: Toss everything together
     validInteractions:
     - targetObjectType: 17
       interactionType: 10
-      isCompleted: 1
+      isCompleted: 0
     - targetObjectType: 17
       interactionType: 20
-      isCompleted: 1
+      isCompleted: 0
     enforceOrder: 0
     isWaitingStep: 0
     waitStepData:
@@ -178,8 +359,12 @@ MonoBehaviour:
         changeSpriteColor: 0
         ignoreHover: 0
         returnToOrigin: 0
+        moveToPoint: 0
+        targetPosition: {x: 0, y: 0, z: 0}
+        moveDuration: 1
+        easeType: 6
       waitingMessage: 
       waitingSound: {fileID: 0}
-    isCompleted: 1
-    isHidden: 0
+    isCompleted: 0
+    isHidden: 1
   completionEventID: credits
