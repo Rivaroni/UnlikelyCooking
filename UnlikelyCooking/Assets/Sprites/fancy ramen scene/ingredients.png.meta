@@ -136,7 +136,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: ingredients_0
+      name: cutTopEgg
       rect:
         serializedVersion: 2
         x: 572
@@ -304,7 +304,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ingredients_8
+      name: cutBotEgg
       rect:
         serializedVersion: 2
         x: 540
@@ -346,7 +346,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ingredients_10
+      name: soy
       rect:
         serializedVersion: 2
         x: 1406
@@ -367,7 +367,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ingredients_11
+      name: honey
       rect:
         serializedVersion: 2
         x: 67
@@ -388,7 +388,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ingredients_12
+      name: Egg
       rect:
         serializedVersion: 2
         x: 527
@@ -409,7 +409,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ingredients_13
+      name: GreenOnion
       rect:
         serializedVersion: 2
         x: 895
@@ -430,7 +430,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ingredients_14
+      name: cutOnion
       rect:
         serializedVersion: 2
         x: 1048
@@ -438,7 +438,7 @@ TextureImporter:
         width: 201
         height: 180
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -461,21 +461,21 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      ingredients_0: -685503439
+      Egg: 1521281929
+      GreenOnion: -1883180751
+      cutBotEgg: -1656266804
+      cutOnion: -1881644660
+      cutTopEgg: -685503439
+      honey: 427042076
       ingredients_1: -384713220
-      ingredients_10: -1412866124
-      ingredients_11: 427042076
-      ingredients_12: 1521281929
-      ingredients_13: -1883180751
-      ingredients_14: -1881644660
       ingredients_2: -703184096
       ingredients_3: -1027208999
       ingredients_4: -427233148
       ingredients_5: -1834134226
       ingredients_6: -825170512
       ingredients_7: 222215334
-      ingredients_8: -1656266804
       ingredients_9: 747383926
+      soy: -1412866124
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

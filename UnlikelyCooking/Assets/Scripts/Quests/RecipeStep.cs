@@ -64,6 +64,11 @@ public enum InteractiveObjectType
     Veggies,
     FancyGlass,
     FancyLemon,
+    CuttingBoard,
+    FancyBowl,
+    Knife,
+    CutEgg,
+    CutOnion,
     // Add all potential objects here
 }
 

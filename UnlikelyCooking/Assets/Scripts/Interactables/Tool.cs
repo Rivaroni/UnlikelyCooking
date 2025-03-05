@@ -42,6 +42,9 @@ public class Tool : InteractableHandler
     //[SerializeField] private bool canFlip;
     //[SerializeField] private bool canCut;
 
+    public bool useTargetPos = false;
+    public Vector3 optionalTargetPos;
+
     protected override void Start()
     {
         base.Start();
@@ -94,6 +97,8 @@ public class Tool : InteractableHandler
         spriteRenderer.sprite = sprites.defaultSprite;
         col.enabled = false;
         spriteRenderer.sortingOrder += 10;
+        if(useTargetPos)
+            SetOriginalPosition();
         PlayPickupAnimation();
         isHeld = true;
     }
@@ -104,6 +109,7 @@ public class Tool : InteractableHandler
         col.enabled = true;
         spriteRenderer.sortingOrder -= 10;
         spriteRenderer.sprite = sprites.defaultSpriteOutline;
+
         PlayDropAnimation();
         isHeld = false;
     }
