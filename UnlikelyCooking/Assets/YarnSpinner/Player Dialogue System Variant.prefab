@@ -344,5 +344,41 @@ PrefabInstance:
     - {fileID: 235793593077198243, guid: a1808a97a2cb149ed9ea43083691c048, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2755567566140782163, guid: a1808a97a2cb149ed9ea43083691c048, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7399777134150607293}
   m_SourcePrefab: {fileID: 100100000, guid: a1808a97a2cb149ed9ea43083691c048, type: 3}
+--- !u!1 &3696944196433139457 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2755567566140782163, guid: a1808a97a2cb149ed9ea43083691c048, type: 3}
+  m_PrefabInstance: {fileID: 1545738744286306642}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &7399777134150607293
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3696944196433139457}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 097b95c9f69f04f2d8c08a817e7786af, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  dialogueView: {fileID: 9118656152190266152}
+  continueActionType: 1
+  continueActionKeyCode: 323
+  continueActionButtonName: Jump
+  continueActionOnButtonRelease: 0
+--- !u!114 &9118656152190266152 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7780083014402656890, guid: a1808a97a2cb149ed9ea43083691c048, type: 3}
+  m_PrefabInstance: {fileID: 1545738744286306642}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ddcdd604a328c4ab296f048eb7b3a925, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
