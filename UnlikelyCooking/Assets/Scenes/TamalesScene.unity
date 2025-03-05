@@ -2699,6 +2699,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0e00fc3df0292eb4e947640d565361fe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  finalOne: 0
   pullIn: 1
   comeInFromPos: {x: -0.9, y: -7.48, z: 0}
   comeInDelay: 0.37
@@ -3411,6 +3412,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0e00fc3df0292eb4e947640d565361fe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  finalOne: 0
   pullIn: 1
   comeInFromPos: {x: -6.13, y: -9.16, z: 0}
   comeInDelay: 0.17
@@ -5166,7 +5168,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5004789203340349509, guid: 4cf03d55ccbfc471fa2af7df31d4417d, type: 3}
       propertyPath: memory
-      value: 9
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 5004789203340349509, guid: 4cf03d55ccbfc471fa2af7df31d4417d, type: 3}
       propertyPath: cookbookManager
@@ -5277,6 +5279,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0e00fc3df0292eb4e947640d565361fe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  finalOne: 0
   pullIn: 1
   comeInFromPos: {x: 0, y: 12.28, z: 0}
   comeInDelay: 0.1
@@ -5499,6 +5502,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0e00fc3df0292eb4e947640d565361fe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  finalOne: 0
   pullIn: 0
   comeInFromPos: {x: 0, y: 0, z: 0}
   comeInDelay: 0.2
@@ -5824,6 +5828,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0e00fc3df0292eb4e947640d565361fe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  finalOne: 0
   pullIn: 1
   comeInFromPos: {x: 0, y: 10.32, z: 0}
   comeInDelay: 0.23
@@ -11206,6 +11211,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0e00fc3df0292eb4e947640d565361fe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  finalOne: 0
   pullIn: 0
   comeInFromPos: {x: 0, y: 0, z: 0}
   comeInDelay: 0.2
@@ -11687,6 +11693,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 29c69fe1b8f869c4b9e6be3059cbf5f9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  finalOne: 0
   pullIn: 1
   comeInFromPos: {x: 22.8, y: 1.37, z: 0}
   comeInDelay: 0.1
@@ -12228,6 +12235,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0e00fc3df0292eb4e947640d565361fe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  finalOne: 0
   pullIn: 1
   comeInFromPos: {x: 1.23, y: -8.03, z: 0}
   comeInDelay: 0.2
@@ -13012,6 +13020,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0e00fc3df0292eb4e947640d565361fe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  finalOne: 0
   pullIn: 1
   comeInFromPos: {x: -3.4, y: 12.17, z: 0}
   comeInDelay: 0.2
@@ -13617,6 +13626,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0e00fc3df0292eb4e947640d565361fe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  finalOne: 0
   pullIn: 1
   comeInFromPos: {x: -8.98, y: -12.48, z: 0}
   comeInDelay: 0.32
