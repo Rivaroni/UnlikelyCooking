@@ -5,7 +5,9 @@ using DG.Tweening;
 
 public class FireSpriteHandler : MonoBehaviour
 {
+    public AudioSource fireSound;
     public AnimationCurve customEase;
+    public bool selfUpdate;
 
     public Vector2 scaleLerpBetween;
     public float framesPerSecond;
@@ -21,16 +23,27 @@ public class FireSpriteHandler : MonoBehaviour
         transform.localScale = Vector3.zero;
     }
 
+    private void Update()
+    {
+        if(selfUpdate)
+        {
+            UpdateFire(1);
+        }
+    }
+
     public void UpdateFire(float value)
     {
         if(fireEnabled && value < 0.05f)
         {
             fireEnabled = false;
+            if (fireSound.isPlaying)
+                fireSound.Stop();
             transform.DOScale(0, 0.15f).SetEase(customEase);
         }else if(!fireEnabled && value > 0.05f)
         {
             transform.DOKill();
             fireEnabled = true;
+            fireSound.Play();
         }
 
         if(fireEnabled)

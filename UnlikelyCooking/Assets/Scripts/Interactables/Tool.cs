@@ -31,13 +31,17 @@ public enum ToolType
 public class Tool : InteractableHandler
 {
     //[SerializeField] private ToolData data;
-
+    public AudioClip useSound, endUseSound, pickupSound, dropSound;
     //Should replace some of this stuff with a general scriptable object for sprites
     [SerializeField] protected SpriteData sprites;
     [SerializeField] private MotionShape toolMotion;
     [SerializeField] private ToolType toolType;
     protected bool isReturning;
     protected bool isHeld;
+
+    private bool inUse;
+    private float pickedUpBufferSFX;
+
     //Don't think we need this since we can just use the tooltype in the interact of the food
     //[SerializeField] private bool canFlip;
     //[SerializeField] private bool canCut;
@@ -51,14 +55,27 @@ public class Tool : InteractableHandler
         spriteRenderer = GetComponent<SpriteRenderer>();
     }
 
+    private void Update()
+    {
+        pickedUpBufferSFX -= Time.deltaTime;
+    }
+
     public virtual void OnUseStart()
     {
+        if(pickedUpBufferSFX < 0 && !inUse)
+            AudioManager.Instance.QueClip(useSound, gameObject.name, 0.1f);
+
         spriteRenderer.sprite = sprites.usingToolSprite;
+        inUse = true;
     }
 
     public virtual void OnUseEnd()
     {
+        if(inUse)
+            AudioManager.Instance.QueClip(endUseSound, gameObject.name, 0.1f);
+
         spriteRenderer.sprite = sprites.defaultSprite;
+        inUse = false;
     }
 
     public override InteractableType Type
@@ -93,6 +110,9 @@ public class Tool : InteractableHandler
 
     public override void OnInteract(ToolType heldTool)
     {
+        AudioManager.Instance.PlayAndBlockClip(pickupSound, gameObject.name, 0.1f);
+
+        pickedUpBufferSFX = 0.1f;
         Debug.Log("Tool picked up");
         spriteRenderer.sprite = sprites.defaultSprite;
         col.enabled = false;
@@ -105,6 +125,9 @@ public class Tool : InteractableHandler
 
     public override void OnInteractionEnd(ToolType heldTool)
     {
+        AudioManager.Instance.QueClip(dropSound, gameObject.name, 0.1f);
+
+        pickedUpBufferSFX = 0.1f;
         Debug.Log("Tool dropped");
         col.enabled = true;
         spriteRenderer.sortingOrder -= 10;

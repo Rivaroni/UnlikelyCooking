@@ -4259,9 +4259,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0e00fc3df0292eb4e947640d565361fe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  pullIn: 1
   comeInFromPos: {x: 18.7, y: 0.03, z: 0}
   comeInDelay: 0.2
   comeInDuration: 0.5
+  pullOut: 0
+  pullOutPos: {x: 0, y: 0, z: 0}
+  pullOutRot: 0
+  pullOutDelay: 0.2
+  pullOutDuration: 0.35
+  pullInEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  pullOutEvent:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &1802024236
 GameObject:
   m_ObjectHideFlags: 0
@@ -5232,13 +5244,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2105784479}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0.3858255, w: 0.9225718}
   m_LocalPosition: {x: -5.27, y: -2.64, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 303366073}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 45.39}
 --- !u!212 &2105784481
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -5303,9 +5315,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0e00fc3df0292eb4e947640d565361fe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  pullIn: 1
   comeInFromPos: {x: -14.29, y: -1.15, z: 0}
   comeInDelay: 0.2
   comeInDuration: 0.7
+  pullOut: 0
+  pullOutPos: {x: 0, y: 0, z: 0}
+  pullOutRot: 0
+  pullOutDelay: 0.2
+  pullOutDuration: 0.35
+  pullInEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  pullOutEvent:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

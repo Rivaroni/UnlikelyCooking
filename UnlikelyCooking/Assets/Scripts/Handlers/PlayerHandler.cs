@@ -23,6 +23,7 @@ public class PlayerHandler : MonoBehaviour
 
     private MixingBowl currentMixingBowl;
     private bool isPerformingMixing = false;
+    private bool samePickup;
 
     // Added for SwipeHandler
     private SwipeHandler currentSwipeHandler;
@@ -104,7 +105,7 @@ public class PlayerHandler : MonoBehaviour
         {
             if (Input.GetMouseButtonDown(0))
             {
-                dropTimer = 0.25f;
+                dropTimer = 0.2f;
                 motionDetector.BeginDetection();
                 heldTool.OnUseStart();
             }
@@ -117,13 +118,52 @@ public class PlayerHandler : MonoBehaviour
 
             HandleToolMotionInteraction(mouseWorldPos); // part of the fast implementation
 
-            if (Input.GetMouseButtonUp(0) && dropTimer > 0) // probably more intuitive to change it so left click still drops the tool when placed on an empty area, so keeping motion with left click
+            if (Input.GetMouseButtonUp(0)) // probably more intuitive to change it so left click still drops the tool when placed on an empty area, so keeping motion with left click
             {
-                HandleInteraction(mouseWorldPos);
+                if(!samePickup && dropTimer > 0)
+                {
+                    HandleInteraction(mouseWorldPos);
+                }else
+                {
+                    samePickup = false;
+                }
             }
         }
 
         dropTimer -= Time.deltaTime;
+    }
+
+    public void StopInteractions()
+    {
+        canInteractWithStuff = false;
+        if (heldIngredient != null)
+        {
+            if (heldIngredient.GetContainer() != null)
+            {
+                heldIngredient.transform.SetParent(null);
+            }
+            heldIngredient.OnInteractionEnd(currentTool);
+            heldIngredient = null;
+
+            return;
+        }
+
+        // Can check here if we hit an ingredient and then see if the ingredient cant be cut or whatever
+        if (heldTool != null)
+        {
+            Debug.Log("Dropped tool current tool: " + currentTool);
+            heldTool.OnInteractionEnd(currentTool);
+            heldTool = null;
+            motionDetector.EndDetection();
+            currentTool = ToolType.Hand;
+
+            return;
+        }
+
+        if (currentHoveredObject != null)
+        {
+            currentHoveredObject.OnHoverExit();
+        }
     }
 
 private void HandleToolMotionInteraction(Vector3 position)
@@ -320,6 +360,7 @@ private void HandleToolMotionInteraction(Vector3 position)
             if (interactable.Type == InteractableType.Tool)
             {
                 heldTool = interactable.GetObject().GetComponent<Tool>();
+                samePickup = true;
                 currentTool = heldTool.GetToolType();
 
                 motionDetector.motionShape = heldTool.GetMotionShape();

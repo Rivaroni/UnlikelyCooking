@@ -5,6 +5,7 @@ using DG.Tweening;
 
 public class Packet : InteractableHandler
 {
+    public AudioClip cutSfx, pulloutSfx;
     public SpriteData spriteData;
     public Vector3[] moveOnOpen;
     public GameObject[] heldIngredients;
@@ -80,6 +81,7 @@ public class Packet : InteractableHandler
 
         transform.DOScale(1f, 0.2f).SetDelay(0.2f);
 
+        AudioManager.Instance.PlaySoundEffect(cutSfx);
         if (!spriteData.canOpen)
         {
             transform.DOKill();
@@ -110,6 +112,11 @@ public class Packet : InteractableHandler
         col.enabled = false;
         isPulled = true;
         spriteRenderer.sprite = spriteData.emptySprite;
+
+        if(spriteData.canOpen)
+        {
+            AudioManager.Instance.PlaySoundEffect(pulloutSfx);
+        }
     }
 
     public override void OnInteractionEnd(ToolType toolUsed)

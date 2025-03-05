@@ -8,6 +8,7 @@ using Yarn.Unity;
 public class GameHandler : MonoBehaviour
 {
     public event Action<float> OnSpecialEvent;
+    public event Action OnCompletionEvent;
     public DialogueRunner dialogueRunner;
     public PlayerHandler playerHandler;
     public static GameHandler Instance { get; private set; }
@@ -17,7 +18,6 @@ public class GameHandler : MonoBehaviour
         MainMenu,
         Level1, 
         Memory1,
-        Eating1,
         CookbookFound,
         Level2,
         Level3,
@@ -33,7 +33,6 @@ public class GameHandler : MonoBehaviour
     {
         { GameScene.MainMenu, "MainMenu" },
         { GameScene.Level1, "RamenQuestScene" },
-        { GameScene.Eating1, "RamenEatingScene"},
         { GameScene.CookbookFound, "FindCookbookScene" },
         { GameScene.Memory1, "KbbqMemory"},
         { GameScene.Level2, "KbbqScene" },
@@ -84,6 +83,14 @@ public class GameHandler : MonoBehaviour
         else
         {
             Destroy(gameObject);
+        }
+    }
+
+    private void Update()
+    {
+        if(Input.GetKeyDown(KeyCode.Space))
+        {
+            CompletionEvent();
         }
     }
 
@@ -275,9 +282,6 @@ private IEnumerator FadeAndChangeScene(string scene)
         switch (CurrentScene)
         {
             case GameScene.Level1:
-                FadeAndChangeSceneEnum(GameScene.Eating1);
-                break;
-            case GameScene.Eating1:
                 FadeAndChangeSceneEnum(GameScene.CookbookFound);
                 break;
             case GameScene.CookbookFound:
@@ -323,5 +327,10 @@ private IEnumerator FadeAndChangeScene(string scene)
         yield return new WaitForSeconds(delay);
 
         OnSpecialEvent?.Invoke(0);
+    }
+
+    public void CompletionEvent()
+    {
+        OnCompletionEvent?.Invoke();
     }
 }

@@ -104,6 +104,8 @@ public class Ingredient : InteractableHandler
             currentContainer.RemoveIngredient(this);
         }
 
+        if(data.pickupSound != null)
+            AudioManager.Instance.PlaySoundEffect(data.pickupSound);
         PlayPickupAnimation();
         isBeingDropped = false;
         isReturning = false;
@@ -156,6 +158,8 @@ public class Ingredient : InteractableHandler
                 isBeingDropped = true;
                 PlayDropAnimation();
                 spriteRenderer.sortingOrder -= 6;
+                if(data.dropSound != null)
+                    AudioManager.Instance.PlaySoundEffect(data.dropSound);
                 break;
             case ToolType.Knife:
                 break;
