@@ -12673,7 +12673,7 @@ MonoBehaviour:
       containerSprite: {fileID: -276814064, guid: 809ea563495db4bffb057bab538aa2e2, type: 3}
       hideIngredient: 1
     - ingredientType: 33
-      containerSprite: {fileID: -276814064, guid: 809ea563495db4bffb057bab538aa2e2, type: 3}
+      containerSprite: {fileID: -1733282731, guid: e23db165db6dd49cfa01312059e821fe, type: 3}
       hideIngredient: 1
 --- !u!61 &1868571968
 BoxCollider2D:
