@@ -77,6 +77,7 @@ public class CookingHandler : MonoBehaviour
                     if(isFlipped)
                     {
                         isTopSideCooked = true;
+                        ingredient.EnableInteractions(true);
                         Debug.Log($"{data.ingredientName} top side cooked!");
                         AudioManager.Instance.PlaySoundEffect(cookClip);
                         ingredient.UpdateSprite();
@@ -84,6 +85,7 @@ public class CookingHandler : MonoBehaviour
                     else
                     {
                         isBottomSideCooked = true;
+                        ingredient.EnableInteractions(true);
                         Debug.Log($"{data.ingredientName} bottom side cooked!");
                         ingredient.UpdateSprite();
                         AudioManager.Instance.PlaySoundEffect(cookClip);
