@@ -4,6 +4,8 @@ using UnityEngine;
 
 public class CookingHandler : MonoBehaviour
 {
+    public AudioSource cookingSource;
+
     private Ingredient ingredient;
     private IngredientData data;
     private SpriteRenderer spriteRenderer;
@@ -46,12 +48,16 @@ public class CookingHandler : MonoBehaviour
                 CookIngredient(containerTemperature);
             }
         }
+
+        cookingSource.volume = Mathf.Clamp01(cookingSource.volume -= Time.deltaTime);
     }
 
     private void CookIngredient(float containerTemperature)
     {
         if (!canCook)
             return;
+
+        cookingSource.volume = 1;
 
         if (
             (!data.requiresFlipping && !isCooked) || 

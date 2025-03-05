@@ -64,14 +64,14 @@ public class ComerIn : MonoBehaviour
         {
             if(pickupAnimation)
             {
-                transform.DOScale(1.1f, pullOutDelay);
-                transform.DOScale(1, pullOutDelay).SetDelay(pullOutDuration + pullOutDelay + 0.5f);
+                transform.DOScale(1.1f, pullOutDelay).SetDelay(0.5f);
+                transform.DOScale(1, pullOutDelay).SetDelay(pullOutDuration + pullOutDelay + 0.5f + 0.5f);
             }
-            transform.DOMove(pullOutPos, pullOutDuration).SetDelay(pullOutDelay + 0.25f);
+            transform.DOMove(pullOutPos, pullOutDuration).SetDelay(pullOutDelay + 0.25f + 0.5f);
             //transform.DOPunchScale(Vector3.one * 0.025f, 0.15f).SetDelay(pullOutDuration + pullOutDelay);
         }
 
-        transform.DORotate(Vector3.forward * pullOutRot, pullOutDuration).SetDelay(pullOutDelay + 0.1f);
+        transform.DORotate(Vector3.forward * pullOutRot, pullOutDuration).SetDelay(pullOutDelay + 0.1f + 0.5f);
 
         pullOutEvent?.Invoke();
     }

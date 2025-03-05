@@ -29,6 +29,9 @@ public class AudioManager : MonoBehaviour
 
     public void PlaySoundEffect(AudioClip clip, float volume = 1, float pitch = 1)
     {
+        if (clip == null)
+            return;
+
         soundeffectSource.pitch = pitch;
         soundeffectSource.PlayOneShot(clip, volume);
     }

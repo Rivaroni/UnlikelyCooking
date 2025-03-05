@@ -188,6 +188,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bb92fb35337addf4d87589af4f25e07b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  cutSfx: {fileID: 0}
+  pulloutSfx: {fileID: 0}
   spriteData:
     interactableType: 6
     defaultSprite: {fileID: 827965609, guid: 9069497ffb9b54846a6e9c7392c1b402, type: 3}
@@ -1619,6 +1621,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f915f6f4d53f487c9caeb2b5db1a4ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  cookingSource: {fileID: 0}
   canCook: 1
   isFlipped: 0
   isCooked: 0
@@ -1664,6 +1667,8 @@ MonoBehaviour:
     stages: []
   spriteRenderers: {fileID: 0}
   ignoreHover: 0
+  useTargetPos: 0
+  optionalTargetPos: {x: 0, y: 0, z: 0}
 --- !u!212 &345458132
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -1923,6 +1928,8 @@ MonoBehaviour:
     stages: []
   toolMotion: {fileID: 11400000, guid: ccf755ff31210334cb41d966c6fe10bf, type: 2}
   toolType: 2
+  useTargetPos: 0
+  optionalTargetPos: {x: 0, y: 0, z: 0}
 --- !u!212 &370963653
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -2737,6 +2744,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f915f6f4d53f487c9caeb2b5db1a4ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  cookingSource: {fileID: 0}
   canCook: 0
   isFlipped: 0
   isCooked: 0
@@ -2782,7 +2790,10 @@ MonoBehaviour:
     stages: []
   spriteRenderers: {fileID: 0}
   ignoreHover: 0
+  useTargetPos: 0
+  optionalTargetPos: {x: 0, y: 0, z: 0}
   isOpen: 0
+  validToolType: 2
 --- !u!212 &595771352
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -3012,6 +3023,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 323d77a6f9f99da488585ef128f3935f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  fireSound: {fileID: 0}
   customEase:
     serializedVersion: 2
     m_Curve:
@@ -3487,6 +3499,8 @@ MonoBehaviour:
     stages: []
   spriteRenderers: {fileID: 0}
   ignoreHover: 0
+  useTargetPos: 0
+  optionalTargetPos: {x: 0, y: 0, z: 0}
   butterData: {fileID: 11400000, guid: ffc2c384cf0c805438d152e2ed7c69fa, type: 2}
   garlicData: {fileID: 11400000, guid: eb5af93897f79b24d99e4ce3d85b9592, type: 2}
   cookingContainer: {fileID: 0}
@@ -3588,6 +3602,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ce684c1ac9e6a4f67a344688c25e74b6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  fireSoundEffect: {fileID: 0}
+  boilingWaterSource: {fileID: 0}
   angleStepping: 20
   fire: {fileID: 625059874}
   boilingPS: {fileID: 1407993589}
@@ -9216,6 +9232,8 @@ MonoBehaviour:
     stages: []
   toolMotion: {fileID: 11400000, guid: d18b052b09f3c4243a47c17237fa6dbd, type: 2}
   toolType: 3
+  useTargetPos: 0
+  optionalTargetPos: {x: 0, y: 0, z: 0}
 --- !u!61 &1300995798
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -14515,6 +14533,8 @@ MonoBehaviour:
     stages: []
   toolMotion: {fileID: 11400000, guid: f27b05aaafeeba94198b06b01cfe0d34, type: 2}
   toolType: 4
+  useTargetPos: 0
+  optionalTargetPos: {x: 0, y: 0, z: 0}
   heldSprite: {fileID: -2053055042, guid: f07f732576110463f875dceff02e3894, type: 3}
   usingParticles: {fileID: 1783783304}
 --- !u!58 &1451588600
@@ -15038,6 +15058,8 @@ MonoBehaviour:
     stages: []
   spriteRenderers: {fileID: 0}
   ignoreHover: 0
+  useTargetPos: 0
+  optionalTargetPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1736497142
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15050,6 +15072,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f915f6f4d53f487c9caeb2b5db1a4ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  cookingSource: {fileID: 0}
   canCook: 0
   isFlipped: 0
   isCooked: 0
@@ -15444,6 +15467,8 @@ MonoBehaviour:
     stages: []
   toolMotion: {fileID: 11400000, guid: f27b05aaafeeba94198b06b01cfe0d34, type: 2}
   toolType: 5
+  useTargetPos: 0
+  optionalTargetPos: {x: 0, y: 0, z: 0}
   heldSprite: {fileID: 164767281, guid: f07f732576110463f875dceff02e3894, type: 3}
   usingParticles: {fileID: 1113531964}
 --- !u!58 &1775456580
@@ -15561,6 +15586,7 @@ GameObject:
   - component: {fileID: 1782967843}
   - component: {fileID: 1782967841}
   - component: {fileID: 1782967842}
+  - component: {fileID: 1782967844}
   m_Layer: 7
   m_Name: Grill
   m_TagString: Untagged
@@ -15708,6 +15734,102 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!82 &1782967844
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1782967837}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 8128340164930379335, guid: da7bc11e5e8974a4994e9d1bc1f26648, type: 2}
+  m_audioClip: {fileID: 8300000, guid: 790bebe7113e7984da6c13acafb2f135, type: 3}
+  m_PlayOnAwake: 1
+  m_Volume: 0.2
+  m_Pitch: 1
+  Loop: 1
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &1783783301
 GameObject:
   m_ObjectHideFlags: 0
@@ -20782,6 +20904,7 @@ GameObject:
   - component: {fileID: 1936738830}
   - component: {fileID: 1936738834}
   - component: {fileID: 1936738835}
+  - component: {fileID: 1936738836}
   m_Layer: 6
   m_Name: Meat
   m_TagString: Ingredient
@@ -20801,6 +20924,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f915f6f4d53f487c9caeb2b5db1a4ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  cookingSource: {fileID: 1936738836}
   canCook: 1
   isFlipped: 0
   isCooked: 0
@@ -20846,6 +20970,8 @@ MonoBehaviour:
     stages: []
   spriteRenderers: {fileID: 0}
   ignoreHover: 0
+  useTargetPos: 0
+  optionalTargetPos: {x: 0, y: 0, z: 0}
 --- !u!212 &1936738832
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -21091,6 +21217,102 @@ MonoBehaviour:
   pullOutEvent:
     m_PersistentCalls:
       m_Calls: []
+--- !u!82 &1936738836
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1936738828}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 8128340164930379335, guid: da7bc11e5e8974a4994e9d1bc1f26648, type: 2}
+  m_audioClip: {fileID: 8300000, guid: 63512ddee92fe4c46affb41ea2c92078, type: 3}
+  m_PlayOnAwake: 1
+  m_Volume: 0
+  m_Pitch: 1
+  Loop: 1
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &1966565528
 GameObject:
   m_ObjectHideFlags: 0
@@ -21692,7 +21914,10 @@ MonoBehaviour:
     stages: []
   spriteRenderers: {fileID: 0}
   ignoreHover: 0
+  useTargetPos: 0
+  optionalTargetPos: {x: 0, y: 0, z: 0}
   isOpen: 0
+  validToolType: 2
 --- !u!114 &2144809356
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21705,6 +21930,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f915f6f4d53f487c9caeb2b5db1a4ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  cookingSource: {fileID: 0}
   canCook: 0
   isFlipped: 0
   isCooked: 0

@@ -36,14 +36,15 @@ public class FireSpriteHandler : MonoBehaviour
         if(fireEnabled && value < 0.05f)
         {
             fireEnabled = false;
-            if (fireSound.isPlaying)
+            if (fireSound != null && fireSound.isPlaying)
                 fireSound.Stop();
             transform.DOScale(0, 0.15f).SetEase(customEase);
         }else if(!fireEnabled && value > 0.05f)
         {
             transform.DOKill();
             fireEnabled = true;
-            fireSound.Play();
+            if(fireSound != null)
+                fireSound.Play();
         }
 
         if(fireEnabled)

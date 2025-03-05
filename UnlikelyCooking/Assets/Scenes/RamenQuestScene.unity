@@ -2096,6 +2096,8 @@ MonoBehaviour:
     stages: []
   toolMotion: {fileID: 11400000, guid: ccf755ff31210334cb41d966c6fe10bf, type: 2}
   toolType: 2
+  useTargetPos: 0
+  optionalTargetPos: {x: 0, y: 0, z: 0}
 --- !u!212 &580660669
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -2579,7 +2581,10 @@ MonoBehaviour:
     stages: []
   spriteRenderers: {fileID: 0}
   ignoreHover: 0
+  useTargetPos: 0
+  optionalTargetPos: {x: 0, y: 0, z: 0}
   isOpen: 0
+  validToolType: 2
 --- !u!212 &595771352
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -2883,7 +2888,7 @@ AudioSource:
   m_GameObject: {fileID: 625059872}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 8128340164930379335, guid: da7bc11e5e8974a4994e9d1bc1f26648, type: 2}
   m_audioClip: {fileID: 8300000, guid: 1cc10409cc05a7a4f8a251fe9a663128, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 0.1
@@ -3460,7 +3465,7 @@ AudioSource:
   m_GameObject: {fileID: 982491444}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 8128340164930379335, guid: da7bc11e5e8974a4994e9d1bc1f26648, type: 2}
   m_audioClip: {fileID: 8300000, guid: 790bebe7113e7984da6c13acafb2f135, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1
@@ -10106,7 +10111,7 @@ AudioSource:
   m_GameObject: {fileID: 1407993587}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 8128340164930379335, guid: da7bc11e5e8974a4994e9d1bc1f26648, type: 2}
   m_audioClip: {fileID: 8300000, guid: bfd40554a8175e84f9bc89576f3419ca, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 0
@@ -10695,6 +10700,8 @@ MonoBehaviour:
     stages: []
   spriteRenderers: {fileID: 0}
   ignoreHover: 0
+  useTargetPos: 0
+  optionalTargetPos: {x: 0, y: 0, z: 0}
 --- !u!114 &1736497142
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12692,7 +12699,10 @@ MonoBehaviour:
     stages: []
   spriteRenderers: {fileID: 0}
   ignoreHover: 0
+  useTargetPos: 0
+  optionalTargetPos: {x: 0, y: 0, z: 0}
   isOpen: 0
+  validToolType: 2
 --- !u!114 &2144809356
 MonoBehaviour:
   m_ObjectHideFlags: 0
