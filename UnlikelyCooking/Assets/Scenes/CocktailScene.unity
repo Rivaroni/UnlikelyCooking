@@ -6647,7 +6647,7 @@ MonoBehaviour:
       hideIngredient: 0
     - ingredientType: 28
       containerSprite: {fileID: 1586847705, guid: 64d3416c06e184f12b78fe9b342d4188, type: 3}
-      hideIngredient: 1
+      hideIngredient: 0
 --- !u!212 &2012222562
 SpriteRenderer:
   m_ObjectHideFlags: 0
