@@ -35,6 +35,14 @@ MonoBehaviour:
         soundEffect: {fileID: 0}
         enableObject: 0
         disableObject: 0
+        changeSpriteColor: 0
+        ignoreHover: 0
+        returnToOrigin: 0
+        moveToPoint: 0
+        targetPosition: {x: 0, y: 0, z: 0}
+        moveDuration: 1
+        easeType: 6
+        moveBackOnceDone: 0
       waitingMessage: 
       waitingSound: {fileID: 0}
     isCompleted: 1
@@ -56,6 +64,14 @@ MonoBehaviour:
         soundEffect: {fileID: 0}
         enableObject: 0
         disableObject: 0
+        changeSpriteColor: 0
+        ignoreHover: 0
+        returnToOrigin: 0
+        moveToPoint: 0
+        targetPosition: {x: 0, y: 0, z: 0}
+        moveDuration: 1
+        easeType: 6
+        moveBackOnceDone: 0
       waitingMessage: 
       waitingSound: {fileID: 0}
     isCompleted: 1
@@ -93,10 +109,32 @@ MonoBehaviour:
         soundEffect: {fileID: 0}
         enableObject: 0
         disableObject: 0
+        changeSpriteColor: 0
+        ignoreHover: 0
+        returnToOrigin: 0
+        moveToPoint: 0
+        targetPosition: {x: 0, y: 0, z: 0}
+        moveDuration: 1
+        easeType: 6
+        moveBackOnceDone: 0
       waitingMessage: 
       waitingSound: {fileID: 0}
     isCompleted: 1
     isHidden: 0
+  - instruction: Disable Collider
+    validInteractions:
+    - targetObjectType: 33
+      interactionType: 26
+      isCompleted: 0
+    enforceOrder: 0
+    isWaitingStep: 0
+    waitStepData:
+      waitTime: 99
+      stateChangesOnComplete: []
+      waitingMessage: 
+      waitingSound: {fileID: 0}
+    isCompleted: 0
+    isHidden: 1
   - instruction: 'Toss meat on grill
 
 '
