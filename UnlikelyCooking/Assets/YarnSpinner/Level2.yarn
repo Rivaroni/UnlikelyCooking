@@ -27,20 +27,64 @@ Just another meal to get through.
 title: Lvl3Player
 tags:
 ---
-<<wait  2>>
-Hmmm, how did grandma use to make these...
+<<wait 3>>
+<<if get_memory_watched()>>
+    <<jump TMemoryWatchedDialogue>>
+<<else>>
+    <<jump TNoMemoryDialogue>>
+<<endif>>
+===
+
+title: TMemoryWatchedDialogue
+tags:
+---
+Wow, I can still hear Grandma's voice so clearly...
+I wonder if Mom still makes tamales for Christmas. I haven't been home in so long.
+I should call Mom. Maybe we could make these together sometime.
+===
+
+title: TNoMemoryDialogue
+tags:
+---
+Hmmm, how did grandma use to make these tamales...
+She always said food was a way to keep someone's memory alive.
+I've been letting her fade away, haven't I?
 ===
 
 title: Lvl4Player
 tags:
 ---
-<<wait  2>>
+<<wait 3>>
+<<if get_memory_watched()>>
+    <<jump CMemoryWatchedDialogue>>
+<<else>>
+    <<jump CNoMemoryDialogue>>
+<<endif>>
+===
+
+title: CMemoryWatchedDialogue
+tags:
+---
+When did we all drift apart? One missed call becomes two, then suddenly it's been months.
+Maybe it's not too late to reach out. A simple text wouldn't hurt.
+Kevin always said "some things matter more than work." I forgot to listen.
+===
+
+title: CNoMemoryDialogue
+tags:
+---
 I could use a drink...
+When did I stop making time for friends? For anything I enjoy?
+Maybe making a proper SIDECAR will help me remember what it felt like.
 ===
 
 title: Lvl5Player
 tags:
 ---
-<<wait  2>>
+<<wait 2>>
 Let's try something a little more fancy.
+Looking back, I've been living on autopilot for too long.
+All these memories - Grandma's patient hands, friends laughing around the KBBQ, Kevin's toast...
+They're not just about food. They're about connection.
+Maybe that's what I've been missing all along.
 ===
