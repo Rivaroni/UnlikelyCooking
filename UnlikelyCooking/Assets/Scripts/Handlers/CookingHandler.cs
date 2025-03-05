@@ -50,7 +50,8 @@ public class CookingHandler : MonoBehaviour
             }
         }
 
-        cookingSource.volume = Mathf.Clamp01(cookingSource.volume -= Time.deltaTime);
+        if(cookingSource != null)
+            cookingSource.volume = Mathf.Clamp01(cookingSource.volume -= Time.deltaTime);
     }
 
     private void CookIngredient(float containerTemperature)
@@ -58,7 +59,8 @@ public class CookingHandler : MonoBehaviour
         if (!canCook)
             return;
 
-        cookingSource.volume = 1;
+        if (cookingSource != null)
+            cookingSource.volume = 1;
 
         if (
             (!data.requiresFlipping && !isCooked) || 
