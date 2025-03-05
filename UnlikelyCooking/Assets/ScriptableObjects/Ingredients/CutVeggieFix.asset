@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 99cbbc9418fc2b9449723c8dd3a891a5, type: 3}
+  m_Name: CutVeggieFix
+  m_EditorClassIdentifier: 
+  ingredientName: VeggieFix
+  sprites:
+    interactableType: 6
+    defaultSprite: {fileID: 542476316, guid: 5334410d21c53ba4db0223cb2e3fde6d, type: 3}
+    defaultSpriteOutline: {fileID: 385721438, guid: b8bf39d380a463b459bba40f9e603104, type: 3}
+    canCook: 0
+    cookedSprite: {fileID: 0}
+    cookedSpriteOutline: {fileID: 0}
+    burnedSprite: {fileID: 0}
+    burnedSpriteOutline: {fileID: 0}
+    canFlip: 0
+    flippedRawSprite: {fileID: 0}
+    flippedRawSpriteOutline: {fileID: 0}
+    flippedCookedSprite: {fileID: 0}
+    flippedCookedSpriteOutline: {fileID: 0}
+    flippedBurnedSprite: {fileID: 0}
+    flippedBurnedSpriteOutline: {fileID: 0}
+    canOpen: 1
+    cutSprite: {fileID: 239694887, guid: 28d6957a06515f346b63703448cacb2a, type: 3}
+    cutSpriteOutline: {fileID: -51249745, guid: b8bf39d380a463b459bba40f9e603104, type: 3}
+    emptySprite: {fileID: -2083270450, guid: 39da6e799112f634eb667c2c0be4f581, type: 3}
+    isTool: 0
+    usingToolSprite: {fileID: 0}
+    isContainer: 0
+    stages: []
+  cookTime: 5
+  burnThreshold: 10
+  minCookTemperature: 100
+  requiresFlipping: 0
+  validTools: 00000000
+  pickupSound: {fileID: 0}
+  dropSound: {fileID: 0}

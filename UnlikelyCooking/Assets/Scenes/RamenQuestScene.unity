@@ -389,6 +389,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0e00fc3df0292eb4e947640d565361fe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  finalOne: 0
   pullIn: 1
   comeInFromPos: {x: -8.18, y: 9.28, z: 0}
   comeInDelay: 0.2
@@ -2405,6 +2406,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0e00fc3df0292eb4e947640d565361fe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  finalOne: 0
   pullIn: 1
   comeInFromPos: {x: -11.26, y: 8.03, z: 0}
   comeInDelay: 0.3
@@ -2651,6 +2653,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0e00fc3df0292eb4e947640d565361fe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  finalOne: 0
   pullIn: 0
   comeInFromPos: {x: 0, y: 0, z: 0}
   comeInDelay: 0.2
@@ -4665,6 +4668,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0e00fc3df0292eb4e947640d565361fe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  finalOne: 0
   pullIn: 0
   comeInFromPos: {x: 0, y: 0, z: 0}
   comeInDelay: 0.2
@@ -4948,6 +4952,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0e00fc3df0292eb4e947640d565361fe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  finalOne: 0
   pullIn: 1
   comeInFromPos: {x: 0, y: 8.79, z: 0}
   comeInDelay: 0.1
@@ -10675,7 +10680,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0c99ffd1f59df482ca78fe9510c98e14, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  data: {fileID: 11400000, guid: d704816cf35d54757a725a16fd9f925d, type: 2}
+  data: {fileID: 11400000, guid: 32f3a198326444b149d6a7f6521664c2, type: 2}
   spriteData:
     interactableType: 0
     defaultSprite: {fileID: 0}
@@ -11041,6 +11046,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0e00fc3df0292eb4e947640d565361fe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  finalOne: 0
   pullIn: 1
   comeInFromPos: {x: 19, y: 1.84, z: 0}
   comeInDelay: 0
@@ -11437,6 +11443,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0e00fc3df0292eb4e947640d565361fe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  finalOne: 0
   pullIn: 0
   comeInFromPos: {x: 0, y: 0, z: 0}
   comeInDelay: 0.2
@@ -12712,7 +12719,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d7a002d9ec70e234c889076c2076b2c9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  data: {fileID: 11400000, guid: 413534dbf818a3b4488f71527a5f40bb, type: 2}
+  data: {fileID: 11400000, guid: 2c60e89feefc44d8e8199fae8f44248f, type: 2}
   spriteData:
     interactableType: 0
     defaultSprite: {fileID: 0}
@@ -12775,6 +12782,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0e00fc3df0292eb4e947640d565361fe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  finalOne: 0
   pullIn: 0
   comeInFromPos: {x: 0, y: 0, z: 0}
   comeInDelay: 0.2
@@ -16759,6 +16767,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0e00fc3df0292eb4e947640d565361fe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  finalOne: 0
   pullIn: 1
   comeInFromPos: {x: 0, y: 14.56, z: 0}
   comeInDelay: 0.4
