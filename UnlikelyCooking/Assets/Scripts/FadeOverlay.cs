@@ -24,7 +24,8 @@ public class FadeOverlay : MonoBehaviour
     {
         if (startFadeOut)
         {
-            GameHandler.Instance.TriggerEverythingComeIn(0.35f);
+            if(GameHandler.Instance != null)
+                GameHandler.Instance.TriggerEverythingComeIn(0.35f);
         }
         yield return StartCoroutine(Fade(1, 0, time));
     }
