@@ -5231,6 +5231,10 @@ PrefabInstance:
       propertyPath: smudgeId
       value: mix
       objectReference: {fileID: 0}
+    - target: {fileID: 8901809938343400153, guid: 4cf03d55ccbfc471fa2af7df31d4417d, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: fabe376a1648abe46ae921a416d54e82, type: 3}
     - target: {fileID: 8948962944733105542, guid: 4cf03d55ccbfc471fa2af7df31d4417d, type: 3}
       propertyPath: m_RaycastTarget
       value: 0

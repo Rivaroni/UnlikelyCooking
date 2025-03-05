@@ -9,14 +9,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 0}
+  m_Script: {fileID: 11500000, guid: 99cbbc9418fc2b9449723c8dd3a891a5, type: 3}
   m_Name: CutVeggies
   m_EditorClassIdentifier: Assembly-CSharp::IngredientData
-  ingredientName: CutVeggies
+  ingredientName: 
   sprites:
-    interactableType: 6
-    defaultSprite: {fileID: 542476316, guid: 5334410d21c53ba4db0223cb2e3fde6d, type: 3}
-    defaultSpriteOutline: {fileID: 385721438, guid: b8bf39d380a463b459bba40f9e603104, type: 3}
+    interactableType: 0
+    defaultSprite: {fileID: 0}
+    defaultSpriteOutline: {fileID: 0}
     canCook: 0
     cookedSprite: {fileID: 0}
     cookedSpriteOutline: {fileID: 0}
@@ -29,22 +29,18 @@ MonoBehaviour:
     flippedCookedSpriteOutline: {fileID: 0}
     flippedBurnedSprite: {fileID: 0}
     flippedBurnedSpriteOutline: {fileID: 0}
-    canOpen: 1
-    cutSprite: {fileID: 239694887, guid: 28d6957a06515f346b63703448cacb2a, type: 3}
-    cutSpriteOutline: {fileID: -51249745, guid: b8bf39d380a463b459bba40f9e603104, type: 3}
-    emptySprite: {fileID: -2083270450, guid: 39da6e799112f634eb667c2c0be4f581, type: 3}
+    canOpen: 0
+    cutSprite: {fileID: 0}
+    cutSpriteOutline: {fileID: 0}
+    emptySprite: {fileID: 0}
     isTool: 0
     usingToolSprite: {fileID: 0}
     isContainer: 0
     stages: []
-  rawSprite: {fileID: 239694887, guid: 28d6957a06515f346b63703448cacb2a, type: 3}
-  cookedSprite: {fileID: 239694887, guid: 28d6957a06515f346b63703448cacb2a, type: 3}
-  flippedRawSprite: {fileID: -2083270450, guid: 39da6e799112f634eb667c2c0be4f581, type: 3}
-  flippedCookedSprite: {fileID: 0}
   cookTime: 5
   burnThreshold: 10
   minCookTemperature: 100
   requiresFlipping: 0
-  validTools: 00000000
+  validTools: 
   pickupSound: {fileID: 0}
   dropSound: {fileID: 0}

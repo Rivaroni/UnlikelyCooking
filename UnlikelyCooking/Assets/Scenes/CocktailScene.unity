@@ -4545,6 +4545,10 @@ PrefabInstance:
       propertyPath: smudgeId
       value: lemon
       objectReference: {fileID: 0}
+    - target: {fileID: 8901809938343400153, guid: 4cf03d55ccbfc471fa2af7df31d4417d, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: b2d3cff59e9fd674eb8452edddd92670, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
