@@ -298,6 +298,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bb92fb35337addf4d87589af4f25e07b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  cutSfx: {fileID: 0}
+  pulloutSfx: {fileID: 0}
   spriteData:
     interactableType: 6
     defaultSprite: {fileID: -1883180751, guid: 3ae10153f30f445b49c01450d9fdb2f0, type: 3}
@@ -1432,6 +1434,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bb92fb35337addf4d87589af4f25e07b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  cutSfx: {fileID: 0}
+  pulloutSfx: {fileID: 0}
   spriteData:
     interactableType: 6
     defaultSprite: {fileID: 1521281929, guid: 3ae10153f30f445b49c01450d9fdb2f0, type: 3}
@@ -1932,9 +1936,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0e00fc3df0292eb4e947640d565361fe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  pullIn: 1
   comeInFromPos: {x: -15.02, y: -3.79, z: 0}
   comeInDelay: 0.24
   comeInDuration: 0.59
+  pullOut: 0
+  pickupAnimation: 0
+  pullOutPos: {x: 0, y: 0, z: 0}
+  pullOutRot: 0
+  pullOutDelay: 0.2
+  pullOutDuration: 0.35
+  pullInEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  pullOutEvent:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!212 &399540492
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -2353,6 +2370,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f915f6f4d53f487c9caeb2b5db1a4ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  cookingSource: {fileID: 0}
+  cookClip: {fileID: 0}
   canCook: 0
   isFlipped: 0
   isCooked: 0
@@ -2523,6 +2542,7 @@ GameObject:
   - component: {fileID: 625059873}
   - component: {fileID: 625059875}
   - component: {fileID: 625059874}
+  - component: {fileID: 625059876}
   m_Layer: 0
   m_Name: Fire
   m_TagString: Untagged
@@ -2557,6 +2577,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 323d77a6f9f99da488585ef128f3935f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  fireSound: {fileID: 625059876}
   customEase:
     serializedVersion: 2
     m_Curve:
@@ -2590,6 +2611,7 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+  selfUpdate: 0
   scaleLerpBetween: {x: 0, y: 0.1}
   framesPerSecond: 3
   fireSprites:
@@ -2648,6 +2670,102 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!82 &625059876
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 625059872}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 8128340164930379335, guid: da7bc11e5e8974a4994e9d1bc1f26648, type: 2}
+  m_audioClip: {fileID: 8300000, guid: 1cc10409cc05a7a4f8a251fe9a663128, type: 3}
+  m_PlayOnAwake: 0
+  m_Volume: 0.1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &721562596
 GameObject:
   m_ObjectHideFlags: 0
@@ -2932,6 +3050,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f915f6f4d53f487c9caeb2b5db1a4ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  cookingSource: {fileID: 0}
+  cookClip: {fileID: 0}
   canCook: 0
   isFlipped: 0
   isCooked: 0
@@ -3277,6 +3397,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9b603af9d923147fb9ae2bd307a20595, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  useSound: {fileID: 0}
+  endUseSound: {fileID: 0}
+  pickupSound: {fileID: 0}
+  dropSound: {fileID: 0}
   sprites:
     interactableType: 4
     defaultSprite: {fileID: 21300000, guid: 13386bd853fdda84b96e28b3a58c9baa, type: 3}
@@ -3369,6 +3493,7 @@ GameObject:
   - component: {fileID: 982491448}
   - component: {fileID: 982491447}
   - component: {fileID: 982491446}
+  - component: {fileID: 982491449}
   m_Layer: 6
   m_Name: HeatKnob
   m_TagString: Untagged
@@ -3403,6 +3528,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ce684c1ac9e6a4f67a344688c25e74b6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  fireSoundEffect: {fileID: 982491449}
+  boilingWaterSource: {fileID: 1407993591}
   angleStepping: 20
   fire: {fileID: 625059874}
   boilingPS: {fileID: 1407993589}
@@ -3531,6 +3658,102 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!82 &982491449
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 982491444}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 8128340164930379335, guid: da7bc11e5e8974a4994e9d1bc1f26648, type: 2}
+  m_audioClip: {fileID: 8300000, guid: 790bebe7113e7984da6c13acafb2f135, type: 3}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 1
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &1035374248
 GameObject:
   m_ObjectHideFlags: 0
@@ -3713,6 +3936,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f915f6f4d53f487c9caeb2b5db1a4ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  cookingSource: {fileID: 0}
+  cookClip: {fileID: 0}
   canCook: 0
   isFlipped: 0
   isCooked: 0
@@ -4352,9 +4577,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0e00fc3df0292eb4e947640d565361fe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  pullIn: 1
   comeInFromPos: {x: 0, y: 12.28, z: 0}
   comeInDelay: 0.1
   comeInDuration: 0.41
+  pullOut: 0
+  pickupAnimation: 0
+  pullOutPos: {x: 0, y: 0, z: 0}
+  pullOutRot: 0
+  pullOutDelay: 0.2
+  pullOutDuration: 0.35
+  pullInEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  pullOutEvent:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &1358305536
 GameObject:
   m_ObjectHideFlags: 0
@@ -4578,6 +4816,7 @@ GameObject:
   - component: {fileID: 1407993590}
   - component: {fileID: 1407993589}
   - component: {fileID: 1407993588}
+  - component: {fileID: 1407993591}
   m_Layer: 0
   m_Name: BoilingParticleSystem
   m_TagString: Untagged
@@ -9398,6 +9637,102 @@ Transform:
   m_Children: []
   m_Father: {fileID: 303366073}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!82 &1407993591
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1407993587}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 8128340164930379335, guid: da7bc11e5e8974a4994e9d1bc1f26648, type: 2}
+  m_audioClip: {fileID: 8300000, guid: bfd40554a8175e84f9bc89576f3419ca, type: 3}
+  m_PlayOnAwake: 1
+  m_Volume: 0
+  m_Pitch: 1
+  Loop: 1
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1001 &1507629241
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9552,9 +9887,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0e00fc3df0292eb4e947640d565361fe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  pullIn: 1
   comeInFromPos: {x: -15.02, y: -3.79, z: 0}
   comeInDelay: 0.24
   comeInDuration: 0.59
+  pullOut: 0
+  pickupAnimation: 0
+  pullOutPos: {x: 0, y: 0, z: 0}
+  pullOutRot: 0
+  pullOutDelay: 0.2
+  pullOutDuration: 0.35
+  pullInEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  pullOutEvent:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!212 &1580671122
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -9634,6 +9982,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f915f6f4d53f487c9caeb2b5db1a4ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  cookingSource: {fileID: 0}
+  cookClip: {fileID: 0}
   canCook: 0
   isFlipped: 0
   isCooked: 0
@@ -9905,9 +10255,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0e00fc3df0292eb4e947640d565361fe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  pullIn: 1
   comeInFromPos: {x: 22.8, y: 1.37, z: 0}
   comeInDelay: 0.1
   comeInDuration: 0.35
+  pullOut: 0
+  pickupAnimation: 0
+  pullOutPos: {x: 0, y: 0, z: 0}
+  pullOutRot: 0
+  pullOutDelay: 0.2
+  pullOutDuration: 0.35
+  pullInEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  pullOutEvent:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &1663895669
 GameObject:
   m_ObjectHideFlags: 0
@@ -10166,6 +10529,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9b603af9d923147fb9ae2bd307a20595, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  useSound: {fileID: 0}
+  endUseSound: {fileID: 0}
+  pickupSound: {fileID: 0}
+  dropSound: {fileID: 0}
   sprites:
     interactableType: 4
     defaultSprite: {fileID: 1767718326, guid: 4ab0110b65e424897a2b7ff5540e38b6, type: 3}
@@ -10369,6 +10736,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f915f6f4d53f487c9caeb2b5db1a4ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  cookingSource: {fileID: 0}
+  cookClip: {fileID: 0}
   canCook: 0
   isFlipped: 0
   isCooked: 0
@@ -10735,6 +11104,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f915f6f4d53f487c9caeb2b5db1a4ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  cookingSource: {fileID: 0}
+  cookClip: {fileID: 0}
   canCook: 0
   isFlipped: 0
   isCooked: 0
