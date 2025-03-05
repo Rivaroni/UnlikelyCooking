@@ -22,7 +22,7 @@ public class ComerIn : MonoBehaviour
     public UnityEngine.Events.UnityEvent pullInEvent;
     public UnityEngine.Events.UnityEvent pullOutEvent;
 
-    private Vector3 ogPosition;
+    protected Vector3 ogPosition;
 
     private void Start()
     {
@@ -48,7 +48,7 @@ public class ComerIn : MonoBehaviour
             GameHandler.Instance.OnCompletionEvent -= GetPulledOut;
     }
 
-    private void GetPulledIn(float extraDelay)
+    public virtual void GetPulledIn(float extraDelay)
     {
         transform.DOMove(ogPosition, comeInDuration).SetDelay(comeInDelay + extraDelay).SetEase(Ease.OutQuad);
         transform.DOPunchRotation(Vector3.forward * Random.Range(-30f, 30f), 0.2f).SetDelay(comeInDelay + extraDelay + 0.1f);
@@ -57,14 +57,14 @@ public class ComerIn : MonoBehaviour
         pullInEvent?.Invoke();
     }
 
-    private void GetPulledOut()
+    public virtual void GetPulledOut()
     {
 
         if(pullOutPos.magnitude > 0.1f)
         {
             if(pickupAnimation)
             {
-                transform.DOScale(1.1f, pullOutDelay).SetDelay(0.5f);
+                transform.DOScale(1.05f, pullOutDelay).SetDelay(0.5f);
                 transform.DOScale(1, pullOutDelay).SetDelay(pullOutDuration + pullOutDelay + 0.5f + 0.5f);
             }
             transform.DOMove(pullOutPos, pullOutDuration).SetDelay(pullOutDelay + 0.25f + 0.5f);
