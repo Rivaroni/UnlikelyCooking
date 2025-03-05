@@ -5,6 +5,7 @@ using DG.Tweening;
 
 public class ComerIn : MonoBehaviour
 {
+    public bool finalOne;
     [Header("Pulling In")]
     public bool pullIn = true;
     public Vector3 comeInFromPos;
@@ -74,6 +75,11 @@ public class ComerIn : MonoBehaviour
         transform.DORotate(Vector3.forward * pullOutRot, pullOutDuration).SetDelay(pullOutDelay + 0.1f + 0.5f);
 
         pullOutEvent?.Invoke();
+
+        if(finalOne)
+        {
+            Camera.main.DOOrthoSize(30.4f, 10).SetDelay(5);
+        }
     }
 
     private void OnDrawGizmosSelected()
