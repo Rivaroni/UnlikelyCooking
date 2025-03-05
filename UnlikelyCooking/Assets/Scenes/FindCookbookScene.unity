@@ -4404,7 +4404,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 506166555885707157, guid: 4cf03d55ccbfc471fa2af7df31d4417d, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -0.00000044330955
+      value: -0.0000005029142
       objectReference: {fileID: 0}
     - target: {fileID: 506166555885707157, guid: 4cf03d55ccbfc471fa2af7df31d4417d, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -4540,7 +4540,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8553267647462714294, guid: 4cf03d55ccbfc471fa2af7df31d4417d, type: 3}
       propertyPath: interactable
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8553267647462714294, guid: 4cf03d55ccbfc471fa2af7df31d4417d, type: 3}
       propertyPath: onFinishedFlipping.m_PersistentCalls.m_Calls.Array.size

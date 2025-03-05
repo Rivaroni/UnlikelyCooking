@@ -31,7 +31,7 @@ MonoBehaviour:
     flippedBurnedSpriteOutline: {fileID: 0}
     canOpen: 1
     cutSprite: {fileID: 1890546251, guid: 5407fc21ac4c9e343b18ba14254458ec, type: 3}
-    cutSpriteOutline: {fileID: 1890546251, guid: 5407fc21ac4c9e343b18ba14254458ec, type: 3}
+    cutSpriteOutline: {fileID: 97900830, guid: e1ae6909cdae3854fb36089254446b4e, type: 3}
     emptySprite: {fileID: 1890546251, guid: 5407fc21ac4c9e343b18ba14254458ec, type: 3}
     isTool: 0
     usingToolSprite: {fileID: 0}

@@ -77,7 +77,8 @@ public class HeatHandler : InteractableHandler
     private void SetTemp(float angleStrength)
     {
         temperature = tempCurve.Evaluate(angleStrength);
-        fireSoundEffect.volume = temperature / 3;
+        if(fireSoundEffect != null)
+            fireSoundEffect.volume = temperature / 3;
         fire.UpdateFire(temperature);
 
         if(temperature > 0.1f)

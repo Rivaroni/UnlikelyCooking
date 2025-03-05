@@ -11,6 +11,10 @@ tags:
 ---
 Did she really slip this in...
 I haven't cooked an actual meal in ages
+<<wait 3>>
+I'm already failing my classes what does it matter
+<<wait 1>>
+<<change_scene KbbqScene>>
 ===
 
 
