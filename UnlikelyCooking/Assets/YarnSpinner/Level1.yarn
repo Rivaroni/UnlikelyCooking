@@ -2,8 +2,8 @@
 tags:
 ---
     It's been a long day...
-    I should eat dinner quickly
-<<wait 5>>
+    I should eat dinner quickly.
+<<wait 10>>
 ===
 
 title: Lvl1Player
@@ -13,61 +13,67 @@ tags:
 <<comeIn 0.35>>
 <<fadeOut 3>>
 <<wait 1>>
-    Player:Maybe I should try something new one of these days.
+    Instant ramen again. Fourth time this week.
+    Maybe I should try something new one of these days.
+    Who am I kidding? When would I have time for that?
 ===
 
 title: Lvl1Mom
 tags:
 ---
-<<wait  20>>
-Mom: You can't just expect me to do everything for you.
+<<wait  50>>
+Mom: Hey sweetie, are you home from school yet?
+Mom: Missed call from Mom
+Mom: What are you eating tonight? 
+Mom: Missed call from Mom
+Mom: Buenas noches, I love you. Call me when you can.
 ===
 
 title: ErrorContainerPlacement
 tags:
 ---
-Player: I don't think I should put that there yet.
+I don't think I should put that there yet.
 ===
 
 title: ErrorRamenPlacement
 tags:
 ---
-Player: Maybe I should turn on the heat first.
+Maybe I should turn on the heat first.
 ===
 
 title: ErrorGeneric
 tags:
 ---
-Player: Hmm, that doesn't seem right.
+Hmm, that doesn't seem right.
 ===
 
 title: ErrorCut
 tags:
 ---
-Player: Hmm, I should probably cut this open first.
+Hmm, I should probably cut this open first.
 ===
 
 title: ErrorSpread
 tags:
 ---
-Player: I dont think I spread this on yet.
+I dont think I spread this on yet.
 ===
 
 title: ErrorMeasuring
 tags:
 ---
-Player: I dont think I pour this in yet.
+I dont think I pour this in yet.
 ===
 
 
 title: DoneSpread
 tags:
 ---
-Player: I think that's good enough
+I think that's good enough.
 ===
 
 title: WatchMemory
 tags:
 ---
-Player:Hmm, I should take a look at the cookbook first.
+Hmm, I should take a look at the photo album first. These pictures hold more than just images...
 ===
