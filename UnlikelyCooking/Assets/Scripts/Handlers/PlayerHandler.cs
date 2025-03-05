@@ -105,7 +105,7 @@ public class PlayerHandler : MonoBehaviour
         {
             if (Input.GetMouseButtonDown(0))
             {
-                dropTimer = 0.5f;
+                dropTimer = 0.2f;
                 motionDetector.BeginDetection();
                 heldTool.OnUseStart();
             }

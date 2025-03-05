@@ -27,9 +27,10 @@ public class AudioManager : MonoBehaviour
         }
     }
 
-    public void PlaySoundEffect(AudioClip clip)
+    public void PlaySoundEffect(AudioClip clip, float volume = 1, float pitch = 1)
     {
-        soundeffectSource.PlayOneShot(clip);
+        soundeffectSource.pitch = pitch;
+        soundeffectSource.PlayOneShot(clip, volume);
     }
 
     public void PlayAndBlockClip(AudioClip clip, string sourceType, float blockTime)
@@ -64,7 +65,7 @@ public class AudioManager : MonoBehaviour
     {
         yield return new WaitForSeconds(queTime);
 
-        soundeffectSource.PlayOneShot(clipQue[clipSource]);
+        PlaySoundEffect(clipQue[clipSource]);
         clipQue.Remove(clipSource);
     }
 

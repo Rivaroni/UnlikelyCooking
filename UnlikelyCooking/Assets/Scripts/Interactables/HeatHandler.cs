@@ -5,6 +5,8 @@ using UnityEngine;
 
 public class HeatHandler : InteractableHandler
 {
+    public AudioSource fireSoundEffect;
+    public AudioSource boilingWaterSource;
     public float angleStepping;
     public FireSpriteHandler fire;
     public ParticleSystem boilingPS;
@@ -72,6 +74,7 @@ public class HeatHandler : InteractableHandler
     private void SetTemp(float angleStrength)
     {
         temperature = tempCurve.Evaluate(angleStrength);
+        fireSoundEffect.volume = temperature / 3;
         fire.UpdateFire(temperature);
 
         if(temperature > 0.1f)
@@ -95,6 +98,7 @@ public class HeatHandler : InteractableHandler
 
         var emission = boilingPS.emission;
         emission.rateOverTime = Mathf.Lerp(0, defaultROT, Mathf.InverseLerp(0, 6, boilingTime));
+        boilingWaterSource.volume = Mathf.Lerp(0, 0.1f, Mathf.InverseLerp(0, 6, boilingTime));
 
         temperature *= tempMultiplier;
         container.SetTemperature(temperature);
