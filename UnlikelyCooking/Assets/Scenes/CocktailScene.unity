@@ -262,6 +262,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f915f6f4d53f487c9caeb2b5db1a4ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  cookingSource: {fileID: 0}
+  cookClip: {fileID: 0}
   canCook: 0
   isFlipped: 0
   isCooked: 0
@@ -1003,6 +1005,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9b603af9d923147fb9ae2bd307a20595, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  useSound: {fileID: 0}
+  endUseSound: {fileID: 0}
+  pickupSound: {fileID: 0}
+  dropSound: {fileID: 0}
   sprites:
     interactableType: 4
     defaultSprite: {fileID: -251135246, guid: d68ff2429796944f0a87bda7f8d6db3e, type: 3}
@@ -1029,6 +1035,8 @@ MonoBehaviour:
     stages: []
   toolMotion: {fileID: 11400000, guid: 25abb376290bb3c4b96471182bcb4844, type: 2}
   toolType: 9
+  useTargetPos: 0
+  optionalTargetPos: {x: 0, y: 0, z: 0}
 --- !u!212 &154906865
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -1645,6 +1653,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9b603af9d923147fb9ae2bd307a20595, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  useSound: {fileID: 0}
+  endUseSound: {fileID: 0}
+  pickupSound: {fileID: 0}
+  dropSound: {fileID: 0}
   sprites:
     interactableType: 4
     defaultSprite: {fileID: 1767718326, guid: 4ab0110b65e424897a2b7ff5540e38b6, type: 3}
@@ -1671,6 +1683,8 @@ MonoBehaviour:
     stages: []
   toolMotion: {fileID: 11400000, guid: ccf755ff31210334cb41d966c6fe10bf, type: 2}
   toolType: 2
+  useTargetPos: 0
+  optionalTargetPos: {x: 0, y: 0, z: 0}
 --- !u!212 &214301399
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -2638,6 +2652,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f915f6f4d53f487c9caeb2b5db1a4ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  cookingSource: {fileID: 0}
+  cookClip: {fileID: 0}
   canCook: 0
   isFlipped: 0
   isCooked: 0
@@ -2963,6 +2979,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f915f6f4d53f487c9caeb2b5db1a4ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  cookingSource: {fileID: 0}
+  cookClip: {fileID: 0}
   canCook: 0
   isFlipped: 0
   isCooked: 0
@@ -3331,6 +3349,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bb92fb35337addf4d87589af4f25e07b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  cutSfx: {fileID: 0}
+  pulloutSfx: {fileID: 0}
   spriteData:
     interactableType: 6
     defaultSprite: {fileID: 1649484849, guid: 4ab0110b65e424897a2b7ff5540e38b6, type: 3}
@@ -4819,6 +4839,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9b603af9d923147fb9ae2bd307a20595, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  useSound: {fileID: 0}
+  endUseSound: {fileID: 0}
+  pickupSound: {fileID: 0}
+  dropSound: {fileID: 0}
   sprites:
     interactableType: 4
     defaultSprite: {fileID: -866361938, guid: 4ab0110b65e424897a2b7ff5540e38b6, type: 3}
@@ -4845,6 +4869,8 @@ MonoBehaviour:
     stages: []
   toolMotion: {fileID: 11400000, guid: 25abb376290bb3c4b96471182bcb4844, type: 2}
   toolType: 8
+  useTargetPos: 0
+  optionalTargetPos: {x: 0, y: 0, z: 0}
 --- !u!212 &1714199997
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -5884,6 +5910,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9b603af9d923147fb9ae2bd307a20595, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  useSound: {fileID: 0}
+  endUseSound: {fileID: 0}
+  pickupSound: {fileID: 0}
+  dropSound: {fileID: 0}
   sprites:
     interactableType: 4
     defaultSprite: {fileID: 21300000, guid: 13386bd853fdda84b96e28b3a58c9baa, type: 3}
@@ -5910,6 +5940,8 @@ MonoBehaviour:
     stages: []
   toolMotion: {fileID: 11400000, guid: 25abb376290bb3c4b96471182bcb4844, type: 2}
   toolType: 8
+  useTargetPos: 0
+  optionalTargetPos: {x: 0, y: 0, z: 0}
 --- !u!212 &2090385370
 SpriteRenderer:
   m_ObjectHideFlags: 0

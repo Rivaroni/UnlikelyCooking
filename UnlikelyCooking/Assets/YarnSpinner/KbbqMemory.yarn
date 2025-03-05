@@ -1,27 +1,55 @@
 ﻿title: KbbqMemory
 tags:
 ---
-<<wait  3>>
-//Alex: Sorry I took so long, my ethics in radioactive botany class went over time
-//Brandon: Why on EARTH are you still attending that class?
-//Alex:I need the GPA boost!
-//Michael:Is everyone finally here? I'm starving!
-Tiffany: Yeah now do we throw the butter or the garlic on first?
+<<wait 3>>
+Michael: Sorry I took so long, my ethics in radioactive botany class went over time.
+
+Brandon: Why on EARTH are you still attending that class? It's literally the weirdest elective in the catalog.
+
+Michael: I need the GPA boost!
+
+Tiffany: You have a 4.0! Some of us are actually struggling out here.
+
+Is everyone finally here? I'm starving! I could eat this entire grill by myself.
+
+Brandon: Alright, so who's cooking the meat? 
+
+Tiffany: Not me, I set off the smoke alarm making toast.
+
+Fine, I'll do it! How hard can it be? But remind me, butter or garlic first for the SPREAD?
 -> Butter
     <<SetSmudgeResolved "butter" true>>
-    Alex: Everyone knows to throw the butter on first.
-    Brandon: Yeah what kind of question even is that tiffany.
+    Tiffany: Butter first! Did you learn nothing from last time?
+    Brandon: Yeah what kind of question even is that. Next you'll ask if we should cook the meat or eat it raw.
+    It was ONE time I served undercooked chicken! ONE TIME!
 -> Garlic
-    Alex: I mean does it even matter.
-    Brandon: I dont care just start cooking.
-Michael: Bro pay attention make sure to cook both sides.
-Tiffany: What do I use?
+    Michael: I mean does it even matter? My stomach is making sounds that should be in a horror movie.
+    Brandon: I don't care just start cooking. I skipped lunch for this.
+
+Brandon: Bro pay attention! You're on your phone while the meat is BURNING!
+
+What do I use to FLIP the meat? These things all look the same to me.
+
 -> Scissors
-    Alex: Aint no way you just grabbed the scissors.
+    Brandon: Ain't no way you just grabbed the scissors. We're cooking, not doing arts and crafts!
+    Tiffany: This is exactly why we never let you near the kitchen at home.
 -> Tongs
     <<SetSmudgeResolved "meat" true>>
-    Brandon: The tongs are right next to you tiffany are you blind.
-Michael: It's basically done already remove it before it burns and ask for more rice paper.
+    Brandon: You're doing it wrong, pass over the tongs!
+    Michael: It's meat, not a bomb. Just FLIP it already!
+
+Brandon: Shots anyone? I'm not driving. Tonight we celebrate surviving midterms!
+
+Tiffany: Pour me a double. I need to forget about that physics exam.
+
+Michael: Are we mixing soju with beer again? Last time I woke up with my shoes in the refrigerator.
+
+The meat is all done!
+
+Tiffany: Mmm I don't even care that you burnt it, it's so good! Food always tastes better when you're starving.
+
+Brandon: Or when you're three shots deep.
+
 <<SetSmudgeResolved "cook" true>>
 <<set_memory_watched>>
 <<changeScene "KbbqScene">>
@@ -30,50 +58,141 @@ Michael: It's basically done already remove it before it burns and ask for more 
 title: TamalesMemory
 tags:
 ---
-<<wait  3>>
-Grandma: Make sure the water is boiling and toss in the corn husks and let them soak!
-Grandma: Sweetie can you grab that for me.
+<<wait 3>>
+Grandma: Make sure the water is BOILING before you toss in those corn husks! Let them SOAK until they're nice and soft.
+
+Grandma: You remember how we used to do this every Christmas Eve? The whole family around this same colorful tablecloth?
+
+I remember you always let me help even when I made a mess of the kitchen.
+
+Grandma: Ay, mijo, can you grab that for me? My old hands aren't what they used to be.
 -> Chicken Broth
--> A glock
-Grandma: Thank you sweetie, now make sure you when you toss it in the flour to mix it real good.
-Grandma: Nice circular motion like this.
+    Grandma: Gracias! My secret ingredient - makes everything taste like home.
+-> Green Salsa
+    Grandma: My mother taught me to make this salsa. Four generations of our family in one little bowl.
+
+Grandma: Thank you sweetie. Now MIX it with the masa flour! Make sure you stir it real good until your arm hurts!
+
+Grandma: Nice circular motion like this. The secret is in the patience.
+
+My arm is getting tired, Abuela.
+
+Grandma: Good! That means you're doing it right. That means you're putting love into it.
 <<SetSmudgeResolved "mix" true>>
-Grandma: Now that we got this dough what do you think we are going to do with it.
--> Spread it
+
+Grandma: Look at this beautiful masa. Your father never had the patience for this part. But you? You have your grandmother's heart.
+
+Grandma: Now that we got this dough, what do you think comes next?
+-> SPREAD it
     <<SetSmudgeResolved "spread" true>>
-    Grandma: So smart! Now grab that spoon and spread it on the corn husk.
+    Grandma: So smart! Just like your grandfather. Now SPREAD it on the corn husk not too thick, not too thin!
 -> Eat it
-    Grandma: No silly! Grab that spoon and spread it.
-Grandma: Perfect now make sure to fold it tight. Fold it up then down then finally fold it over to the left!
-Grandma: Where you even listening to me young man?
--> Down,Up,Left
--> Up,Down,Left
+    Grandma: No! We don't waste good masa! You need to SPREAD it first, then we can eat later.
+
+Is this thin enough, Abuela?
+
+Grandma: Perfect! You have such gentle hands.
+
+Grandma: Now we need to FOLD it right, or all our hard work goes to waste. First fold it up, then down, then finally fold it over to the left!
+
+Grandma: See how they'll look like little gifts when we're done? Food is always a present we give each other.
+
+Grandma: Where you even listening to me? Let me see you do it.
+-> Down, Up, Left
+    Grandma: Ay no, that's all wrong! Were you thinking about those video games again?
+    Grandma: Pay attention, mi amor. These are the things you need to remember when I'm gone.
+-> Up, Down, Left
     <<SetSmudgeResolved "fold" true>>
+    Grandma: Perfecto! You were paying attention! Your mother never got this right the first time.
+    Grandma: You see? You have the gift. It's in your blood.
+
+I wish we could do this more often, Abuela.
+
+Grandma: Me too, mi cielo. But that's why I teach you - so a part of me is always with you.
+
+Grandma: One day you'll make these for your own family, and they'll taste the love just like I can taste my mother's love in every bite.
+
+Grandma: And you'll serve them just like this - on a white plate with a little bowl of salsa verde. The colors are important. We eat with our eyes first.
+
+Grandma: Promise me you won't forget these moments, even when life gets busy?
+
+I promise, Abuela. I could never forget.
+
 <<set_memory_watched>>
 <<changeScene "TamalesScene">>
 ===
 
+
 title: CocktailMemory
 tags:
 ---
-<<wait  3>>
-Luke: I brought vodka bro.
--> Hell yeah
--> Vodka is gross bro
-Luke: Man just shut up and suck on a lemon after
+<<wait 3>>
+Kevin: To my promotion!
+
+Everyone: Wooo!
+
+Luke: CHEERS everyone! I want to hear those glasses ring!
+
+I'll drink to that! This round's on me.
+
+Sarah: Finally a raise after 2 years of hard work! You earned every penny.
+
+Miguel: I don't know anyone who deserves it more than you, Kevin.
+
+Kevin: Thanks guys. Means a lot having you all here.
+
+Sarah: So... about that raise. My mortgage payment is due next week...
+
+Luke: Hey, try this craft beer I brought. It's that local one you liked at the festival.
+-> Hell yeah, pour it up!
+    Luke: That's the spirit! Tonight we celebrate properly!
+    Kevin: Work tomorrow? Never heard of it.
+-> Can we get SIDECARS instead?
+    Luke: Always with the fancy drinks
+    Sarah: Look at you with the refined taste. Too good for beer now?
+
 <<SetSmudgeResolved "lemon" true>>
-Luke: Bro are you seriously pouring that shot into a cup?
-Player: Uhm yeah? What else would I do
-Luke: Man dont measure that shit just take it straight from the handle.
--> Measure it
+
+I see the bartender coming. Should I ask for a light pour?
+
+Luke: Are you seriously going to ask them to MEASURE that shot? Come on!
+
+Miguel: Some of us actually want to remember this celebration, Luke.
+
+-> Have them MEASURE it properly
     <<SetSmudgeResolved "measure" true>>
-    Player: Nah bro you're insane
--> Straight from the handle
-    Luke: Oh hell yeah thats what im talking about.
-Luke: Have you ever tried an adios motherfucker before?
-Player: What the hell is that?
-Luke: Just give it a good shake and try it out for yourself
+    Some of us have presentations tomorrow. I'm good with a normal pour.
+    Sarah: Responsible drinking? At this table? I'm shocked.
+-> Make it a double
+    Luke: Now we're talking! Kevin isn't the only one getting promoted tonight – you just graduated to fun!
+    Kevin: There's the friend I remember from college!
+
+Sarah: Remember when we all crammed into your tiny apartment to celebrate your birthday last year?
+
+Miguel: The power went out and we had to light those emergency candles!
+
+Kevin: Best birthday ever. We told ghost stories like we were kids again.
+
+I still think about those days. When did life get so complicated?
+
+Sarah: It didn't. We just got better at pretending we know what we're doing.
+
+Luke: Speaking of pretending, bartender! We need a round of those blue drinks!
+
+What are those exactly?
+
+Luke: Just trust me. Tell him to SHAKE it extra hard. It's blue, sweet, and will make tomorrow interesting!
+
 <<SetSmudgeResolved "shake" true>>
+
+Kevin: Seriously though, promise me we'll keep doing this. Even when I have to wear a tie every day.
+
+We'll always make time. Some things matter more than work.
+
+Miguel: To friends who've seen your worst and still show up for your best!
+
+Everyone: Cheers!
+
 <<set_memory_watched>>
 <<changeScene "CocktailScene">>
 ===

@@ -1,7 +1,7 @@
 ﻿title: Lvl2Player
 tags:
 ---
-<<wait  3>>
+<<wait 3>>
 <<if get_memory_watched()>>
     <<jump MemoryWatchedDialogue>>
 <<else>>
@@ -12,32 +12,35 @@ tags:
 title: MemoryWatchedDialogue
 tags:
 ---
-Player: I remember exactly what to do now!
+Wow this brings back memories.
+I wonder how Tiffany and Brandon are doing, it's been a while.
+Sometimes I wonder if they even remember me anymore.
 ===
 
 title: NoMemoryDialogue
 tags:
 ---
-Player: Looks about right.
+This looks about right.
+Just another meal to get through.
 ===
 
 title: Lvl3Player
 tags:
 ---
 <<wait  2>>
-    Player: Hmmm, how did grandma use to make these...
+Hmmm, how did grandma use to make these...
 ===
 
 title: Lvl4Player
 tags:
 ---
 <<wait  2>>
-    Player: I could use a drink...
+I could use a drink...
 ===
 
 title: Lvl5Player
 tags:
 ---
 <<wait  2>>
-    Player: Let's try something a little more fancy.
+Let's try something a little more fancy.
 ===
