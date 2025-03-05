@@ -154,8 +154,9 @@ public override bool CanSetContainer()
 
     if (currentlyFilledWith == ToolType.Alcohol)
     {
-        if (currentAlcohol >= minMaxAlcohol.x && currentAlcohol <= minMaxAlcohol.y)
-        {
+            //if (currentAlcohol >= minMaxAlcohol.x && currentAlcohol <= minMaxAlcohol.y)
+            if (currentAlcohol >= minMaxAlcohol.x)
+            {
             if (interactionValidator != null)
             {
                 interactionValidator.ValidateInteraction(gameObject, RecipeInteractionType.MeasuringCupFilledAlc);
@@ -170,7 +171,8 @@ public override bool CanSetContainer()
 
     if (currentlyFilledWith == ToolType.Lemon)
     {
-        if (currentLemon >= minMaxLemon.x && currentLemon <= minMaxLemon.y)
+        //if (currentLemon >= minMaxLemon.x && currentLemon <= minMaxLemon.y)
+        if (currentLemon >= minMaxLemon.x)
         {
             if (interactionValidator != null)
             {

@@ -157,7 +157,7 @@ public class Ingredient : InteractableHandler
                 col.enabled = true;
                 isBeingDropped = true;
                 PlayDropAnimation();
-                spriteRenderer.sortingOrder -= 6;
+                spriteRenderer.sortingOrder -= 10;
                 if(data.dropSound != null)
                     AudioManager.Instance.PlaySoundEffect(data.dropSound);
                 break;
