@@ -106,6 +106,9 @@ public class GameHandler : MonoBehaviour
         dialogueRunner.AddCommandHandler<string>("changeScene", ChangeSceneFromString);
         dialogueRunner.AddCommandHandler("resetMemory", ResetMemoryRequirement);
         CurrentScene = GetCurrentSceneAsEnum();
+        string currentSceneName = SceneManager.GetActiveScene().name;
+        recipeHandler.StartRecipe(currentSceneName);
+
     }
 
     private void FindDialogueRunner()
@@ -295,6 +298,7 @@ private IEnumerator FadeAndChangeScene(string scene)
                 FadeAndChangeSceneEnum(GameScene.Level4);
                 break;
             case GameScene.Level4:
+                ResetMemoryRequirement();
                 FadeAndChangeSceneEnum(GameScene.Level5);
                 break;
             default:

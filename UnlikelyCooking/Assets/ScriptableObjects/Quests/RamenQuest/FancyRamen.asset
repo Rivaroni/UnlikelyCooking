@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2d45225f6988e4129bc21209adc9b160, type: 3}
   m_Name: FancyRamen
   m_EditorClassIdentifier: 
-  recipeID: fancyramen
+  recipeID: FancyRamenScene
   recipeTitleText: Fancy Ramen Instructions
   description: 'Cooking fancy ramen
 
@@ -22,7 +22,7 @@ MonoBehaviour:
     validInteractions:
     - targetObjectType: 6
       interactionType: 0
-      isCompleted: 1
+      isCompleted: 0
     enforceOrder: 0
     isWaitingStep: 0
     waitStepData:
@@ -30,7 +30,7 @@ MonoBehaviour:
       stateChangesOnComplete: []
       waitingMessage: 
       waitingSound: {fileID: 0}
-    isCompleted: 1
+    isCompleted: 0
     isHidden: 0
   - instruction: 'Toss noodles in
 
@@ -38,7 +38,7 @@ MonoBehaviour:
     validInteractions:
     - targetObjectType: 4
       interactionType: 4
-      isCompleted: 1
+      isCompleted: 0
     enforceOrder: 0
     isWaitingStep: 0
     waitStepData:
@@ -59,8 +59,8 @@ MonoBehaviour:
         moveBackOnceDone: 0
       waitingMessage: 
       waitingSound: {fileID: 0}
-    isCompleted: 1
-    isHidden: 0
+    isCompleted: 0
+    isHidden: 1
   - instruction: 'Update ramen sprite
 
 '
@@ -70,7 +70,7 @@ MonoBehaviour:
       isCompleted: 0
     - targetObjectType: 4
       interactionType: 6
-      isCompleted: 1
+      isCompleted: 0
     enforceOrder: 0
     isWaitingStep: 1
     waitStepData:
@@ -104,13 +104,13 @@ MonoBehaviour:
         moveBackOnceDone: 0
       waitingMessage: 
       waitingSound: {fileID: 0}
-    isCompleted: 1
-    isHidden: 0
+    isCompleted: 0
+    isHidden: 1
   - instruction: Toss soy sauce
     validInteractions:
     - targetObjectType: 23
       interactionType: 4
-      isCompleted: 1
+      isCompleted: 0
     enforceOrder: 0
     isWaitingStep: 0
     waitStepData:
@@ -118,13 +118,13 @@ MonoBehaviour:
       stateChangesOnComplete: []
       waitingMessage: 
       waitingSound: {fileID: 0}
-    isCompleted: 1
-    isHidden: 0
+    isCompleted: 0
+    isHidden: 1
   - instruction: Update soy sauce
     validInteractions:
     - targetObjectType: 23
       interactionType: 6
-      isCompleted: 1
+      isCompleted: 0
     - targetObjectType: 23
       interactionType: 9
       isCompleted: 0
@@ -161,15 +161,15 @@ MonoBehaviour:
         moveBackOnceDone: 0
       waitingMessage: 
       waitingSound: {fileID: 0}
-    isCompleted: 1
-    isHidden: 0
+    isCompleted: 0
+    isHidden: 1
   - instruction: 'Toss Honey
 
 '
     validInteractions:
     - targetObjectType: 24
       interactionType: 4
-      isCompleted: 1
+      isCompleted: 0
     enforceOrder: 1
     isWaitingStep: 0
     waitStepData:
@@ -177,15 +177,15 @@ MonoBehaviour:
       stateChangesOnComplete: []
       waitingMessage: 
       waitingSound: {fileID: 0}
-    isCompleted: 1
-    isHidden: 0
+    isCompleted: 0
+    isHidden: 1
   - instruction: 'Update Honey
 
 '
     validInteractions:
     - targetObjectType: 24
       interactionType: 6
-      isCompleted: 1
+      isCompleted: 0
     - targetObjectType: 24
       interactionType: 9
       isCompleted: 0
@@ -222,15 +222,15 @@ MonoBehaviour:
         moveBackOnceDone: 0
       waitingMessage: 
       waitingSound: {fileID: 0}
-    isCompleted: 1
-    isHidden: 0
+    isCompleted: 0
+    isHidden: 1
   - instruction: 'Toss Garlic
 
 '
     validInteractions:
     - targetObjectType: 8
       interactionType: 4
-      isCompleted: 1
+      isCompleted: 0
     enforceOrder: 0
     isWaitingStep: 0
     waitStepData:
@@ -238,8 +238,8 @@ MonoBehaviour:
       stateChangesOnComplete: []
       waitingMessage: 
       waitingSound: {fileID: 0}
-    isCompleted: 1
-    isHidden: 0
+    isCompleted: 0
+    isHidden: 1
   - instruction: 'Slide Out Old Stuff
 
 '
@@ -306,8 +306,8 @@ MonoBehaviour:
         moveBackOnceDone: 0
       waitingMessage: 
       waitingSound: {fileID: 0}
-    isCompleted: 1
-    isHidden: 0
+    isCompleted: 0
+    isHidden: 1
   - instruction: 'Wait for noodles to cook
 
 '
@@ -335,8 +335,8 @@ MonoBehaviour:
         moveBackOnceDone: 0
       waitingMessage: 
       waitingSound: {fileID: 0}
-    isCompleted: 1
-    isHidden: 0
+    isCompleted: 0
+    isHidden: 1
   - instruction: 'Slide in new interactions
 
 '
@@ -416,8 +416,8 @@ MonoBehaviour:
         moveBackOnceDone: 0
       waitingMessage: 
       waitingSound: {fileID: 0}
-    isCompleted: 1
-    isHidden: 0
+    isCompleted: 0
+    isHidden: 1
   - instruction: 'Pot Moves to bowl
 
 '
@@ -448,13 +448,13 @@ MonoBehaviour:
         moveBackOnceDone: 1
       waitingMessage: 
       waitingSound: {fileID: 0}
-    isCompleted: 1
-    isHidden: 0
+    isCompleted: 0
+    isHidden: 1
   - instruction: Disable pot collider
     validInteractions:
     - targetObjectType: 5
       interactionType: 26
-      isCompleted: 1
+      isCompleted: 0
     - targetObjectType: 5
       interactionType: 9
       isCompleted: 0
@@ -465,18 +465,18 @@ MonoBehaviour:
       stateChangesOnComplete: []
       waitingMessage: 
       waitingSound: {fileID: 0}
-    isCompleted: 1
-    isHidden: 0
+    isCompleted: 0
+    isHidden: 1
   - instruction: 'Add Egg and Onion
 
 '
     validInteractions:
     - targetObjectType: 32
       interactionType: 4
-      isCompleted: 1
+      isCompleted: 0
     - targetObjectType: 33
       interactionType: 4
-      isCompleted: 1
+      isCompleted: 0
     enforceOrder: 1
     isWaitingStep: 0
     waitStepData:
@@ -497,6 +497,6 @@ MonoBehaviour:
         moveBackOnceDone: 0
       waitingMessage: 
       waitingSound: {fileID: 0}
-    isCompleted: 1
-    isHidden: 0
+    isCompleted: 0
+    isHidden: 1
   completionEventID: credits

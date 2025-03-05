@@ -1524,7 +1524,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   availableRecipes:
+  - {fileID: 11400000, guid: 3a3714c0f50b34a798b82b8f3b62ee31, type: 2}
   - {fileID: 11400000, guid: 38bb2a820ea784ec9b9b664691e19d0b, type: 2}
+  - {fileID: 11400000, guid: b640915a058694b429c4a3d262ce11e6, type: 2}
+  - {fileID: 11400000, guid: fe0a702339a0e4d4ebaa530b83fb82cc, type: 2}
+  - {fileID: 11400000, guid: 51c7481826d6a45de84ac85c936c31ef, type: 2}
   activeRecipe: {fileID: 0}
   requiresMemoryBeforeStart: 0
 --- !u!4 &323639066

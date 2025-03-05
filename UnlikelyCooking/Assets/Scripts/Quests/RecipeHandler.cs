@@ -52,13 +52,25 @@ public class RecipeHandler : MonoBehaviour
         }
     }
     
-    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+{
+    string currentSceneName = scene.name;
+    
+    // Check if this is the current "first" scene of the game session
+    // This allows the first scene to update when starting at different points in the game
+    if (string.IsNullOrEmpty(firstSceneName))
     {
-        string currentSceneName = scene.name;
-        
+        firstSceneName = currentSceneName;
+        visitedScenes.Add(currentSceneName);
+        requiresMemoryBeforeStart = false;
+        memoryWatched = true;
+        Debug.Log($"First scene set to: {firstSceneName}");
+    }
+    else
+    {
         bool isFirstTimeInThisScene = !visitedScenes.Contains(currentSceneName);
         
-        if (currentSceneName != firstSceneName && isFirstTimeInThisScene)
+        if (isFirstTimeInThisScene)
         {
             requiresMemoryBeforeStart = true;
             memoryWatched = false;
@@ -70,9 +82,11 @@ public class RecipeHandler : MonoBehaviour
         }
         
         visitedScenes.Add(currentSceneName);
-        
-        Debug.Log($"Scene loaded: {currentSceneName}, First scene: {firstSceneName}, requiresMemoryBeforeStart: {requiresMemoryBeforeStart}");
     }
+    
+    Debug.Log($"Scene loaded: {currentSceneName}, First scene: {firstSceneName}, requiresMemoryBeforeStart: {requiresMemoryBeforeStart}");
+    StartRecipe(currentSceneName);
+}
     
     private void OnDestroy()
     {

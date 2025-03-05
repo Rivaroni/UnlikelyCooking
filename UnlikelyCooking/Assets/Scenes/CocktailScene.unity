@@ -2597,6 +2597,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 38bb2a820ea784ec9b9b664691e19d0b, type: 2}
   - {fileID: 11400000, guid: b640915a058694b429c4a3d262ce11e6, type: 2}
   - {fileID: 11400000, guid: fe0a702339a0e4d4ebaa530b83fb82cc, type: 2}
+  - {fileID: 11400000, guid: 51c7481826d6a45de84ac85c936c31ef, type: 2}
   activeRecipe: {fileID: 0}
   requiresMemoryBeforeStart: 0
 --- !u!4 &323639066
@@ -5273,6 +5274,8 @@ MonoBehaviour:
   alcohol: {fileID: 11400000, guid: e6fcb9f4fbfe95443a749676f4ec07c3, type: 2}
   currentLemon: 0
   currentAlcohol: 0
+  lemonColor: {r: 1, g: 0.92156863, b: 0.5254902, a: 0.53333336}
+  cognacColor: {r: 0.827451, g: 0.59607846, b: 0.3764706, a: 0.7882353}
 --- !u!331 &1440053814
 SpriteMask:
   m_ObjectHideFlags: 0

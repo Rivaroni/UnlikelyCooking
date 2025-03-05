@@ -12,6 +12,9 @@ public class SpecialContainer : Ingredient
     private float baseFillSpriteY;
     public float currentLemon, currentAlcohol;
 
+    public Color lemonColor;
+    public Color cognacColor;
+
  public override bool CanInteract(ToolType currentTool)
     {
         if (!IsPartOfActiveRecipe())
@@ -112,7 +115,7 @@ public class SpecialContainer : Ingredient
             Debug.Log("lemon exceeded maximum amount!");
         }
         
-        fillSprite.color = Color.yellow;
+        fillSprite.color = lemonColor;
         fillSprite.size = fillSprite.size + Vector2.up * Time.deltaTime;
     }
 
@@ -134,7 +137,7 @@ public class SpecialContainer : Ingredient
             Debug.Log("alcohol exceeded maximum amount!");
         }
         
-        fillSprite.color = Color.red;
+        fillSprite.color = cognacColor;
         fillSprite.size = fillSprite.size + Vector2.up * Time.deltaTime;
     }
 
