@@ -71,7 +71,8 @@ public class MenuKnob : MonoBehaviour, IPointerClickHandler
                 }
                 else
                 {
-                    SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
+                    Invoke("LoadSceneASD", 3);
+                    fadeOverlay.FadeIn(3);
                 }
                 break;
                 
@@ -82,6 +83,11 @@ public class MenuKnob : MonoBehaviour, IPointerClickHandler
                 }
                 break;
         }
+    }
+
+    private void LoadSceneASD()
+    {
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
     }
     
     private void ShowCreditsWithBackground()
