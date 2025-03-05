@@ -5,6 +5,7 @@ using UnityEngine;
 public class CookingHandler : MonoBehaviour
 {
     public AudioSource cookingSource;
+    public AudioClip cookClip;
 
     private Ingredient ingredient;
     private IngredientData data;
@@ -75,6 +76,7 @@ public class CookingHandler : MonoBehaviour
                     {
                         isTopSideCooked = true;
                         Debug.Log($"{data.ingredientName} top side cooked!");
+                        AudioManager.Instance.PlaySoundEffect(cookClip);
                         ingredient.UpdateSprite();
                     }
                     else
@@ -82,6 +84,7 @@ public class CookingHandler : MonoBehaviour
                         isBottomSideCooked = true;
                         Debug.Log($"{data.ingredientName} bottom side cooked!");
                         ingredient.UpdateSprite();
+                        AudioManager.Instance.PlaySoundEffect(cookClip);
                     }
                 }
                 else
